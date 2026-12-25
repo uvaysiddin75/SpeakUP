@@ -104,7 +104,10 @@ export function Footer() {
 
       <div className="border-t border-border">
         <p className="mx-auto max-w-7xl px-4 py-4 text-center text-xs text-muted-foreground sm:px-6 lg:px-8">
-          {t("rights", { year })}
+          {t("rights", { year })} ·{" "}
+          <Link href="/privacy" className="underline hover:text-foreground">
+            {t("privacy")}
+          </Link>
         </p>
       </div>
     </footer>

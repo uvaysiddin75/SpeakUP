@@ -705,3 +705,74 @@ body {
   color: transparent;
   animation: shimmer-line 4s linear infinite;
 }
+
+/* Each level is its own "room": the colors change as the learner moves up. */
+[data-level="a1"] {
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --ring: #4f46e5;
+}
+.dark [data-level="a1"] {
+  --primary: #818cf8;
+  --primary-hover: #a5b4fc;
+  --ring: #818cf8;
+}
+[data-level="a2"] {
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --ring: #0f766e;
+}
+.dark [data-level="a2"] {
+  --primary: #2dd4bf;
+  --primary-hover: #5eead4;
+  --ring: #2dd4bf;
+}
+[data-level="b1"] {
+  --primary: #b45309;
+  --primary-hover: #92400e;
+  --ring: #b45309;
+}
+.dark [data-level="b1"] {
+  --primary: #fbbf24;
+  --primary-hover: #fcd34d;
+  --ring: #fbbf24;
+}
+[data-level="b2"] {
+  --primary: #be185d;
+  --primary-hover: #9d174d;
+  --ring: #be185d;
+}
+.dark [data-level="b2"] {
+  --primary: #f472b6;
+  --primary-hover: #f9a8d4;
+  --ring: #f472b6;
+}
+[data-level="c1"] {
+  --primary: #0369a1;
+  --primary-hover: #075985;
+  --ring: #0369a1;
+}
+.dark [data-level="c1"] {
+  --primary: #38bdf8;
+  --primary-hover: #7dd3fc;
+  --ring: #38bdf8;
+}
+[data-level="c2"] {
+  --primary: #b91c1c;
+  --primary-hover: #991b1b;
+  --ring: #b91c1c;
+}
+.dark [data-level="c2"] {
+  --primary: #f87171;
+  --primary-hover: #fca5a5;
+  --ring: #f87171;
+}
+.level-room {
+  border-radius: 1.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--primary) 16%, var(--background)),
+    var(--background) 26rem
+  );
+}

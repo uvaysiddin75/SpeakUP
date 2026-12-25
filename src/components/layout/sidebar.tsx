@@ -1,11 +1,13 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useSession } from "next-auth/react";
+import { useLocale, useTranslations } from "next-intl";
 import {
   BookMarked,
   BookOpen,
   ChartColumnIncreasing,
   ClipboardCheck,
+  Gamepad2,
   Headphones,
   Languages,
   LayoutDashboard,
@@ -56,6 +58,8 @@ interface SidebarProps {
 
 export function Sidebar({ className, onNavigate }: SidebarProps) {
   const t = useTranslations("nav");
+  const locale = useLocale();
+  const { data: session } = useSession();
   const pathname = usePathname();
 
   return (
@@ -76,9 +80,9 @@ export function Sidebar({ className, onNavigate }: SidebarProps) {
             Overview
           </p>
           {APP_NAV.filter((item) =>
-            ["/dashboard", "/progress", "/tests", "/profile", "/settings", "/admin"].includes(
-              item.href,
-            ),
+            item.href === "/admin"
+              ? session?.user?.isAdmin
+              : ["/dashboard", "/progress", "/tests", "/profile", "/settings"].includes(item.href),
           ).map((item) => {
             const Icon = icons[item.icon] ?? BookOpen;
             const active =
@@ -108,6 +112,15 @@ export function Sidebar({ className, onNavigate }: SidebarProps) {
           <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-white/40">
             Learn
           </p>
+          {/* Static page in public/play, so a plain anchor instead of the localized Link */}
+          <a
+            href={`/play/index.html?lang=${locale}`}
+            onClick={onNavigate}
+            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-sidebar-foreground/70 transition-all hover:bg-white/8 hover:text-white"
+          >
+            <Gamepad2 className="h-4 w-4 shrink-0" aria-hidden />
+            {t("play")}
+          </a>
           {LEARN_LINKS.map((item) => {
             const Icon = item.icon;
             const active = pathname.startsWith(item.href);

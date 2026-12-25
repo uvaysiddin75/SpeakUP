@@ -1,9 +1,10 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   BookOpen,
   ChartColumnIncreasing,
+  Gamepad2,
   LayoutDashboard,
   User,
 } from "lucide-react";
@@ -19,6 +20,7 @@ const items = [
 
 export function MobileBottomNav() {
   const t = useTranslations("nav");
+  const locale = useLocale();
   const pathname = usePathname();
 
   return (
@@ -26,7 +28,7 @@ export function MobileBottomNav() {
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur md:hidden"
       aria-label="Bottom navigation"
     >
-      <ul className="mx-auto grid max-w-lg grid-cols-4 gap-1 px-2 py-2">
+      <ul className="mx-auto grid max-w-lg grid-cols-5 gap-1 px-2 py-2">
         {items.map(({ href, key, icon: Icon }) => {
           const active =
             href === "/dashboard"
@@ -47,6 +49,15 @@ export function MobileBottomNav() {
             </li>
           );
         })}
+        <li>
+          <a
+            href={`/play/index.html?lang=${locale}`}
+            className="flex flex-col items-center gap-1 rounded-xl px-2 py-2 text-[11px] font-medium text-muted-foreground"
+          >
+            <Gamepad2 className="h-5 w-5" aria-hidden />
+            {t("play")}
+          </a>
+        </li>
       </ul>
     </nav>
   );

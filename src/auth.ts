@@ -2,6 +2,7 @@ import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
 import GitHub from "next-auth/providers/github";
 import { PrismaAdapter } from "@auth/prisma-adapter";
+import { isAdminUser } from "@/lib/admin";
 import { prisma } from "@/lib/prisma";
 
 function slugUsername(login: string | null | undefined, email: string | null | undefined) {
@@ -73,11 +74,19 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     signIn: "/en/login",
   },
   callbacks: {
+    // This object is sent to the browser. With database sessions `session` holds the
+    // whole user row (password hash included), so return only the fields the UI needs.
     async session({ session, user }) {
-      if (session.user) {
-        session.user.id = user.id;
-      }
-      return session;
+      return {
+        expires: session.expires,
+        user: {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          image: user.image,
+          isAdmin: isAdminUser(user as { email?: string | null; role?: string | null }),
+        },
+      };
     },
   },
   trustHost: true,

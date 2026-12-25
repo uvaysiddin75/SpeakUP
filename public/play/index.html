@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>speakUP английский</title>
+<meta name="claude:search" content="speakUP is a playable language-learning app prototype that teaches beginner English with explanations in Russian, Uzbek or simple English, switched by one button. The learner travels a caravan road through six short lessons and a new daily challenge with translation, sentence building, listening and word matching, collecting points and a daily streak. Turquoise sky, sand dunes and a camel. Similar genre: gamified language course, vocabulary quiz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" media="print" onload="this.media='all'">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#12848c">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#12848c,#0a3f49);--sand:light-dark(#f8dfa9,#2a2118);--sand2:light-dark(#efc67c,#3a2c1d);--ink:light-dark(#2b1a12,#fbebcd);--card:light-dark(#fffaf0,#3b2e22);--red:light-dark(#b3203f,#d63a58);--ok:light-dark(#0c6b72,#5fd0d3);--line:light-dark(#d5a65a,#735636)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sand);transition:background .6s;color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{line-height:1.1;font-weight:800}
+button{font:inherit;color:inherit;border:0;border-radius:14px;min-height:48px;padding:10px 16px;cursor:pointer;background:var(--card)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+button:disabled{cursor:default}
+.go{background:var(--red);color:#fff;font-weight:700;width:100%}.go:disabled{opacity:.45}
+/* Место меняется с каждой пройденной стоянкой */
+[data-scene="1"]{--sky:light-dark(#a8483a,#4d2430);--sand:light-dark(#fbd9b5,#2d1d1a);--sand2:light-dark(#f0b586,#44291f);--d1:#b5603c;--d2:#d9824f;--d3:#c46c40;--far:#8a3a35;--sun:#ffe08a}
+[data-scene="2"]{--sky:light-dark(#2b3a78,#151c44);--sand:light-dark(#dcdcf2,#1a1d38);--sand2:light-dark(#b9bbe0,#2a2f56);--d1:#59639c;--d2:#7f88bd;--d3:#6a73ab;--far:#212c60;--sun:#f4f1dc}
+[data-scene="3"]{--sky:light-dark(#2f6f9f,#143549);--sand:light-dark(#e6eef2,#19252d);--sand2:light-dark(#c0d3de,#2a3d49);--d1:#7d9aac;--d2:#cfdfe8;--d3:#a9c1cf;--far:#27597f;--sun:#fff0b8}
+[data-scene="4"]{--sky:light-dark(#2d7a4f,#12392a);--sand:light-dark(#e5efc4,#1b2718);--sand2:light-dark(#c3d98f,#2d4127);--d1:#5f9148;--d2:#8fba5c;--d3:#76a34d;--far:#22633f;--sun:#ffe37a}
+[data-scene="5"]{--sky:light-dark(#6b3a86,#331b45);--sand:light-dark(#f5dcea,#291a2c);--sand2:light-dark(#dfb4cf,#432b48);--d1:#92578c;--d2:#c98bb4;--d3:#ad6fa0;--far:#552c6c;--sun:#ffd0a0}
+[data-scene="6"]{--sky:light-dark(#8a6410,#3f2d08);--sand:light-dark(#fff0c2,#2b2412);--sand2:light-dark(#f2d27a,#463a1b);--d1:#c08a2a;--d2:#eec158;--d3:#d9a63e;--far:#6e4f0c;--sun:#fff6d0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="home">
+<style>
+.hero{background:var(--sky);color:#fff;position:relative;overflow:hidden}
+.top{max-width:760px;margin:auto;padding:20px 16px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:34px}.stats{display:flex;gap:18px;font-size:15px}.stats small{font-size:inherit}.stats b{font-size:20px;display:block;line-height:1.1}
+.hero svg{display:block;width:100%;height:clamp(210px,38vw,360px)}
+</style>
+<header class="hero">
+<div class="top"><h1>speakUP</h1><div class="stats"><span><b id="xp">0</b><small data-l="pts"></small></span><span><b id="streak">0</b><small data-l="days"></small></span><span><b id="count">0/6</b><small data-l="camps"></small></span></div></div>
+<svg viewBox="0 0 800 330" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Верблюд идёт по дюнам к городу с куполами">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#ffe2a0" stop-opacity=".5"/></linearGradient></defs>
+<rect width="800" height="330" fill="url(#g)"/><circle cx="560" cy="95" r="48" style="fill:var(--sun,#ffd98a)"/>
+<g style="fill:var(--far,#0d6b75)"><path d="M470 215v-55q0-38 34-50q34 12 34 50v55zM555 215v-95h16v95zM585 215v-38q0-26 24-36q24 10 24 36v38zM440 215v-70h14v70z"/></g>
+<path d="M0 215Q160 150 330 205T640 195T800 175V330H0z" style="fill:var(--d1,#d99a55)"/>
+<path d="M0 262Q210 185 420 250T800 225V330H0z" style="fill:var(--d2,#e9b566)"/><path d="M420 250Q600 300 800 225V330H300Q380 300 420 250z" style="fill:var(--d3,#d99f50)"/>
+<ellipse cx="305" cy="279" rx="100" ry="8" fill="#a86c34" opacity=".5"/>
+<g fill="#8b4a26"><path d="M250 200l-8 78h13l12-70zM335 200l14 78h-13l-18-68z" fill="#6d381c"/><path d="M225 205C220 165 240 160 250 165C256 130 280 128 288 162C296 130 322 130 328 165C345 168 352 178 362 165C372 145 366 120 378 106C388 94 412 98 420 110Q424 120 410 122L394 123C390 150 388 195 350 208Q290 226 225 205z"/><path d="M232 200l-4 78h13l16-70zM322 205l4 73h13l8-76z"/><path d="M383 103l-4-12 11 7z"/><path d="M226 190q-12 14-8 34" fill="none" stroke="#8b4a26" stroke-width="5"/></g>
+<path d="M262 158q26 18 52 0l10 48q-36 12-70 0z" fill="#b3203f"/><path d="M258 186q34 12 62 0" stroke="#ffd98a" stroke-width="6" fill="none"/><circle cx="401" cy="109" r="3" fill="#fff"/>
+<path d="M0 312Q250 268 480 305T800 290V330H0z" style="fill:var(--sand)"/>
+</svg>
+</header>
+<style>
+.road{max-width:760px;margin:auto;padding:8px 16px 48px}
+.road h2{font-size:25px;margin-bottom:4px}
+#stops{display:grid;gap:14px;margin-top:20px;position:relative}
+#stops::before{content:"";position:absolute;left:35px;top:30px;bottom:30px;border-left:4px dashed var(--line)}
+.stop{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:10px;text-align:left;background:none;padding:0;position:relative}
+.stop svg{width:72px;height:66px}.stop span{background:var(--card);border-radius:14px;padding:12px 16px;grid-column:2/4}
+.stop b{display:block;font-size:19px}.stop:disabled span{background:var(--sand2)}
+.stop.now span{background:var(--red);color:#fff}
+#courses{display:inline-block;color:inherit;font-weight:700;padding:12px 0;margin-bottom:8px}
+.langs{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap}.langs button{flex:1 1 auto;padding:10px 8px;font-weight:500}.langs [aria-pressed=true]{background:var(--sky);color:#fff;font-weight:700}
+#daily{width:100%;text-align:left;background:#ffd98a;color:#2b1a12;padding:16px 18px;margin-bottom:28px;display:flex;gap:16px;align-items:center}#daily svg{width:52px;height:52px;flex:none}#daily b{display:block;font-size:21px}#daily:disabled{opacity:.75}
+#cloud{margin-top:32px}#top{list-style:none;margin:10px 0 0;padding:0}#top li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}#top li span{flex:1;overflow-wrap:anywhere}#top .me{font-weight:700}
+#acc{background:var(--sky);color:#fff;font-weight:700;margin-top:18px;width:100%}
+dialog{border:0;border-radius:20px;background:var(--sand);color:var(--ink);width:min(440px,calc(100% - 24px));padding:22px}dialog::backdrop{background:#0009}
+dialog form{display:grid;gap:12px}dialog label{display:grid;gap:4px;font-size:15px}dialog input{font:inherit;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card);color:inherit;width:100%}
+.txt{background:none;text-decoration:underline;padding:4px}.small{font-size:14px}.small a{color:inherit}
+.note{margin-top:24px;font-size:15px}
+#reset{background:none;text-decoration:underline;padding:0;font-size:15px}
+</style>
+<section class="road"><a id="courses" hidden data-l="courses"></a><div class="langs" id="langs" role="group" aria-label="Язык объяснений / Tushuntirish tili / Language"><button data-g="ru" lang="ru">Русский</button><button data-g="uz" lang="uz">O‘zbekcha</button><button data-g="en" lang="en">English</button></div><button id="daily"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="13" fill="#b3203f"/><path d="M26 2v8M26 42v8M2 26h8M42 26h8M9 9l6 6M37 37l6 6M43 9l-6 6M15 37l-6 6" stroke="#b3203f" stroke-width="5" stroke-linecap="round"/></svg><span><b data-l="dailyT"></b><span id="dailyS"></span></span></button><h2 data-l="road"></h2><p id="lead"></p><div id="stops"></div>
+<div id="cloud" hidden><h2 data-l="top"></h2><ol id="top"></ol><button id="acc"></button></div>
+<p class="note" id="note"></p><button id="reset" data-l="reset"></button></section>
+<dialog id="dlg" aria-labelledby="dt"><form id="form"><h2 id="dt"></h2><p id="why" class="small"></p>
+<label id="lnick"><span data-l="nick"></span><input id="nick" maxlength="20" minlength="2" autocomplete="nickname"></label>
+<label id="lmail"><span data-l="email"></span><input id="email" type="email" autocomplete="email"></label>
+<label id="lpass"><span data-l="pass"></span><input id="pass" type="password" minlength="8"></label>
+<p id="msg" role="status"></p><button class="go" id="send"></button>
+<button type="button" class="txt" id="swap"></button><button type="button" class="txt" id="forgot" data-l="forgot"></button>
+<button type="button" id="out" data-l="out"></button><button type="button" class="txt" id="del" data-l="del"></button>
+<button type="button" class="txt" id="close" data-l="close"></button></form></dialog></main>
+
+<main id="lesson" hidden>
+<style>
+#lesson{min-height:100%;max-width:600px;margin:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:20px}
+.bar{display:flex;align-items:center;gap:12px}.bar button{font-weight:700;padding:8px 14px}
+.track{flex:1;height:12px;background:var(--sand2);border-radius:9px;overflow:hidden}.track i{display:block;height:100%;background:var(--sky);width:0;transition:width .3s}
+#water{display:flex;gap:3px}#water svg{width:15px;height:22px}
+#task{flex:1;display:flex;flex-direction:column;gap:18px}#task h2{font-size:25px}
+.say{font-size:23px;font-weight:700;background:var(--sky);color:#fff;border-radius:18px 18px 18px 4px;padding:18px 20px;align-self:flex-start}
+button.say{min-width:150px}
+.opts{display:grid;gap:10px}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts button{text-align:left;font-weight:500;border:2px solid transparent;overflow-wrap:anywhere}
+.opts .sel{border-color:var(--sky);background:var(--sand2)}.opts .good{border-color:var(--ok);background:var(--sand2)}.opts .bad{border-color:var(--red)}.opts .off{opacity:.3}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}.tiles button{font-weight:500}.tiles .used{visibility:hidden}
+#made{border-bottom:3px solid var(--line);padding-bottom:8px;min-height:63px}
+.skip{background:none;text-decoration:underline;align-self:flex-start;padding:0}
+#fb{border-radius:16px;padding:14px 18px;background:var(--card)}#fb b{display:block;font-size:19px;color:var(--ok)}#fb.no b{color:var(--red)}
+.end{margin:auto 0;text-align:center;display:grid;gap:12px}.end strong{font-size:88px;line-height:1;color:var(--red);font-weight:800}
+</style>
+<div class="bar"><button id="quit" data-l="quit"></button><div class="track"><i id="prog"></i></div><div id="water" role="img"></div></div>
+<div id="task"></div>
+<div id="fb" role="status" hidden></div>
+<button class="go" id="next"></button>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// Слово: [англ, рус, узб, простое объяснение на англ]
+// Фраза: [англ, рус, узб, ситуация на англ, лишние слова, подсказка рус, узб, англ]
+const LESSONS=[
+{t:['Знакомство','Tanishuv','Meeting people'],w:[['hello','привет','salom','a word you say when you meet someone'],['name','имя','ism','the word people call you'],['friend','друг','do‘st','a person you like and know well'],['student','ученик','o‘quvchi','a person who learns'],['teacher','учитель','o‘qituvchi','a person who helps others learn'],['thank you','спасибо','rahmat','words you say when someone helps you']],
+ s:[['My name is Ali','Меня зовут Али','Mening ismim Ali','You are Ali. Say your name.','am he','Дословно: «Моё имя есть Али». Глагол is пропускать нельзя.','So‘zma-so‘z: «Mening ismim Ali». Inglizchada is fe’lini tushirib bo‘lmaydi.','Use is after my name. You cannot leave it out.'],
+ ['I am a student','Я ученик','Men o‘quvchiman','You learn at school. Say who you are.','is an','С I всегда идёт am, а перед профессией ставится a.','I bilan doim am keladi, kasb oldidan esa a qo‘yiladi.','Use am with I, and put a before a job or role.'],
+ ['Nice to meet you','Приятно познакомиться','Tanishganimdan xursandman','You meet a new person. Be polite.','my for','Так говорят при первой встрече.','Bu ibora birinchi uchrashuvda aytiladi.','Say this only the first time you meet someone.']]},
+{t:['Семья','Oila','Family'],w:[['mother','мама','ona','a woman who has a child'],['father','папа','ota','a man who has a child'],['brother','брат','aka yoki uka','a boy with the same parents as you'],['sister','сестра','opa yoki singil','a girl with the same parents as you'],['family','семья','oila','parents and children together'],['home','дом','uy','the place where you live']],
+ s:[['This is my brother','Это мой брат','Bu mening akam','Show your brother to a friend.','are me','This is значит «это» про одного человека или предмет.','This is bitta odam yoki narsani ko‘rsatganda ishlatiladi.','Use this is for one person or one thing.'],
+ ['I love my family','Я люблю свою семью','Men oilamni yaxshi ko‘raman','Your family is very dear to you. Say it.','am loves','После I глагол без окончания: I love.','I dan keyin fe’l qo‘shimchasiz keladi: I love.','After I, the verb has no -s: I love.'],
+ ['My sister is ten','Моей сестре десять лет','Singlim o‘n yoshda','Your sister was born ten years ago. Say her age.','has have','Возраст в английском говорят через is, а не через has.','Inglizchada yosh has bilan emas, is bilan aytiladi.','Use is for age, not has.']]},
+{t:['Еда и чай','Taom va choy','Food and tea'],w:[['water','вода','suv','a clear drink with no taste'],['bread','хлеб','non','food made from flour and baked'],['tea','чай','choy','a hot drink made with leaves'],['apple','яблоко','olma','a round red or green fruit'],['rice','рис','guruch','small white grains you cook'],['meat','мясо','go‘sht','food that comes from animals']],
+ s:[['I want some tea','Я хочу чаю','Men biroz choy xohlayman','You would like a hot drink with leaves.','a wants','Some значит «немного»: чай нельзя посчитать штуками.','Some «biroz» degani: choyni donalab sanab bo‘lmaydi.','Use some with things you cannot count, like tea.'],
+ ['The bread is hot','Хлеб горячий','Non issiq','The bread is just out of the oven. Describe it.','are cold','В русском глагола нет, а в английском нужен is.','O‘zbekchada fe’l yo‘q, inglizchada esa is kerak.','Bread takes is, because we do not count it.'],
+ ['Can I have some water','Можно мне воды?','Menga biroz suv bera olasizmi?','You are thirsty in a cafe. Ask politely.','do am','Can I have… звучит вежливо в кафе и в гостях.','Can I have… kafeda va mehmonda muloyim eshitiladi.','Can I have… is a polite way to ask.']]},
+{t:['В городе','Shaharda','In the city'],w:[['street','улица','ko‘cha','a road with houses in a city'],['shop','магазин','do‘kon','a place where you buy things'],['bus','автобус','avtobus','a big car for many people'],['station','вокзал','vokzal','a place where trains stop'],['left','налево','chapga','the opposite of right'],['right','направо','o‘ngga','the opposite of left']],
+ s:[['Where is the station','Где вокзал?','Vokzal qayerda?','You need a train. Ask for the place.','are a','В вопросе is стоит сразу после where.','Savolda is so‘zi where dan keyin darhol keladi.','In a question, is comes right after where.'],
+ ['Turn left here','Поверните здесь налево','Shu yerda chapga buriling','Tell a driver the way. Do not go right.','right to','Просьба начинается прямо с глагола.','Iltimos yoki buyruq to‘g‘ridan-to‘g‘ri fe’ldan boshlanadi.','Start directions with the verb.'],
+ ['The shop is open','Магазин открыт','Do‘kon ochiq','You can go in and buy things now.','are close','The ставят, когда понятно, о каком магазине речь.','The qaysi do‘kon haqida gap ketayotgani aniq bo‘lsa qo‘yiladi.','Use the when we both know which shop.']]},
+{t:['Учёба','O‘qish','Studying'],w:[['book','книга','kitob','many pages with words to read'],['lesson','урок','dars','a time when you learn with a teacher'],['question','вопрос','savol','what you ask'],['answer','ответ','javob','what you say after a question'],['read','читать','o‘qimoq','to look at words and understand them'],['write','писать','yozmoq','to put words on paper']],
+ s:[['I have a question','У меня есть вопрос','Menda savol bor','You want to ask your teacher something.','am has','«У меня есть» по-английски: I have.','«Menda bor» inglizchada I have bo‘ladi.','Use have with I, and has with he or she.'],
+ ['I read every day','Я читаю каждый день','Men har kuni o‘qiyman','You open a book on Monday, Tuesday and all other days.','am reading','Привычку выражают простым глаголом: I read.','Odat oddiy fe’l bilan aytiladi: I read.','Use the simple verb for a habit: I read.'],
+ ['We have a lesson today','У нас сегодня урок','Bugun darsimiz bor','Your class meets the teacher this day. Say it.','are has','Today обычно стоит в конце фразы.','Today odatda gap oxirida keladi.','Today usually goes at the end.']]},
+{t:['Путешествие','Sayohat','Travel'],w:[['ticket','билет','chipta','you buy it to get on a train or plane'],['airport','аэропорт','aeroport','a place where planes land'],['passport','паспорт','pasport','a small book you show at the border'],['hotel','гостиница','mehmonxona','a place to sleep when you travel'],['map','карта','xarita','a picture that shows roads and cities'],['bag','сумка','sumka','you carry your things in it']],
+ s:[['I need a ticket','Мне нужен билет','Menga chipta kerak','You cannot get on the train without it. Say what you need.','am needs','«Мне нужен» по-английски: I need.','«Menga kerak» inglizchada I need bo‘ladi.','Say I need, with no am and no -s.'],
+ ['Here is my passport','Вот мой паспорт','Mana mening pasportim','You give your document to the officer.','are me','Here is говорят, когда что-то передают.','Here is biror narsani uzatayotganda aytiladi.','Say here is when you give something.'],
+ ['How much is it','Сколько это стоит?','Bu qancha turadi?','You want to know the price.','many are','О цене спрашивают How much.','Narx How much bilan so‘raladi.','Use how much to ask about a price.']]}];
+// Слова для задания дня: по 3 на день, потом по кругу. Добавляйте строки, и новых дней станет больше.
+const BANK=[['sun','солнце','quyosh','the bright star in the day sky'],['rain','дождь','yomg‘ir','water that falls from the sky'],['wind','ветер','shamol','air that moves'],
+['red','красный','qizil','the color of a tomato'],['white','белый','oq','the color of milk'],['black','чёрный','qora','the color of coal'],
+['morning','утро','ertalab','the first part of the day'],['evening','вечер','kechqurun','the end of the day, before night'],['week','неделя','hafta','seven days'],
+['big','большой','katta','not small'],['small','маленький','kichik','not big'],['new','новый','yangi','not old'],
+['happy','счастливый','baxtli','feeling very good'],['tired','уставший','charchagan','needing rest'],['hungry','голодный','och','needing food'],
+['head','голова','bosh','the top part of your body'],['hand','рука','qo‘l','it has five fingers'],['eye','глаз','ko‘z','you see with it'],
+['door','дверь','eshik','you open it to go into a room'],['window','окно','deraza','glass in a wall'],['table','стол','stol','you eat or write at it'],
+['cat','кошка','mushuk','a small pet that says meow'],['dog','собака','it','a pet that barks'],['horse','лошадь','ot','a big animal that people ride'],
+['run','бежать','yugurmoq','to move fast on your feet'],['sleep','спать','uxlamoq','to rest at night with closed eyes'],['eat','есть','yemoq','to put food in your mouth'],
+['work','работа','ish','what people do for money'],['money','деньги','pul','you pay with it'],['price','цена','narx','how much something costs'],
+['summer','лето','yoz','the hottest season'],['winter','зима','qish','the coldest season'],['spring','весна','bahor','the season after winter'],
+['doctor','врач','shifokor','a person who helps sick people'],['driver','водитель','haydovchi','a person who drives a car'],['cook','повар','oshpaz','a person who makes food'],
+['fast','быстрый','tez','not slow'],['cold','холодный','sovuq','not hot'],['easy','лёгкий','oson','not difficult'],
+['river','река','daryo','a long line of moving water'],['mountain','гора','tog‘','very high land'],['tree','дерево','daraxt','a tall plant with leaves']];
+const TX={
+ru:{courses:'Все курсы speakUP',dailyT:'Задание дня',dailyGo:'3 новых слова и повторение, +20 очков',dailyDone:'Сделано. Новые слова появятся завтра',newW:'Новое слово',dayEnd:'Задание дня выполнено',acc:'Мой аккаунт',login:'Войти',signup:'Создать аккаунт',email:'Почта',pass:'Пароль, не короче 8 символов',nick:'Имя в рейтинге (его видят все, не пишите настоящее)',have:'У меня уже есть аккаунт',none:'Создать новый аккаунт',forgot:'Забыли пароль?',mail:'Проверьте почту и откройте ссылку из письма.',out:'Выйти из аккаунта',del:'Удалить аккаунт и все данные',delSure:'Удалить навсегда? Нажмите ещё раз',top:'Рейтинг недели',me:' (вы)',empty:'На этой неделе ещё никто не занимался. Будьте первым!',guest:'Войдите, чтобы увидеть рейтинг и сохранить прогресс на всех устройствах.',err:'Не получилось. Проверьте почту, пароль и интернет.',close:'Закрыть',newPass:'Новый пароль',savePass:'Сохранить пароль',kids:'Если вам меньше 13 лет, аккаунт создаёт родитель.',priv:'Политика конфиденциальности',noteIn:'Прогресс сохранён в вашем аккаунте.',pts:'очков',days:'дней подряд',camps:'стоянок',road:'Дорога каравана',note:'Это прототип: 6 уроков для начинающих. Прогресс хранится только в этом браузере.',reset:'Начать путь заново',sure:'Точно стереть прогресс? Нажмите ещё раз',quit:'Выйти',all:'Весь путь пройден. Повторите любую стоянку.',time:'Урок займёт около трёх минут.',done:'Пройдено, можно повторить',go:'Начать урок',lock:'Откроется после прошлой стоянки',to:'Как это по-русски?',from:'Как это по-английски?',hear:'Что вы услышали?',listen:'Слушать',skip:'Не могу сейчас слушать',was:'Было слово: ',match:'Соедините пары',pairs:'Все пары найдены.',build:'Соберите фразу',mine:'Ваша фраза',check:'Проверить',next:'Дальше',yes:'Верно!',no:'Пока нет, вернёмся к этому',right:'Правильный ответ: ',water:'Осталось воды: ',end:'Стоянка пройдена: ',miss:n=>`Ошибок: ${n}. Повторите урок, чтобы запомнить лучше.`,clean:'Без единой ошибки, +5 очков сверху.',back:'Вернуться на дорогу',dry:'Вода закончилась',dry2:'Наполните фляги и попробуйте ещё раз. Слова вы уже видели, будет легче.',again:'Попробовать снова'},
+uz:{courses:'speakUP: barcha kurslar',dailyT:'Kun topshirig‘i',dailyGo:'3 ta yangi so‘z va takrorlash, +20 ball',dailyDone:'Bajarildi. Yangi so‘zlar ertaga chiqadi',newW:'Yangi so‘z',dayEnd:'Kun topshirig‘i bajarildi',acc:'Mening akkauntim',login:'Kirish',signup:'Akkaunt yaratish',email:'Pochta',pass:'Parol, kamida 8 ta belgi',nick:'Reytingdagi ism (hamma ko‘radi, haqiqiy ismingizni yozmang)',have:'Menda akkaunt bor',none:'Yangi akkaunt yaratish',forgot:'Parolni unutdingizmi?',mail:'Pochtangizni tekshiring va xatdagi havolani oching.',out:'Akkauntdan chiqish',del:'Akkaunt va barcha ma’lumotlarni o‘chirish',delSure:'Butunlay o‘chirilsinmi? Yana bir marta bosing',top:'Hafta reytingi',me:' (siz)',empty:'Bu hafta hali hech kim shug‘ullanmadi. Birinchi bo‘ling!',guest:'Reytingni ko‘rish va natijalarni barcha qurilmalarda saqlash uchun kiring.',err:'Bo‘lmadi. Pochta, parol va internetni tekshiring.',close:'Yopish',newPass:'Yangi parol',savePass:'Parolni saqlash',kids:'Agar 13 yoshga to‘lmagan bo‘lsangiz, akkauntni ota-onangiz yaratadi.',priv:'Maxfiylik siyosati',noteIn:'Natijalar akkauntingizda saqlangan.',pts:'ball',days:'kun ketma-ket',camps:'bekat',road:'Karvon yo‘li',note:'Bu prototip: boshlovchilar uchun 6 ta dars. Natijalar faqat shu brauzerda saqlanadi.',reset:'Yo‘lni boshidan boshlash',sure:'Natijalar o‘chirilsinmi? Yana bir marta bosing',quit:'Chiqish',all:'Butun yo‘l bosib o‘tildi. Istalgan bekatni takrorlang.',time:'Dars taxminan uch daqiqa davom etadi.',done:'O‘tilgan, takrorlash mumkin',go:'Darsni boshlash',lock:'Oldingi bekatdan keyin ochiladi',to:'Bu o‘zbekcha qanday bo‘ladi?',from:'Bu inglizcha qanday bo‘ladi?',hear:'Nimani eshitdingiz?',listen:'Tinglash',skip:'Hozir tinglay olmayman',was:'So‘z: ',match:'Juftlarni toping',pairs:'Barcha juftlar topildi.',build:'Gapni tuzing',mine:'Sizning gapingiz',check:'Tekshirish',next:'Davom etish',yes:'To‘g‘ri!',no:'Hali emas, bunga yana qaytamiz',right:'To‘g‘ri javob: ',water:'Qolgan suv: ',end:'Bekat o‘tildi: ',miss:n=>`Xatolar: ${n}. Yaxshiroq eslab qolish uchun darsni takrorlang.`,clean:'Birorta ham xato yo‘q, qo‘shimcha +5 ball.',back:'Yo‘lga qaytish',dry:'Suv tugadi',dry2:'Suv to‘ldirib, yana urinib ko‘ring. So‘zlar endi tanish, osonroq bo‘ladi.',again:'Qayta urinish'},
+en:{courses:'All speakUP courses',dailyT:'Daily challenge',dailyGo:'3 new words and review, 20 points',dailyDone:'Done. New words come tomorrow',newW:'New word',dayEnd:'Daily challenge finished',acc:'My account',login:'Sign in',signup:'Create account',email:'Email',pass:'Password, 8 characters or more',nick:'Leaderboard name (everyone sees it, do not use your real name)',have:'I already have an account',none:'Create a new account',forgot:'Forgot your password?',mail:'Check your email and open the link in it.',out:'Sign out',del:'Delete account and all data',delSure:'Delete forever? Tap again',top:'This week’s leaderboard',me:' (you)',empty:'Nobody has studied this week yet. Be the first!',guest:'Sign in to see the leaderboard and keep your progress on every device.',err:'That did not work. Check your email, password and connection.',close:'Close',newPass:'New password',savePass:'Save password',kids:'If you are under 13, a parent must create the account.',priv:'Privacy policy',noteIn:'Your progress is saved in your account.',pts:'points',days:'day streak',camps:'camps',road:'The caravan road',note:'This is a prototype with 6 beginner lessons. Progress is saved only in this browser.',reset:'Start the road again',sure:'Erase your progress? Tap again',quit:'Exit',all:'You finished the road. Repeat any camp.',time:'A lesson takes about three minutes.',done:'Done, you can repeat it',go:'Start the lesson',lock:'Opens after the camp before it',to:'What does it mean?',from:'Which word is it?',hear:'What did you hear?',listen:'Listen',skip:'I can’t listen now',was:'The word was: ',match:'Match the pairs',pairs:'You found every pair.',build:'Build the sentence',mine:'Your sentence',check:'Check',next:'Continue',yes:'Correct!',no:'Not yet, we will come back to it',right:'Correct answer: ',water:'Water left: ',end:'Camp finished: ',miss:n=>`Mistakes: ${n}. Repeat the lesson to remember more.`,clean:'No mistakes, 5 bonus points.',back:'Back to the road',dry:'You ran out of water',dry2:'Fill your bottles and try again. You have seen the words now, so it will be easier.',again:'Try again'}};
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const day=(d=0)=>{const x=new Date;x.setDate(x.getDate()+d);return [x.getFullYear(),x.getMonth()+1,x.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
+let P={xp:0,done:[],streak:0,last:'',lang:/^uz/i.test(navigator.language)?'uz':'ru',daily:'',uid:'',nick:'',q:[]};
+try{P=Object.assign(P,JSON.parse(localStorage.getItem('karvon1')||'{}'))}catch{}
+// Открыто из меню speakUP: ?lang=ru задаёт язык и показывает ссылку назад к курсам
+const from=new URLSearchParams(location.search).get('lang');if(TX[from]){P.lang=from;$('courses').hidden=false}
+if(!TX[P.lang])P.lang='ru';
+const G=()=>TX[P.lang],X=()=>({ru:1,uz:2,en:3})[P.lang];
+const labels=()=>{document.body.dataset.scene=Math.min(P.done.length,6);document.documentElement.lang=P.lang;$('courses').href='/'+P.lang+'/dashboard';document.querySelectorAll('[data-l]').forEach(e=>e.textContent=G()[e.dataset.l]);document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===P.lang))};
+const save=()=>{try{localStorage.setItem('karvon1',JSON.stringify(P))}catch{}};
+let L=null,pick=null,tick=null;
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch{}};
+const canSpeak='speechSynthesis' in window;
+
+function home(){
+ L=null;labels();$('home').hidden=false;$('lesson').hidden=true;
+ const live=P.last===day()||P.last===day(-1);
+ $('xp').textContent=P.xp;$('streak').textContent=live?P.streak:0;$('count').textContent=P.done.length+'/'+LESSONS.length;
+ $('daily').disabled=P.daily===day();$('dailyS').textContent=P.daily===day()?G().dailyDone:G().dailyGo;
+ $('note').textContent=P.uid?G().noteIn:G().note;$('reset').hidden=!!P.uid;$('acc').textContent=P.uid?G().acc:G().signup;
+ const now=LESSONS.findIndex((_,i)=>!P.done.includes(i));
+ $('lead').textContent=now<0?G().all:G().time;
+ $('stops').innerHTML=LESSONS.map((l,i)=>{const d=P.done.includes(i),n=i===now,c=d?'var(--sky)':n?'var(--red)':'var(--line)';
+  return `<button class="stop ${n?'now':''}" data-i="${i}" ${d||n?'':'disabled'}><svg viewBox="0 0 72 66" aria-hidden="true"><path d="M36 6L68 60H4z" style="fill:${c}"/><path d="M36 6L68 60H46z" fill="#000" opacity=".2"/><path d="M36 28L46 60H26z" style="fill:var(--sand)"/><path d="M36 8V0l12 4-12 4" fill="#ffd98a"/></svg><span><b>${l.t[X()-1]}</b>${d?G().done:n?G().go:G().lock}</span></button>`}).join('');
+}
+function daily(){
+ const x=X(),d=new Date,n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%Math.floor(BANK.length/3),b=BANK.slice(n*3,n*3+3);
+ const known=LESSONS.filter((_,i)=>P.done.includes(i)),pool=known.length?known:[LESSONS[0]],old=mix(pool.flatMap(l=>l.w)).slice(0,3),all=[...BANK,...pool.flatMap(l=>l.w)];
+ const opts=(w,k)=>mix([w[k],...mix([...new Set(all.map(y=>y[k]))].filter(y=>y!==w[k])).slice(0,3)]),sn=mix(pool.flatMap(l=>l.s))[0];
+ const to=w=>({k:'pick',h:G().to,say:w[0],a:w[x],o:opts(w,x),en:w[0]}),from=w=>({k:'pick',h:G().from,say:w[x],a:w[0],o:opts(w,0)});
+ const five=[...b,...old.slice(0,1)];
+ const q=[...b.map(w=>({k:'new',say:w[0],tr:w[x],en:w[0]})),...b.map(to),{k:'match',p:five.map(y=>[y[0],y[x]]),r:mix(five.map(y=>y[x]))},from(b[0]),to(old[1]),from(old[2]),
+  {k:'build',ru:sn[x],a:sn[0],tip:sn[x+4],o:mix([...sn[0].split(' '),...sn[4].split(' ')])}];
+ L={i:-1,q,n:0,total:q.length,ok:0,water:5,miss:0};show();
+}
+function start(i){
+ if(i<0)return daily();
+ const l=LESSONS[i],x=X(),w=mix(l.w),q=[];
+ const opts=(x,k)=>mix([x[k],...mix(l.w.filter(y=>y!==x)).slice(0,3).map(y=>y[k])]);
+ const build=s=>({k:'build',ru:s[x],a:s[0],tip:s[x+4],o:mix([...s[0].split(' '),...s[4].split(' ')])});
+ q.push({k:'pick',h:G().to,say:w[0][0],a:w[0][x],o:opts(w[0],x),en:w[0][0]});
+ q.push({k:'pick',h:G().from,say:w[1][x],a:w[1][0],o:opts(w[1],0)});
+ q.push(build(l.s[0]));
+ q.push({k:'match',p:w.slice(2,6).map(y=>[y[0],y[x]]),r:mix(w.slice(2,6).map(y=>y[x]))});
+ q.push(build(l.s[1]));
+ if(canSpeak)q.push({k:'hear',h:G().hear,a:w[2][0],o:opts(w[2],0),en:w[2][0]});
+ q.push({k:'pick',h:G().to,say:w[3][0],a:w[3][x],o:opts(w[3],x),en:w[3][0]});
+ q.push(build(l.s[2]));
+ L={i,q,n:0,total:q.length,ok:0,water:5,miss:0};show();
+}
+function bar(){
+ $('prog').style.width=L.ok/L.total*100+'%';
+ $('water').setAttribute('aria-label',G().water+L.water+'/5');
+ $('water').innerHTML=[0,1,2,3,4].map(i=>`<svg viewBox="0 0 15 22"><path d="M7.500 1Q14 11 14 15a6.500 6.500 0 0 1-13 0Q1 11 7.500 1z" style="fill:${i<L.water?'var(--sky)':'var(--sand2)'}"/></svg>`).join('');
+}
+function show(){
+ labels();$('home').hidden=true;$('lesson').hidden=false;scrollTo(0,0);bar();$('fb').hidden=true;pick=null;
+ const q=L.q[L.n],T=$('task'),N=$('next');N.textContent=G().check;N.disabled=true;N.onclick=check;
+ T.onclick=null;
+ if(q.k==='new'){T.innerHTML=`<h2>${G().newW}</h2><button class="say">${q.say}</button><p style="font-size:23px">${q.tr}</p>`;T.onclick=e=>e.target.closest('.say')&&speak(q.en);speak(q.en);N.disabled=false;N.textContent=G().next;N.onclick=()=>{L.ok++;L.n++;show()};return}
+ if(q.k==='match'){
+  T.innerHTML=`<h2>${G().match}</h2><div class="opts two">${q.p.map((x,i)=>`<button data-e="${x[0]}">${x[0]}</button><button data-r="${q.r[i]}">${q.r[i]}</button>`).join('')}</div>`;
+  let e=null,r=null,left=q.p.length;
+  T.onclick=v=>{const b=v.target.closest('.opts button');if(!b||b.disabled)return;
+   if(b.dataset.e){e?.classList.remove('sel');e=b;speak(b.dataset.e)}else{r?.classList.remove('sel');r=b}
+   b.classList.add('sel');T.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+   if(e&&r){const good=q.p.some(x=>x[0]===e.dataset.e&&x[1]===r.dataset.r);
+    for(const x of[e,r]){x.classList.remove('sel');x.classList.add(good?'good':'bad');if(good){x.disabled=true;x.classList.add('off')}}
+    e=r=null;if(good&&!--left)result(true,G().pairs)}};
+  return;
+ }
+ if(q.k==='build'){
+  T.innerHTML=`<h2>${G().build}</h2><p class="say">${q.ru}</p><div class="tiles" id="made" aria-label="${G().mine}"></div><div class="tiles" id="bank">${q.o.map((x,i)=>`<button data-t="${i}">${x}</button>`).join('')}</div>`;
+  pick=[];
+  T.onclick=v=>{const b=v.target.closest('[data-t]');if(!b||!$('fb').hidden)return;const i=+b.dataset.t;
+   pick=pick.includes(i)?pick.filter(x=>x!==i):[...pick,i];
+   $('made').innerHTML=pick.map(x=>`<button data-t="${x}">${q.o[x]}</button>`).join('');
+   $('bank').querySelectorAll('button').forEach(x=>x.classList.toggle('used',pick.includes(+x.dataset.t)));
+   N.disabled=!pick.length};
+  return;
+ }
+ T.innerHTML=`<h2>${q.h}</h2>${q.k==='hear'?`<button class="say" data-say>${G().listen}</button>`:`<p class="say">${q.say}</p>`}<div class="opts">${q.o.map(x=>`<button data-o="${x}">${x}</button>`).join('')}</div>${q.k==='hear'?`<button class="skip" data-skip>${G().skip}</button>`:''}`;
+ if(q.en)speak(q.en);
+ T.onclick=v=>{if(v.target.closest('[data-say]'))return speak(q.en);if(!$('fb').hidden)return;
+  if(v.target.closest('[data-skip]'))return result(true,G().was+q.a);
+  const b=v.target.closest('[data-o]');if(!b)return;pick=b.dataset.o;T.querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('sel',x===b));N.disabled=false};
+}
+function check(){
+ const q=L.q[L.n];
+ if(q.k==='build'){const good=pick.map(i=>q.o[i]).join(' ')===q.a;speak(q.a);return result(good,(good?'':q.a+'. ')+q.tip)}
+ const good=pick===q.a;$('task').querySelectorAll('[data-o]').forEach(x=>{if(x.dataset.o===q.a)x.classList.add('good');else if(x.dataset.o===pick)x.classList.add('bad')});
+ result(good,good?'':G().right+q.a);
+}
+function result(good,text){
+ if(good)L.ok++;else{L.water--;L.miss++;L.q.push(L.q[L.n])}
+ L.n++;bar();const f=$('fb');f.hidden=false;f.className=good?'':'no';f.innerHTML='<b></b><span></span>';
+ f.firstChild.textContent=good?G().yes:G().no;f.lastChild.textContent=text;
+ const N=$('next');N.disabled=false;N.textContent=G().next;N.onclick=()=>L.water<1?end(false):L.n<L.q.length?show():end(true);N.focus({preventScroll:true});f.scrollIntoView({block:'nearest'});
+}
+function end(win){
+ const i=L.i,T=$('task'),N=$('next');$('fb').hidden=true;T.onclick=null;
+ if(win){const got=i<0?(P.daily===day()?0:20):10+(L.miss?0:5);P.xp+=got;if(i<0)P.daily=day();else if(!P.done.includes(i))P.done.push(i);
+  if(P.uid)P.q.push({id:crypto.randomUUID(),lesson:i,day:day(),perfect:!L.miss});
+  if(P.last!==day()){P.streak=P.last===day(-1)?P.streak+1:1;P.last=day()}save();sync();
+  T.innerHTML=`<div class="end"><strong>+${got}</strong><h2>${i<0?G().dayEnd:G().end+LESSONS[i].t[X()-1]}</h2><p>${L.miss?G().miss(L.miss):i<0?'':G().clean}</p></div>`;
+  N.textContent=G().back;N.onclick=home;
+ }else{T.innerHTML=`<div class="end"><h2>${G().dry}</h2><p>${G().dry2}</p></div>`;N.textContent=G().again;N.onclick=()=>start(i)}
+ L=null;$('quit').onclick=home;scrollTo(0,0);
+}
+$('daily').onclick=daily;
+// ---------- Аккаунты и рейтинг: включаются, когда заполнен config.js ----------
+const blank=(uid='')=>{P={xp:0,done:[],streak:0,last:'',lang:P.lang,daily:'',uid,nick:'',q:[]}};
+const C=window.KARVON||{};let sb=null,mode='signup',busy=false,again=false;
+const refresh=()=>{if(!$('home').hidden)home()};
+async function sync(){
+ if(!sb||!P.uid)return;if(busy){again=true;return}busy=true;const uid=P.uid;
+ try{
+  while(P.uid===uid&&P.q.length){const e=P.q[0],{error}=await sb.rpc('finish',{p_id:e.id,p_lesson:e.lesson,p_day:e.day,p_perfect:e.perfect});
+   if(P.uid!==uid)return;
+   // 22023 и 54000: сервер отклонил само событие. Любая другая ошибка временная, событие ждёт в очереди.
+   if(error&&!['22023','54000'].includes(error.code))return;P.q.shift();save()}
+  const {data,error}=await sb.from('profiles').select('nick,xp,done,streak,last_day,daily_day').eq('id',uid).maybeSingle();
+  if(P.uid!==uid||error||!data||P.q.length)return;
+  Object.assign(P,{nick:data.nick,xp:data.xp,done:data.done,streak:data.streak,last:data.last_day||'',daily:data.daily_day||''});save();refresh();board();
+ }catch{}finally{busy=false;if(again){again=false;sync()}}
+}
+async function board(){
+ const T=$('top');if(!P.uid){T.innerHTML='<li></li>';T.firstChild.textContent=G().guest;return}
+ const {data,error}=await sb.rpc('leaderboard');if(error)return;
+ T.replaceChildren(...(data.length?data:[null]).map((d,i)=>{const li=document.createElement('li');if(!d){li.textContent=G().empty;return li}
+  li.className=d.me?'me':'';li.innerHTML='<b></b><span></span><b></b>';li.children[0].textContent=i+1;li.children[1].textContent=d.nick+(d.me?G().me:'');li.children[2].textContent=d.points;return li}));
+}
+async function signed(u){
+ if(!u){if(P.uid){blank();save();refresh()}board();return}
+ if(P.uid!==u.id){const g=P.uid?[]:P.done;blank(u.id);save();if(g.length)await sb.rpc('import_guest',{p_done:g})}
+ $('dlg').open&&mode!=='reset'&&$('dlg').close();await sync();refresh();
+}
+function form(m){
+ mode=m;labels();const inn=m==='account',g=G();$('msg').textContent='';$('pass').value='';
+ $('dt').textContent=inn?P.nick||g.acc:m==='reset'?g.newPass:m==='login'?g.login:g.signup;
+ $('why').textContent=inn?g.noteIn:m==='signup'?g.guest+' '+g.kids:'';
+ $('lnick').hidden=m!=='signup';$('lmail').hidden=inn||m==='reset';$('lpass').hidden=inn;$('send').hidden=inn;
+ $('nick').required=m==='signup';$('email').required=m==='signup'||m==='login';$('pass').required=!inn;$('pass').autocomplete=m==='login'?'current-password':'new-password';
+ $('send').textContent=m==='reset'?g.savePass:m==='login'?g.login:g.signup;
+ $('swap').hidden=inn||m==='reset';$('swap').textContent=m==='login'?g.none:g.have;$('forgot').hidden=m!=='login';$('out').hidden=$('del').hidden=!inn;
+ if(!$('dlg').open)$('dlg').showModal();
+}
+$('acc').onclick=()=>form(P.uid?'account':'signup');$('close').onclick=()=>$('dlg').close();$('swap').onclick=()=>form(mode==='login'?'signup':'login');
+const back=location.origin+location.pathname;
+$('form').onsubmit=async e=>{e.preventDefault();const m=mode,email=$('email').value.trim(),password=$('pass').value,B=$('send');B.disabled=true;$('msg').textContent='';
+ try{const {data,error}=m==='signup'?await sb.auth.signUp({email,password,options:{data:{nick:$('nick').value.trim()},emailRedirectTo:back}}):m==='login'?await sb.auth.signInWithPassword({email,password}):await sb.auth.updateUser({password});
+  if(error)throw error;$('pass').value='';if(m==='signup'&&!data.session)$('msg').textContent=G().mail;if(m==='reset')$('dlg').close();
+ }catch{$('msg').textContent=G().err}B.disabled=false};
+$('forgot').onclick=async()=>{const m=$('email');if(!m.value||!m.reportValidity())return m.focus();const {error}=await sb.auth.resetPasswordForEmail(m.value.trim(),{redirectTo:back});$('msg').textContent=error?G().err:G().mail};
+$('out').onclick=async()=>{await sync();await sb.auth.signOut({scope:'local'});$('dlg').close()};
+let sure=0;$('del').onclick=async()=>{if(Date.now()-sure>5000){sure=Date.now();$('del').textContent=G().delSure;return}
+ const {error}=await sb.rpc('delete_me');if(error){$('msg').textContent=G().err;return}await sb.auth.signOut({scope:'local'});$('dlg').close()};
+if(C.url&&C.key){const t=document.createElement('script');t.src='supabase.js';t.onload=()=>{sb=supabase.createClient(C.url,C.key);$('cloud').hidden=false;
+  sb.auth.onAuthStateChange((ev,s)=>setTimeout(()=>{if(ev==='PASSWORD_RECOVERY')form('reset');if(ev!=='TOKEN_REFRESHED')signed(s?.user)},0))};document.body.append(t);addEventListener('online',sync)}
+if(!window.claude&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+$('quit').onclick=home;
+$('langs').onclick=e=>{const b=e.target.closest('[data-g]');if(b){P.lang=b.dataset.g;save();home();if(sb)board()}};
+$('stops').onclick=e=>{const b=e.target.closest('.stop');if(b&&!b.disabled)start(+b.dataset.i)};
+$('reset').onclick=e=>{const b=e.target;if(!tick){b.textContent=G().sure;tick=setTimeout(()=>{tick=null;b.textContent=G().reset},4000);return}
+ clearTimeout(tick);tick=null;b.textContent=G().reset;blank();save();home()};
+const boot=d=>{if(d?.L&&d.L.water>0&&d.L.n<d.L.q.length){L=d.L;show()}else home()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({L}));
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script>
+</body>
+</html>

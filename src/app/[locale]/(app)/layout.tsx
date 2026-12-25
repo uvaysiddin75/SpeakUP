@@ -1,3 +1,5 @@
+import { auth } from "@/auth";
+import { redirect } from "@/i18n/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { AppTopBar } from "@/components/layout/app-top-bar";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
@@ -13,6 +15,10 @@ export default async function AppLayout({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+
+  // Lessons are for signed-in learners. The proxy catches missing cookies, this catches expired ones.
+  const session = await auth();
+  if (!session?.user?.id) redirect({ href: "/login", locale });
 
   return (
     <div className="app-shell-bg flex min-h-screen bg-background">
