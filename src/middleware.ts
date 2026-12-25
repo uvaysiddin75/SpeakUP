@@ -5,7 +5,7 @@ import { locales, routing } from "./i18n/routing";
 const handleI18n = createMiddleware(routing);
 
 /** Pages that open without an account. Everything else asks the visitor to sign in. */
-const PUBLIC_PATHS = ["", "/login", "/register"];
+const PUBLIC_PATHS = ["", "/login", "/register", "/privacy"];
 
 export default function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
