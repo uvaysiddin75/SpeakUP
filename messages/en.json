@@ -278,7 +278,10 @@
       "bad_login": "Wrong email or password.",
       "invalid": "Check the fields and try again.",
       "server": "Something went wrong. Try again later."
-    }
+    },
+    "signOutTitle": "Account",
+    "signOutHint": "Your progress is saved and will be here when you come back.",
+    "signOut": "Sign out"
   },
   "levelLock": {
     "badge": "Locked",
@@ -319,5 +322,39 @@
       "test1": "First test passed",
       "test10": "10 tests passed"
     }
+  },
+  "book": {
+    "title": "A1 grammar book",
+    "intro": "Each lesson is a small book: a rule, examples with sound, a check, listening, reading and writing. Then you take a test, and the next lesson opens.",
+    "continue": "Continue: {lesson}",
+    "done": "{done} of {total} lessons done",
+    "empty": "The lessons are not published yet.",
+    "pages": "{count} pages",
+    "unitTest": "Unit test",
+    "locked": "Locked",
+    "goal": "What you will learn",
+    "rule": "Rule",
+    "examples": "Examples",
+    "check": "Check yourself",
+    "listening": "Listening",
+    "listeningHint": "Press the button, listen and choose the sentence you hear.",
+    "reading": "Reading",
+    "questions": "Questions about the text",
+    "writing": "Writing",
+    "listen": "Listen to sentence {n}",
+    "play": "Listen",
+    "right": "Correct!",
+    "tryAgain": "Not this one. Try again.",
+    "back": "Back",
+    "next": "Next",
+    "page": "Page {page} of {total}",
+    "yourText": "Your text",
+    "save": "Save and compare",
+    "words": "{count, plural, one {# word} other {# words}}",
+    "saveError": "The text was not saved. Check your connection and try again.",
+    "compare": "Saved. Compare your text with a sample answer:",
+    "writingTitle": "Writing",
+    "writingIntro": "Choose a task, write a few sentences and compare them with a sample answer. Your texts are saved.",
+    "written": "Written"
   }
 }

@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { ThemeSwitcher } from "@/components/ui/theme-switcher";
+import { SignOutCard } from "@/components/settings/sign-out-card";
 import { SoundSettingsPanel } from "@/components/settings/sound-settings-panel";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -53,6 +54,8 @@ export default async function SettingsPage({
             <SoundSettingsPanel />
           </CardContent>
         </Card>
+
+        <SignOutCard />
       </div>
     </div>
   );

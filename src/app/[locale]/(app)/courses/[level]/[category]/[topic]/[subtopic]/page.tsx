@@ -10,7 +10,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { Link } from "@/i18n/navigation";
+import { LessonBook } from "@/components/lesson/lesson-book";
 import { getA1Lesson } from "@/data/a1";
+import { buildBook } from "@/data/a1/book";
+import { getSavedWriting } from "@/services/writing-service";
 import { getQuizHref } from "@/lib/curriculum";
 import {
   buildCourseBreadcrumbs,
@@ -47,6 +50,10 @@ export default async function CourseSubtopicPage({
   if (!subtopic) notFound();
 
   const written = levelSlug === "a1" ? getA1Lesson(subtopic.slug) : undefined;
+  const savedText =
+    written && session?.user?.id
+      ? (await getSavedWriting(session.user.id))[written.slug]
+      : undefined;
   const language = locale === "ru" || locale === "uz" ? locale : "en";
 
   const tHome = await getTranslations("home");
@@ -122,6 +129,10 @@ export default async function CourseSubtopicPage({
         </div>
       </div>
 
+      {written ? (
+        <LessonBook {...buildBook(written, language)} savedText={savedText} />
+      ) : (
+        <>
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
@@ -131,7 +142,7 @@ export default async function CourseSubtopicPage({
         </CardHeader>
         <CardContent>
           <div className="prose prose-sm max-w-none whitespace-pre-wrap text-foreground dark:prose-invert">
-            {written?.rule[language] ?? subtopic.lesson.explanation}
+            {subtopic.lesson.explanation}
           </div>
         </CardContent>
       </Card>
@@ -156,6 +167,8 @@ export default async function CourseSubtopicPage({
           ))}
         </CardContent>
       </Card>
+        </>
+      )}
 
       {subtopic.lesson.vocabulary && subtopic.lesson.vocabulary.length > 0 ? (
         <Card>
