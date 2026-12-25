@@ -2,7 +2,7 @@
  * SpeakUp seed: admin user, skill content and the hand-written A1 grammar.
  */
 import { CefrCode, PrismaClient, Role } from "@prisma/client";
-import { publishA1 } from "../src/services/publish-a1";
+import { publishGrammar } from "../src/services/publish-grammar";
 import { publishTexts } from "../src/services/publish-texts";
 import { seedSkillContent } from "./seed-skills";
 
@@ -36,7 +36,7 @@ async function main() {
   await seedAdmin();
   console.log("✓ admin user");
   console.table(await seedSkillContent(prisma));
-  console.table(await publishA1(prisma));
+  console.table(await publishGrammar(prisma));
   console.table(await publishTexts(prisma));
   console.log("✅ Seed completed");
 }

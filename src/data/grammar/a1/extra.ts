@@ -1,13 +1,7 @@
-/** Reading, listening and writing for each A1 lesson, keyed by lesson slug. */
-export interface A1Extra {
-  text: string;
-  /** Question, right answer, wrong answers */
-  questions: [question: string, right: string, ...wrong: string[]][];
-  task: { en: string; ru: string; uz: string };
-  model: string;
-}
+import type { LessonExtra } from "@/data/grammar/types";
 
-export const A1_EXTRA: Record<string, A1Extra> = {
+/** Reading, questions and writing for the first five A1 units, by lesson slug. */
+export const A1_EXTRA: Record<string, LessonExtra> = {
   "am-is-are": {
     text: "Hello! I am Dilnoza. I am fifteen years old. I am from Samarkand. My father is a driver, and my mother is a nurse. My brothers are students. We are a happy family.",
     questions: [["Where is Dilnoza from?", "Samarkand", "Bukhara", "Tashkent"], ["What is her mother's job?", "She is a nurse.", "She is a driver.", "She is a teacher."], ["Who are students?", "Her brothers", "Her parents", "Her friends"]],

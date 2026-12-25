@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
+import type { CefrCode } from "@prisma/client";
 import { z } from "zod";
 import { auth } from "@/auth";
-import { getA1Lesson } from "@/data/a1";
-import { A1_EXTRA } from "@/data/a1/extra";
+import { findLesson } from "@/data/grammar";
 import { prisma } from "@/lib/prisma";
 import { recordMeaningfulActivity } from "@/services/progress-service";
 
@@ -16,15 +16,17 @@ export async function POST(request: Request) {
   if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const parsed = schema.safeParse(await request.json().catch(() => null));
-  const lesson = parsed.success ? getA1Lesson(parsed.data.slug) : undefined;
-  if (!parsed.success || !lesson) return NextResponse.json({ error: "Invalid" }, { status: 400 });
+  const found = parsed.success ? findLesson(parsed.data.slug) : undefined;
+  if (!parsed.success || !found) return NextResponse.json({ error: "Invalid" }, { status: 400 });
 
   const { slug, text } = parsed.data;
-  const values = { title: lesson.title, prompt: A1_EXTRA[slug].task.en, minWords: 10 };
+  const { lesson } = found;
+  const levelCode = found.level.toUpperCase() as CefrCode;
+  const values = { title: lesson.title, prompt: lesson.extra.task.en, minWords: 10 };
   const task = await prisma.writingTask.upsert({
-    where: { levelCode_slug: { levelCode: "A1", slug } },
+    where: { levelCode_slug: { levelCode, slug } },
     update: values,
-    create: { levelCode: "A1", slug, ...values },
+    create: { levelCode, slug, ...values },
   });
   const data = { content: text, wordCount: text.split(/\s+/).length, charCount: text.length };
   // One current text per task: saving again replaces it.

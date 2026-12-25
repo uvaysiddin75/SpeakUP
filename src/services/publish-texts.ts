@@ -154,5 +154,16 @@ export async function publishTexts(prisma: PrismaClient) {
     where: { id: { notIn: tasks.map((task) => task.id) } },
     data: { isPublished: false },
   });
-  return { texts: jobs.length, speaking: tasks.length };
+  // Older rows hold an Uzbek apostrophe that was saved in the wrong encoding.
+  const broken = "\u0432\u0402\u0098";
+  const [words] = await prisma.$transaction([
+    prisma.$executeRaw`UPDATE "VocabularyWord" SET "translationUz" = replace("translationUz", ${broken}, '‘') WHERE position(${broken} in "translationUz") > 0`,
+    prisma.$executeRaw`UPDATE "Question" SET
+      "prompt" = replace("prompt", ${broken}, '‘'),
+      "explanation" = replace("explanation", ${broken}, '‘'),
+      "options" = replace("options"::text, ${broken}, '‘')::jsonb,
+      "correctAnswer" = replace("correctAnswer"::text, ${broken}, '‘')::jsonb
+      WHERE position(${broken} in concat("prompt", "explanation", "options"::text, "correctAnswer"::text)) > 0`,
+  ]);
+  return { repairedWords: words, texts: jobs.length, speaking: tasks.length };
 }

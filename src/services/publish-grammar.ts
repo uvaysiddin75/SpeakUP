@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
 import type { Prisma, PrismaClient } from "@prisma/client";
-import { A1_UNITS } from "@/data/a1";
-import type { A1Lesson } from "@/data/a1/types";
+import { GRAMMAR } from "@/data/grammar";
+import { rulePages } from "@/data/grammar/book";
+import type { FullLesson } from "@/data/grammar/types";
 import { CATEGORY_META, LEVEL_META, PASSING_SCORE } from "@/lib/curriculum";
 
 function stableId(prefix: string, key: string) {
@@ -17,7 +18,7 @@ function mixed(options: string[], key: string) {
 
 type Item = { prompt: string; options: string[]; correctAnswer: string; explanation: string };
 
-export function lessonQuestions(lesson: A1Lesson): Item[] {
+export function lessonQuestions(lesson: FullLesson): Item[] {
   const gaps = lesson.gaps.map(([sentence, right, ...wrong]) => ({
     prompt: `Choose the right word: ${sentence}`,
     options: mixed([right, ...wrong], sentence),
@@ -33,7 +34,7 @@ export function lessonQuestions(lesson: A1Lesson): Item[] {
   return [...gaps, ...picks];
 }
 
-export function lessonPractice(lesson: A1Lesson): Item[] {
+export function lessonPractice(lesson: FullLesson): Item[] {
   return lesson.examples.map(([en, ru, uz], index) => {
     const others = lesson.examples.filter((_, i) => i !== index).map(([text]) => text);
     return {
@@ -45,12 +46,24 @@ export function lessonPractice(lesson: A1Lesson): Item[] {
   });
 }
 
-/**
- * Publishes the hand-written A1 grammar and hides every other course topic.
- * Nothing is deleted from learners' progress, and it is safe to run again.
- */
-export async function publishA1(prisma: PrismaClient) {
-  const meta = LEVEL_META[0];
+async function saveQuiz(
+  prisma: PrismaClient,
+  id: string,
+  data: Omit<Prisma.QuizUncheckedCreateInput, "id" | "passScore" | "isPublished">,
+  questionIds: string[],
+) {
+  const values = { ...data, passScore: PASSING_SCORE, isPublished: true };
+  await prisma.quiz.upsert({ where: { id }, update: values, create: { id, ...values } });
+  await prisma.$transaction([
+    prisma.quizQuestion.deleteMany({ where: { quizId: id } }),
+    prisma.quizQuestion.createMany({
+      data: questionIds.map((questionId, order) => ({ quizId: id, questionId, order })),
+    }),
+  ]);
+}
+
+async function saveCategory(prisma: PrismaClient, slug: string) {
+  const meta = LEVEL_META.find((item) => item.slug === slug)!;
   const level = await prisma.level.upsert({
     where: { code: meta.code },
     update: { isPublished: true },
@@ -77,47 +90,33 @@ export async function publishA1(prisma: PrismaClient) {
       order: 1,
     },
   });
+  return { level, category };
+}
 
-  async function saveQuiz(
-    id: string,
-    data: Omit<Prisma.QuizUncheckedCreateInput, "id" | "passScore" | "isPublished">,
-    questionIds: string[],
-  ) {
-    const values = { ...data, passScore: PASSING_SCORE, isPublished: true };
-    await prisma.quiz.upsert({ where: { id }, update: values, create: { id, ...values } });
-    await prisma.$transaction([
-      prisma.quizQuestion.deleteMany({ where: { quizId: id } }),
-      prisma.quizQuestion.createMany({
-        data: questionIds.map((questionId, order) => ({ quizId: id, questionId, order })),
-      }),
-    ]);
-  }
+/** Publishes one unit: its lessons, practice and tests. Safe to run again. */
+export async function publishUnit(prisma: PrismaClient, slug: string, unitIndex: number) {
+  const unit = GRAMMAR[slug]?.[unitIndex];
+  if (!unit) throw new Error(`No unit ${unitIndex} in ${slug}`);
+  const { level, category } = await saveCategory(prisma, slug);
+  const topicData = {
+    title: unit.title,
+    description: unit.description,
+    order: unitIndex + 1,
+    isPublished: true,
+  };
+  const topic = await prisma.topic.upsert({
+    where: { categoryId_slug: { categoryId: category.id, slug: unit.slug } },
+    update: topicData,
+    create: {
+      id: stableId("top", `${level.code}:GRAMMAR:${unit.slug}`),
+      categoryId: category.id,
+      slug: unit.slug,
+      ...topicData,
+    },
+  });
 
-  const topicIds: string[] = [];
-  const quizIds: string[] = [];
-  const allQuestions: string[] = [];
-
-  for (const [unitIndex, unit] of A1_UNITS.entries()) {
-    const topicData = {
-      title: unit.title,
-      description: unit.description,
-      order: unitIndex + 1,
-      isPublished: true,
-    };
-    const topic = await prisma.topic.upsert({
-      where: { categoryId_slug: { categoryId: category.id, slug: unit.slug } },
-      update: topicData,
-      create: {
-        id: stableId("top", `A1:GRAMMAR:${unit.slug}`),
-        categoryId: category.id,
-        slug: unit.slug,
-        ...topicData,
-      },
-    });
-    topicIds.push(topic.id);
-    const unitQuestions: string[] = [];
-
-    for (const [index, lesson] of unit.lessons.entries()) {
+  const perLesson = await Promise.all(
+    unit.lessons.map(async (lesson, index) => {
       const subtopicData = {
         title: lesson.title,
         description: lesson.goal.en,
@@ -128,7 +127,7 @@ export async function publishA1(prisma: PrismaClient) {
         where: { topicId_slug: { topicId: topic.id, slug: lesson.slug } },
         update: subtopicData,
         create: {
-          id: stableId("sub", `A1:GRAMMAR:${unit.slug}:${lesson.slug}`),
+          id: stableId("sub", `${level.code}:GRAMMAR:${unit.slug}:${lesson.slug}`),
           topicId: topic.id,
           slug: lesson.slug,
           ...subtopicData,
@@ -136,9 +135,9 @@ export async function publishA1(prisma: PrismaClient) {
       });
 
       const lessonData = {
-        explanation: lesson.rule.en,
+        explanation: rulePages(lesson.rule.en).join("\n\n"),
         examples: lesson.examples.map(([en, ru, uz]) => ({ en, ru, uz })),
-        estimatedMin: 10,
+        estimatedMin: 20,
       };
       await prisma.lesson.upsert({
         where: { subtopicId: subtopic.id },
@@ -174,11 +173,10 @@ export async function publishA1(prisma: PrismaClient) {
       }));
       await prisma.question.createMany({ data: rows, skipDuplicates: true });
       const ids = rows.map((row) => row.id);
-      unitQuestions.push(...ids);
 
       const quizId = stableId("quiz", `sub:${subtopic.id}`);
-      quizIds.push(quizId);
       await saveQuiz(
+          prisma,
         quizId,
         {
           type: "SUBTOPIC",
@@ -191,52 +189,88 @@ export async function publishA1(prisma: PrismaClient) {
         },
         ids,
       );
-    }
-
-    // The player draws questionCount random questions from everything attached.
-    const topicQuizId = stableId("quiz", `topic:${topic.id}`);
-    quizIds.push(topicQuizId);
-    await saveQuiz(
-      topicQuizId,
-      {
-        type: "TOPIC_FINAL",
-        title: `${unit.title}: final test`,
-        questionCount: 20,
-        levelId: level.id,
-        categoryId: category.id,
-        topicId: topic.id,
-      },
-      unitQuestions,
-    );
-    allQuestions.push(...unitQuestions);
-  }
-
-  const levelQuizId = stableId("quiz", `level:${level.id}`);
-  quizIds.push(levelQuizId);
-  await saveQuiz(
-    levelQuizId,
-    { type: "LEVEL_FINAL", title: "A1 final test", questionCount: 30, levelId: level.id },
-    allQuestions,
+      return ids;
+    }),
   );
 
-  // Hide the generated lessons and their tests.
+  // The player draws questionCount random questions from everything attached.
+  const topicQuizId = stableId("quiz", `topic:${topic.id}`);
+  await saveQuiz(
+    prisma,
+    topicQuizId,
+    {
+      type: "TOPIC_FINAL",
+      title: `${unit.title}: final test`,
+      questionCount: 20,
+      levelId: level.id,
+      categoryId: category.id,
+      topicId: topic.id,
+    },
+    perLesson.flat(),
+  );
+  return { lessons: unit.lessons.length, questions: perLesson.flat().length };
+}
+
+/**
+ * Builds the final test of each level and hides every course topic that is not
+ * in the book. Nothing is deleted from learners' progress.
+ */
+export async function finishGrammar(prisma: PrismaClient) {
+  const topicIds: string[] = [];
+  const quizIds: string[] = [];
+  const categoryIds: string[] = [];
+  for (const [slug, units] of Object.entries(GRAMMAR)) {
+    const { level, category } = await saveCategory(prisma, slug);
+    categoryIds.push(category.id);
+    const topics = await prisma.topic.findMany({
+      where: { categoryId: category.id, slug: { in: units.map((unit) => unit.slug) } },
+      select: { id: true, subtopics: { select: { id: true, slug: true } } },
+    });
+    if (topics.length !== units.length) throw new Error(`Publish every unit of ${slug} first`);
+    const lessonSlugs = new Set(units.flatMap((unit) => unit.lessons.map((lesson) => lesson.slug)));
+    const topicQuizIds = topics.map((topic) => stableId("quiz", `topic:${topic.id}`));
+    topicIds.push(...topics.map((topic) => topic.id));
+    quizIds.push(
+      ...topicQuizIds,
+      ...topics.flatMap((topic) =>
+        topic.subtopics
+          .filter((subtopic) => lessonSlugs.has(subtopic.slug))
+          .map((subtopic) => stableId("quiz", `sub:${subtopic.id}`)),
+      ),
+    );
+
+    const questions = await prisma.quizQuestion.findMany({
+      where: { quizId: { in: topicQuizIds } },
+      select: { questionId: true },
+    });
+    const levelQuizId = stableId("quiz", `level:${level.id}`);
+    quizIds.push(levelQuizId);
+    await saveQuiz(
+      prisma,
+      levelQuizId,
+      { type: "LEVEL_FINAL", title: `${level.code} final test`, questionCount: 30, levelId: level.id },
+      questions.map((question) => question.questionId),
+    );
+  }
+
   await prisma.topic.updateMany({
     where: { id: { notIn: topicIds } },
     data: { isPublished: false },
   });
   await prisma.category.updateMany({
-    where: { id: { not: category.id } },
+    where: { id: { notIn: categoryIds } },
     data: { isPublished: false },
   });
   const hidden = await prisma.quiz.updateMany({
     where: { id: { notIn: quizIds }, levelId: { not: null } },
     data: { isPublished: false },
   });
+  return { hiddenTests: hidden.count };
+}
 
-  return {
-    units: A1_UNITS.length,
-    lessons: A1_UNITS.reduce((sum, unit) => sum + unit.lessons.length, 0),
-    questions: allQuestions.length,
-    hiddenTests: hidden.count,
-  };
+export async function publishGrammar(prisma: PrismaClient) {
+  for (const [slug, units] of Object.entries(GRAMMAR)) {
+    for (const index of units.keys()) await publishUnit(prisma, slug, index);
+  }
+  return finishGrammar(prisma);
 }

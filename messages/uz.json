@@ -324,8 +324,8 @@
     }
   },
   "book": {
-    "title": "A1 grammatika kitobi",
-    "intro": "Har bir dars kichik kitobga o‘xshaydi: qoida, ovozli misollar, tekshiruv, tinglash, o‘qish va yozish. Keyin test topshirasiz va navbatdagi dars ochiladi.",
+    "title": "Grammatika darsligi {level}",
+    "intro": "Har bir dars kichik kitobdek: qoidalar, jadval, ovozli misollar, ko‘p uchraydigan xatolar, mashqlar, tinglash, o‘qish, so‘zlar va yozish. Keyin test, va navbatdagi dars ochiladi.",
     "continue": "Davom ettirish: {lesson}",
     "done": "{total} ta darsdan {done} tasi o‘tildi",
     "empty": "Darslar hali e’lon qilinmagan.",
@@ -355,6 +355,16 @@
     "compare": "Saqlandi. Matningizni namuna bilan solishtiring:",
     "writingTitle": "Yozish",
     "writingIntro": "Topshiriqni tanlang, bir necha gap yozing va namuna bilan solishtiring. Matnlaringiz saqlanadi.",
-    "written": "Yozilgan"
+    "written": "Yozilgan",
+    "levels": "Darajalar",
+    "levelClosed": "{level} {previous} darajasining {percent}% ida ochiladi",
+    "forms": "Jadval",
+    "mistakes": "Ko‘p uchraydigan xatolar",
+    "build": "Gap tuzing",
+    "buildHint": "So‘zlarni to‘g‘ri tartibda bosing.",
+    "clear": "Qaytadan",
+    "wordList": "Matndagi so‘zlar",
+    "wrongLabel": "Noto‘g‘ri",
+    "rightLabel": "To‘g‘ri"
   }
 }

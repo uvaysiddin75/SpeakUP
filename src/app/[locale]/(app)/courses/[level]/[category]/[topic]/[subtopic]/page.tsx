@@ -11,8 +11,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { Link } from "@/i18n/navigation";
 import { LessonBook } from "@/components/lesson/lesson-book";
-import { getA1Lesson } from "@/data/a1";
-import { buildBook } from "@/data/a1/book";
+import { findLesson } from "@/data/grammar";
+import { buildBook } from "@/data/grammar/book";
+import { getLessonWords } from "@/services/lesson-words";
 import { getSavedWriting } from "@/services/writing-service";
 import { getQuizHref } from "@/lib/curriculum";
 import {
@@ -51,11 +52,15 @@ export default async function CourseSubtopicPage({
   );
   if (!subtopic) notFound();
 
-  const written = levelSlug === "a1" ? getA1Lesson(subtopic.slug) : undefined;
-  const savedText =
-    written && session?.user?.id
-      ? (await getSavedWriting(session.user.id))[written.slug]
-      : undefined;
+  const found = findLesson(subtopic.slug);
+  const written = found?.level === levelSlug ? found.lesson : undefined;
+  const [saved, words] = written
+    ? await Promise.all([
+        session?.user?.id ? getSavedWriting(session.user.id) : {},
+        getLessonWords(written.extra.text),
+      ])
+    : [{}, []];
+  const savedText = written ? (saved as Record<string, string>)[written.slug] : undefined;
   const language = locale === "ru" || locale === "uz" ? locale : "en";
 
   const tHome = await getTranslations("home");
@@ -109,7 +114,7 @@ export default async function CourseSubtopicPage({
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="primary">{subtopic.levelCode}</Badge>
-          <Badge variant="default">{subtopic.categoryName}</Badge>
+          <Badge variant="default">{u(subtopic.categoryName)}</Badge>
           <Badge variant="accent">
             {tCourses("estimatedMin", { count: subtopic.lesson.estimatedMin })}
           </Badge>
@@ -132,7 +137,7 @@ export default async function CourseSubtopicPage({
       </div>
 
       {written ? (
-        <LessonBook {...buildBook(written, language)} savedText={savedText} />
+        <LessonBook {...buildBook(written, language)} words={words} savedText={savedText} />
       ) : (
         <>
       <Card>
@@ -220,13 +225,13 @@ export default async function CourseSubtopicPage({
       />
 
       <div className="flex flex-col gap-3 sm:flex-row">
-        <Button variant="secondary" className="flex-1" asChild>
+        <Button variant="secondary" className="sm:flex-1" asChild>
           <Link href={practiceHref}>
             <PenLine className="h-4 w-4" aria-hidden />
             {tCourses("practice")}
           </Link>
         </Button>
-        <Button className="flex-1" asChild>
+        <Button className="sm:flex-1" asChild>
           <Link href={getQuizHref(subtopic.quizId, testFallback)}>
             <ClipboardCheck className="h-4 w-4" aria-hidden />
             {tCourses("startTest")}

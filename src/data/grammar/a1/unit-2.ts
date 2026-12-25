@@ -1,6 +1,6 @@
-import type { A1Unit } from "./types";
+import type { GrammarUnit } from "@/data/grammar/types";
 
-export const UNIT_2: A1Unit = {
+export const UNIT_2: GrammarUnit = {
   slug: "people-and-things",
   title: "2. People and things",
   description: "Name things, count them and say what you have.",
