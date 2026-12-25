@@ -278,7 +278,10 @@
       "bad_login": "Pochta yoki parol noto‘g‘ri.",
       "invalid": "Maydonlarni tekshirib, qayta urinib ko‘ring.",
       "server": "Xatolik yuz berdi. Keyinroq urinib ko‘ring."
-    }
+    },
+    "signOutTitle": "Akkaunt",
+    "signOutHint": "Natijalaringiz saqlangan, qaytganingizda shu yerda bo‘ladi.",
+    "signOut": "Akkauntdan chiqish"
   },
   "levelLock": {
     "badge": "Yopiq",
@@ -319,5 +322,39 @@
       "test1": "Birinchi test topshirildi",
       "test10": "10 ta test topshirildi"
     }
+  },
+  "book": {
+    "title": "A1 grammatika kitobi",
+    "intro": "Har bir dars kichik kitobga o‘xshaydi: qoida, ovozli misollar, tekshiruv, tinglash, o‘qish va yozish. Keyin test topshirasiz va navbatdagi dars ochiladi.",
+    "continue": "Davom ettirish: {lesson}",
+    "done": "{total} ta darsdan {done} tasi o‘tildi",
+    "empty": "Darslar hali e’lon qilinmagan.",
+    "pages": "{count} bet",
+    "unitTest": "Bo‘lim testi",
+    "locked": "Yopiq",
+    "goal": "Nimani o‘rganasiz",
+    "rule": "Qoida",
+    "examples": "Misollar",
+    "check": "O‘zingizni tekshiring",
+    "listening": "Tinglash",
+    "listeningHint": "Tugmani bosing, tinglang va eshitgan gapingizni tanlang.",
+    "reading": "O‘qish",
+    "questions": "Matn bo‘yicha savollar",
+    "writing": "Yozish",
+    "listen": "{n}-gapni tinglash",
+    "play": "Tinglash",
+    "right": "To‘g‘ri!",
+    "tryAgain": "Bu emas. Yana urinib ko‘ring.",
+    "back": "Orqaga",
+    "next": "Keyingi",
+    "page": "{page}-bet, jami {total}",
+    "yourText": "Sizning matningiz",
+    "save": "Saqlash va solishtirish",
+    "words": "{count} ta so‘z",
+    "saveError": "Matn saqlanmadi. Internetni tekshirib, qayta urinib ko‘ring.",
+    "compare": "Saqlandi. Matningizni namuna bilan solishtiring:",
+    "writingTitle": "Yozish",
+    "writingIntro": "Topshiriqni tanlang, bir necha gap yozing va namuna bilan solishtiring. Matnlaringiz saqlanadi.",
+    "written": "Yozilgan"
   }
 }

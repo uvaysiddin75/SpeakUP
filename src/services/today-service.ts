@@ -10,13 +10,17 @@ export function dayNumber(date: Date) {
   return Math.floor((date.getTime() + TASHKENT_OFFSET) / DAY);
 }
 
+/** Older accounts also start from the first words, on the day this page appeared. */
+const LAUNCH_DAY = dayNumber(new Date("2026-12-26T00:00:00+05:00"));
+
 export async function getToday(userId: string, now = new Date()) {
   const user = await prisma.user.findUniqueOrThrow({
     where: { id: userId },
     select: { name: true, username: true, createdAt: true, streak: true, lastActiveAt: true },
   });
   // Everyone starts from the first words on the day they join.
-  const day = Math.max(0, dayNumber(now) - dayNumber(user.createdAt));
+  const start = Math.max(dayNumber(user.createdAt), LAUNCH_DAY);
+  const day = Math.max(0, dayNumber(now) - start);
 
   const wordFilter = { isPublished: true, topic: { isPublished: true } };
   const topicFilter = { isPublished: true };
