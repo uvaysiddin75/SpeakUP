@@ -324,8 +324,8 @@
     }
   },
   "book": {
-    "title": "A1 grammar book",
-    "intro": "Each lesson is a small book: a rule, examples with sound, a check, listening, reading and writing. Then you take a test, and the next lesson opens.",
+    "title": "Grammar book {level}",
+    "intro": "Each lesson is a small book: rules, a table, examples with sound, common mistakes, exercises, listening, reading, words and writing. Then a test opens the next lesson.",
     "continue": "Continue: {lesson}",
     "done": "{done} of {total} lessons done",
     "empty": "The lessons are not published yet.",
@@ -355,6 +355,16 @@
     "compare": "Saved. Compare your text with a sample answer:",
     "writingTitle": "Writing",
     "writingIntro": "Choose a task, write a few sentences and compare them with a sample answer. Your texts are saved.",
-    "written": "Written"
+    "written": "Written",
+    "levels": "Levels",
+    "levelClosed": "{level} opens at {percent}% of {previous}",
+    "forms": "Table",
+    "mistakes": "Common mistakes",
+    "build": "Build the sentence",
+    "buildHint": "Tap the words in the right order.",
+    "clear": "Start again",
+    "wordList": "Words from the text",
+    "wrongLabel": "Wrong",
+    "rightLabel": "Right"
   }
 }

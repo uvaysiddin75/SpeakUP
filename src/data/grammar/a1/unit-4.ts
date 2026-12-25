@@ -1,6 +1,6 @@
-import type { A1Unit } from "./types";
+import type { GrammarUnit } from "@/data/grammar/types";
 
-export const UNIT_4: A1Unit = {
+export const UNIT_4: GrammarUnit = {
   slug: "places-and-time",
   title: "4. Places and time",
   description: "Say where things are, when they happen and how often.",

@@ -153,6 +153,56 @@ Say what you can do and ask for help.|Скажите, что умеете, и п
 Say what is happening now.|Скажите, что происходит сейчас.|Hozir nima bo‘layotganini ayting.
 Talk about food and shopping.|Говорите о еде и покупках.|Ovqat va xarid haqida gapiring.
 Talk about yesterday.|Расскажите о вчерашнем дне.|Kecha haqida gapiring.
+Give instructions, talk about other people and what you enjoy.|Просьбы, другие люди и то, что вам нравится.|Iltimos va ko‘rsatmalar, boshqalar va sizga yoqadigan ishlar.
+Tell people what to do and what not to do.|Попросить или велеть что-то сделать и чего-то не делать.|Biror ishni qilishni yoki qilmaslikni aytish.
+Say who something belongs to.|Сказать, чья это вещь.|Narsa kimniki ekanini aytish.
+Use short words after verbs and prepositions.|Сказать «меня, ему, их» после глагола.|Fe’ldan keyin «meni, unga, ularni» deyish.
+Say what you enjoy doing.|Сказать, чем вы любите заниматься.|Nima qilishni yoqtirishingizni aytish.
+Ask anything you need, count, and order politely.|Задавайте любые вопросы, считайте и вежливо заказывайте.|Istagan savolingizni bering, sanang va muloyim buyurtma qiling.
+Ask for the information you need.|Спросить именно то, что хотите узнать.|Bilmoqchi bo‘lgan narsangizni so‘rash.
+Ask about amounts and prices.|Спросить о количестве и цене.|Miqdor va narx haqida so‘rash.
+Choose between a, the and nothing.|Выбрать a, the или ничего.|a, the yoki hech nima tanlash.
+Order and offer politely.|Вежливо заказать и предложить.|Muloyim buyurtma berish va taklif qilish.
+Tell people what happened and ask about the past.|Рассказывайте о прошлом и спрашивайте о нём.|O‘tmish haqida gapiring va so‘rang.
+Talk about finished actions with regular verbs.|Рассказать о том, что закончилось, с правильными глаголами.|Tugagan ishlar haqida to‘g‘ri fe’llar bilan gapirish.
+Use the most common irregular verbs.|Пользоваться самыми частыми неправильными глаголами.|Eng ko‘p uchraydigan noto‘g‘ri fe’llarni ishlatish.
+Say no and ask questions about the past.|Отрицать и спрашивать о прошлом.|O‘tmish haqida inkor va savol gaplar tuzish.
+Talk about old habits that have changed.|Рассказать о прежних привычках, которых больше нет.|Endi yo‘q bo‘lgan eski odatlar haqida gapirish.
+Say what is bigger, better or just the same.|Скажите, что больше, лучше или одинаково.|Nima kattaroq, yaxshiroq yoki bir xil ekanini ayting.
+Compare two people, places or things.|Сравнить двух людей, два места или предмета.|Ikki odam, joy yoki narsani solishtirish.
+Say what is number one in a group.|Сказать, кто или что на первом месте.|Guruhda eng birinchisi qaysiligini aytish.
+Say that things are the same or not the same.|Сказать, что предметы одинаковые или нет.|Narsalar bir xil yoki bir xil emasligini aytish.
+Say that something is more than you need, or just right.|Сказать «слишком» и «достаточно».|«Haddan tashqari» va «yetarli» deyish.
+Describe a scene, join ideas and add detail.|Опишите сцену, соедините мысли, добавьте подробности.|Voqeani tasvirlang, fikrlarni bog‘lang, tafsilot qo‘shing.
+Say what was in progress at a moment in the past.|Сказать, что происходило в какой-то момент в прошлом.|O‘tmishdagi bir paytda nima bo‘layotganini aytish.
+Join a long action and a short one.|Соединить долгое действие и короткое.|Davomli va qisqa ishni bog‘lash.
+Join ideas and give reasons.|Соединить мысли и объяснить причину.|Fikrlarni bog‘lash va sababni aytish.
+Say exactly which person or thing you mean.|Уточнить, о ком или о чём вы говорите.|Aynan kim yoki nima haqida gapirayotganingizni aytish.
+Plans, promises, guesses and conditions.|Планы, обещания, догадки и условия.|Rejalar, va’dalar, taxminlar va shartlar.
+Talk about plans and things you can see coming.|Рассказать о планах и о том, что вот-вот случится.|Rejalar va endi bo‘ladigan narsalar haqida gapirish.
+Make promises, offers and guesses.|Обещать, предложить и предположить.|Va’da berish, taklif qilish va taxmin qilish.
+Talk about things that are already arranged.|Говорить о том, о чём уже договорились.|Kelishib qo‘yilgan narsalar haqida gapirish.
+Talk about a condition and its result.|Говорить об условии и результате.|Shart va uning natijasi haqida gapirish.
+Say what is necessary, allowed, wise or possible.|Скажите, что нужно, можно, разумно или возможно.|Nima shart, mumkin, to‘g‘ri yoki ehtimol ekanini ayting.
+Talk about strong rules.|Говорить о строгих правилах.|Qat’iy qoidalar haqida gapirish.
+Say what is necessary and what isn't.|Сказать, что нужно и что необязательно.|Nima kerak va nima shart emasligini aytish.
+Give and ask for advice.|Дать совет и попросить его.|Maslahat berish va so‘rash.
+Ask politely, and say that something is possible.|Вежливо попросить и сказать «возможно».|Muloyim so‘rash va «ehtimol» deyish.
+Join the past to now: what you have done, seen and just finished.|Свяжите прошлое с настоящим: что вы сделали, видели и только что закончили.|O‘tmishni hozir bilan bog‘lang: nima qildingiz, ko‘rdingiz va hozirgina tugatdingiz.
+Talk about experiences in your life.|Говорить о своём жизненном опыте.|Hayotingizdagi tajribalar haqida gapirish.
+Give news about things you have or haven't done.|Сообщить, что уже сделано, а что ещё нет.|Nima bajarilgani va nima hali bajarilmaganini aytish.
+Say how long something has continued.|Сказать, как долго что-то длится.|Biror narsa qancha vaqtdan beri davom etayotganini aytish.
+Choose between the present perfect and the past simple.|Выбрать между I have done и I did.|I have done va I did dan birini tanlash.
+Speak exactly: how many, who, how and whose.|Говорите точно: сколько, кто, как и чей.|Aniq gapiring: qancha, kim, qanday va kimniki.
+Talk about small and large amounts.|Говорить о малом и большом количестве.|Oz va ko‘p miqdor haqida gapirish.
+Talk about people, things and places without naming them.|Говорить о людях, вещах и местах, не называя их.|Odam, narsa va joylarni nomlamasdan gapirish.
+Say how people do things.|Сказать, как человек что-то делает.|Odam biror ishni qanday qilishini aytish.
+Avoid repeating a noun, and say "by oneself".|Не повторять слово и сказать «сам».|So‘zni takrorlamaslik va «o‘zi» deyish.
+Longer, more natural sentences.|Более длинные и естественные фразы.|Uzunroq va tabiiyroq gaplar.
+Join two verbs correctly.|Правильно соединить два глагола.|Ikki fe’lni to‘g‘ri bog‘lash.
+Say why somebody does something.|Сказать, зачем человек что-то делает.|Odam biror ishni nima uchun qilishini aytish.
+Talk about actions when the person isn't important.|Говорить о действии, когда неважно, кто его делает.|Ishni kim qilgani muhim bo‘lmaganda gapirish.
+Tell somebody what another person said.|Передать чужие слова.|Boshqa odamning gapini yetkazish.
 `;
 
 const TITLES = new Map(

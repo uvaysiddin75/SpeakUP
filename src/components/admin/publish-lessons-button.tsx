@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
-export function PublishLessonsButton() {
+export function PublishLessonsButton({ units }: { units: { level: string; count: number }[] }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -11,18 +11,19 @@ export function PublishLessonsButton() {
     setBusy(true);
     setMessage("");
     try {
-      const done: string[] = [];
-      for (const [part, label] of [
-        ["publish-a1", "A1 grammar"],
-        ["publish-texts", "Reading, listening, speaking"],
-      ]) {
-        setMessage([...done, `${label}…`].join(" "));
-        const response = await fetch(`/api/admin/${part}`, { method: "POST" });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error);
-        done.push(`${label} ✓`);
-        setMessage(done.join(" "));
+      const steps = [
+        ...units.flatMap(({ level, count }) =>
+          Array.from({ length: count }, (_, unit) => `publish-grammar?level=${level}&unit=${unit}`),
+        ),
+        "publish-grammar",
+        "publish-texts",
+      ];
+      for (const [index, step] of steps.entries()) {
+        setMessage(`Step ${index + 1} of ${steps.length}…`);
+        const response = await fetch(`/api/admin/${step}`, { method: "POST" });
+        if (!response.ok) throw new Error(`Step ${step} failed`);
       }
+      setMessage("All lessons are published ✓");
     } catch {
       setMessage("Not finished. It is safe to press the button again.");
     }

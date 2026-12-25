@@ -1,3 +1,4 @@
+import { GRAMMAR } from "@/data/grammar";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { auth } from "@/auth";
@@ -107,7 +108,9 @@ export default async function AdminPage({
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <PublishLessonsButton />
+          <PublishLessonsButton
+            units={Object.entries(GRAMMAR).map(([level, units]) => ({ level, count: units.length }))}
+          />
           <Button asChild variant="outline">
             <Link href="/dashboard">Back to app</Link>
           </Button>

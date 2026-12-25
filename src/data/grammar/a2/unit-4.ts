@@ -1,0 +1,270 @@
+import type { GrammarUnit } from "@/data/grammar/types";
+
+export const UNIT_4: GrammarUnit = {
+  slug: "the-future",
+  title: "4. The future",
+  description: "Plans, promises, guesses and conditions.",
+  lessons: [
+    {
+      slug: "going-to",
+      title: "I'm going to learn",
+      goal: { en: "Talk about plans and things you can see coming.", ru: "Рассказать о планах и о том, что вот-вот случится.", uz: "Rejalar va endi bo‘ladigan narsalar haqida gapirish." },
+      rule: {
+        en: [
+          "am / is / are + going to + verb = a plan you already have.\nI'm going to learn Spanish this year.",
+          "Also for things you can see coming: Look at those clouds! It's going to rain.",
+          "Question: Are you going to call her? In fast speech you hear \"gonna\". Don't write it.",
+        ],
+        ru: [
+          "am / is / are + going to + глагол говорит о готовом плане.\nI'm going to learn Spanish. Собираюсь учить испанский.",
+          "Ещё так говорят о том, что уже видно по признакам:\nLook at those clouds! It's going to rain. Сейчас пойдёт дождь.",
+          "Вопрос: Are you going to call her?\nОтрицание: I'm not going to wait.\n\nВ быстрой речи слышно gonna. Писать так не стоит.",
+        ],
+        uz: [
+          "am / is / are + going to + fe’l tayyor rejani bildiradi.\nI'm going to learn Spanish. Ispan tilini o‘rganmoqchiman.",
+          "Belgilaridan ko‘rinib turgan narsa haqida ham shunday deymiz:\nLook at those clouds! It's going to rain. Hozir yomg‘ir yog‘adi.",
+          "Savol: Are you going to call her?\nInkor: I'm not going to wait.\n\nTez nutqda gonna eshitiladi. Bunday yozmagan ma’qul.",
+        ],
+      },
+      forms: [
+        ["+", "–", "?"],
+        ["I'm going to cook.", "I'm not going to cook.", "Are you going to cook?"],
+        ["He's going to stay.", "He isn't going to stay.", "Is he going to stay?"],
+        ["We're going to win.", "We aren't going to win.", "Are we going to win?"],
+      ],
+      examples: [
+        ["I'm going to learn Spanish.", "Я собираюсь учить испанский.", "Ispan tilini o‘rganmoqchiman."],
+        ["She isn't going to come.", "Она не собирается приходить.", "U kelmoqchi emas."],
+        ["What are you going to wear?", "Что ты собираешься надеть?", "Nima kiymoqchisan?"],
+        ["It's going to rain.", "Сейчас пойдёт дождь.", "Hozir yomg‘ir yog‘adi."],
+        ["They're going to have a baby.", "У них будет ребёнок.", "Ular farzand kutyapti."],
+      ],
+      mistakes: [
+        ["I going to sleep.", "I'm going to sleep.", "Без am, is, are фраза не работает.", "am, is, are siz gap to‘liq emas."],
+        ["I'm going to buying it.", "I'm going to buy it.", "После to начальная форма.", "to dan keyin boshlang‘ich shakl."],
+      ],
+      gaps: [
+        ["I ___ going to visit my aunt on Sunday.", "am", "is", "will"],
+        ["She is going ___ a new job.", "to find", "find", "finding"],
+        ["___ they going to sell the car?", "Are", "Do", "Is"],
+        ["We aren't going ___ in a hotel.", "to stay", "stay", "stayed"],
+        ["Look out! You're ___ fall!", "going to", "will", "going"],
+        ["What ___ he going to say?", "is", "are", "does"],
+        ["My brother is going to ___ a doctor.", "be", "is", "being"],
+        ["I'm ___ going to eat that. It smells bad.", "not", "don't", "no"],
+      ],
+      picks: [
+        ["I'm going to buy a bike.", "I going to buy a bike.", "I'm going buy a bike."],
+        ["Is she going to sing?", "Does she going to sing?", "Is she going sing?"],
+        ["We're not going to wait.", "We don't going to wait.", "We're going not wait."],
+        ["It's going to snow.", "It going snow.", "It's going snow."],
+      ],
+      extra: {
+        text: "This year is going to be different. I'm going to get up at six, and I'm going to run before school. I'm not going to eat sweets. My sister is going to help me with maths, and I'm going to teach her chess. We're going to save money for a trip to Khiva. Mum is reading this over my shoulder. She says, \"First you're going to clean your room.\" Look at her face! She isn't joking.",
+        questions: [
+          ["What is the writer going to do before school?", "Run", "Read", "Play chess"],
+          ["What are they saving money for?", "A trip", "A bike", "Sweets"],
+          ["What does Mum want?", "A clean room", "A good breakfast", "A new chess set"],
+        ],
+        task: { en: "What are you going to do this month? Write 5 plans, and one thing you aren't going to do.", ru: "Что вы собираетесь делать в этом месяце? Напишите 5 планов и одно, чего делать не будете.", uz: "Bu oy nima qilmoqchisiz? 5 ta reja va qilmoqchi bo‘lmagan 1 ta ishni yozing." },
+        model: "I'm going to read two books. I'm going to paint my door. My friend and I are going to visit the museum. I'm going to call my grandmother every week. I'm going to learn to cook soup. I'm not going to be late for school.",
+      },
+    },
+    {
+      slug: "will",
+      title: "I'll help you",
+      goal: { en: "Make promises, offers and guesses.", ru: "Обещать, предложить и предположить.", uz: "Va’da berish, taklif qilish va taxmin qilish." },
+      rule: {
+        en: [
+          "will + verb, the same for every person. Short: I'll, she'll. Negative: won't.",
+          "Use will for something you decide now: The phone is ringing. I'll answer it.\nAlso for promises and guesses: I'll call you. I think it will be cold.",
+          "A plan made before = going to. A decision made now = will.",
+        ],
+        ru: [
+          "will + глагол, одинаково для всех. Коротко: I'll, she'll. Отрицание: won't (will not).",
+          "Will берём, когда решили прямо сейчас:\nThe phone is ringing. I'll answer it.\n\nДля обещаний: I'll call you.\nДля предположений: I think it will be cold.",
+          "Сравните:\nI'm going to paint the room. План уже есть, краска куплена.\nOK, I'll help you. Решил только что.",
+        ],
+        uz: [
+          "will + fe’l, hamma uchun bir xil. Qisqasi: I'll, she'll. Inkori: won't (will not).",
+          "will hozir qaror qilganda ishlatiladi:\nThe phone is ringing. I'll answer it.\n\nVa’da uchun: I'll call you.\nTaxmin uchun: I think it will be cold.",
+          "Solishtiring:\nI'm going to paint the room. Reja bor, bo‘yoq olingan.\nOK, I'll help you. Hozirgina qaror qildim.",
+        ],
+      },
+      forms: [
+        ["+", "–", "?"],
+        ["I'll come.", "I won't come.", "Will you come?"],
+        ["She'll be late.", "She won't be late.", "Will she be late?"],
+        ["It'll be fine.", "It won't be easy.", "Will it rain?"],
+      ],
+      examples: [
+        ["I'll help you.", "Я тебе помогу.", "Senga yordam beraman."],
+        ["Don't worry, I won't tell anyone.", "Не волнуйся, я никому не скажу.", "Xavotir olma, hech kimga aytmayman."],
+        ["I think our team will win.", "Думаю, наша команда выиграет.", "O‘ylaymanki, jamoamiz yutadi."],
+        ["Will you be at home tonight?", "Ты будешь дома вечером?", "Kechqurun uyda bo‘lasanmi?"],
+        ["It's cold. I'll close the window.", "Холодно. Я закрою окно.", "Sovuq. Derazani yopaman."],
+      ],
+      mistakes: [
+        ["I will to help.", "I will help.", "После will нет to.", "will dan keyin to yo‘q."],
+        ["She will comes.", "She will come.", "После will глагол без s.", "will dan keyin fe’l s olmaydi."],
+      ],
+      gaps: [
+        ["That bag is heavy. I ___ it for you.", "'ll carry", "carry to", "am carry"],
+        ["I promise I ___ be late again.", "won't", "don't", "not will"],
+        ["___ you marry me?", "Will", "Do will", "Are"],
+        ["I think she ___ the exam.", "will pass", "will passes", "wills pass"],
+        ["\"There's no milk.\" \"OK, I ___ some.\"", "'ll buy", "buying", "bought will"],
+        ["Maybe it ___ tomorrow.", "will rain", "rain", "will rains"],
+        ["She ___ be here on Monday. She's on holiday.", "won't", "willn't", "doesn't"],
+        ["What will you ___ after school?", "do", "doing", "to do"],
+      ],
+      picks: [
+        ["I will call you tomorrow.", "I will to call you tomorrow.", "I will calling you tomorrow."],
+        ["He won't come.", "He won't comes.", "He don't will come."],
+        ["Will they be there?", "Will be they there?", "Do they will be there?"],
+        ["I think she will like it.", "I think she will likes it.", "I think she wills like it."],
+      ],
+      extra: {
+        text: "Boy: Will you buy me a lion?\nFather: A lion? Where will it sleep?\nBoy: In my room. I'll give it my bed.\nFather: What will it eat?\nBoy: It'll eat your vegetables. You never finish them.\nFather: It won't like vegetables. It'll eat you!\nBoy: No, it won't. I'll read to it every night. Nobody eats a person in the middle of a story.\nFather: OK. We'll start with a cat.",
+        questions: [
+          ["What does the boy want?", "A lion", "A book", "A new bed"],
+          ["Where will the lion sleep, in his plan?", "In his bed", "In the garden", "In the kitchen"],
+          ["What will the father probably buy?", "A cat", "A lion", "Vegetables"],
+        ],
+        task: { en: "Write 3 promises to your family and 3 guesses about life in twenty years.", ru: "Напишите 3 обещания семье и 3 предположения о жизни через двадцать лет.", uz: "Oilangizga 3 ta va’da va yigirma yildan keyingi hayot haqida 3 ta taxmin yozing." },
+        model: "I'll wash the dishes every evening. I won't shout at my brother. I'll help my grandmother. Cars will fly. People will live on the Moon. Children won't carry heavy bags to school.",
+      },
+    },
+    {
+      slug: "meeting-tomorrow",
+      title: "I'm meeting Ali tomorrow",
+      goal: { en: "Talk about things that are already arranged.", ru: "Говорить о том, о чём уже договорились.", uz: "Kelishib qo‘yilgan narsalar haqida gapirish." },
+      rule: {
+        en: [
+          "Use am / is / are + verb-ing for the future when there is an agreement: a time, a ticket, a booking.\nI'm meeting Ali at five tomorrow.",
+          "Always add a time word, or it means \"now\": I'm leaving on Friday.",
+          "Timetables of trains, lessons and films use the present simple: The train leaves at 7:15.",
+        ],
+        ru: [
+          "Если уже договорились, купили билет или записались, о будущем говорим через am / is / are + -ing.\nI'm meeting Ali at five tomorrow. Завтра в пять встречаюсь с Али.",
+          "Нужно слово о времени, иначе это значит «сейчас»:\nI'm leaving. Я ухожу (сейчас).\nI'm leaving on Friday. Уезжаю в пятницу.",
+          "О расписании поездов, уроков и фильмов говорим в present simple:\nThe train leaves at 7:15.",
+        ],
+        uz: [
+          "Kelishilgan, chipta olingan yoki yozilib qo‘yilgan bo‘lsa, kelajak haqida am / is / are + -ing bilan gapiramiz.\nI'm meeting Ali at five tomorrow. Ertaga beshda Ali bilan uchrashaman.",
+          "Vaqt so‘zi kerak, bo‘lmasa «hozir» degani bo‘ladi:\nI'm leaving. Ketyapman (hozir).\nI'm leaving on Friday. Juma kuni ketaman.",
+          "Poyezd, dars va film jadvali haqida present simple ishlatiladi:\nThe train leaves at 7:15.",
+        ],
+      },
+      forms: [
+        ["Arranged", "Plan in my head", "Timetable"],
+        ["I'm flying on Monday.", "I'm going to travel a lot.", "The plane leaves at six."],
+        ["We're having a party on Sunday.", "We're going to be good hosts.", "The film starts at eight."],
+      ],
+      examples: [
+        ["I'm meeting Ali tomorrow.", "Завтра я встречаюсь с Али.", "Ertaga Ali bilan uchrashaman."],
+        ["We're flying to Istanbul on Monday.", "В понедельник летим в Стамбул.", "Dushanba kuni Istanbulga uchamiz."],
+        ["What are you doing on Saturday?", "Что ты делаешь в субботу?", "Shanba kuni nima qilasan?"],
+        ["She isn't working next week.", "На следующей неделе она не работает.", "U keyingi hafta ishlamaydi."],
+        ["The train leaves at 7:15.", "Поезд отправляется в 7:15.", "Poyezd 7:15 da jo‘naydi."],
+      ],
+      mistakes: [
+        ["I meeting him at six.", "I'm meeting him at six.", "Без am, is, are нельзя.", "am, is, are tushib qolmasin."],
+        ["The train is leave at six.", "The train leaves at six.", "Расписание: present simple.", "Jadval: present simple."],
+      ],
+      gaps: [
+        ["I ___ the dentist at three tomorrow.", "'m seeing", "see to", "am see"],
+        ["What ___ you doing this evening?", "are", "do", "is"],
+        ["They're ___ married in June.", "getting", "get", "to get"],
+        ["The film ___ at eight. It's on the ticket.", "starts", "is start", "starting"],
+        ["She ___ coming to the party. She's ill.", "isn't", "doesn't", "don't"],
+        ["We ___ dinner with the Smiths on Friday.", "'re having", "having", "are have"],
+        ["My bus ___ at 6:40 every morning.", "leaves", "leave", "leaving"],
+        ["___ he playing in the match on Sunday?", "Is", "Does", "Do"],
+      ],
+      picks: [
+        ["We're leaving on Friday.", "We leaving on Friday.", "We're leave on Friday."],
+        ["What are you doing tomorrow?", "What you are doing tomorrow?", "What do you doing tomorrow?"],
+        ["The lesson starts at nine.", "The lesson is start at nine.", "The lesson start at nine."],
+        ["I'm not working on Sunday.", "I don't working on Sunday.", "I not working on Sunday."],
+      ],
+      extra: {
+        text: "Sam: Are you free on Thursday?\nLiz: No, I'm working until six, and then I'm playing volleyball.\nSam: What about Friday?\nLiz: I'm having dinner with my grandparents.\nSam: Saturday?\nLiz: I'm flying to Baku! My plane leaves at nine in the morning.\nSam: OK. What are you doing right now?\nLiz: Nothing!\nSam: Good. Look out of the window. I'm standing in front of your house with two ice creams.",
+        questions: [
+          ["What is Liz doing on Friday?", "Having dinner with her grandparents", "Playing volleyball", "Flying to Baku"],
+          ["When does her plane leave?", "At nine on Saturday", "At six on Thursday", "On Friday evening"],
+          ["Where is Sam?", "In front of her house", "At the airport", "At work"],
+        ],
+        task: { en: "Write your real plans for next week: who, where, what time. 5 sentences.", ru: "Напишите, о чём вы договорились на следующую неделю: с кем, где, во сколько. 5 предложений.", uz: "Keyingi haftaga kelishilgan ishlaringizni yozing: kim bilan, qayerda, soat nechada. 5 ta gap." },
+        model: "On Monday I'm playing football at five. On Tuesday I'm seeing the dentist. My cousins are coming on Thursday. We're having dinner at my uncle's house. On Sunday I'm not doing anything!",
+      },
+    },
+    {
+      slug: "if-it-rains",
+      title: "If it rains, we'll stay",
+      goal: { en: "Talk about a condition and its result.", ru: "Говорить об условии и результате.", uz: "Shart va uning natijasi haqida gapirish." },
+      rule: {
+        en: [
+          "If + present, will + verb.\nIf it rains, we'll stay at home.",
+          "There is no will after if: not \"if it will rain\".",
+          "You can turn it round, without the comma: We'll stay at home if it rains.\n\nThe same rule works with when: I'll call you when I arrive.",
+        ],
+        ru: [
+          "If + настоящее время, will + глагол.\nIf it rains, we'll stay at home. Если пойдёт дождь, останемся дома.",
+          "После if слово will не ставим, хотя по-русски там будущее: «если пойдёт».",
+          "Части можно поменять местами, тогда запятая не нужна:\nWe'll stay at home if it rains.",
+          "То же правило после when: I'll call you when I arrive. Позвоню, когда приеду.\n\nunless значит «если не»: We'll go unless it rains.",
+        ],
+        uz: [
+          "If + hozirgi zamon, will + fe’l.\nIf it rains, we'll stay at home. Yomg‘ir yog‘sa, uyda qolamiz.",
+          "if dan keyin will qo‘yilmaydi: if it will rain noto‘g‘ri.",
+          "Qismlar o‘rnini almashtirish mumkin, unda vergul kerak emas:\nWe'll stay at home if it rains.",
+          "when dan keyin ham shu qoida: I'll call you when I arrive. Yetib borgach qo‘ng‘iroq qilaman.\n\nunless «...masa» degani: We'll go unless it rains.",
+        ],
+      },
+      forms: [
+        ["If / when (present)", "Result (will)"],
+        ["If you study,", "you'll pass."],
+        ["If he doesn't hurry,", "he'll miss the bus."],
+        ["When I get home,", "I'll call you."],
+      ],
+      examples: [
+        ["If it rains, we'll stay at home.", "Если пойдёт дождь, мы останемся дома.", "Yomg‘ir yog‘sa, uyda qolamiz."],
+        ["You'll be tired if you don't sleep.", "Ты устанешь, если не поспишь.", "Uxlamasang, charchaysan."],
+        ["If you see him, tell him.", "Если увидишь его, скажи ему.", "Uni ko‘rsang, ayt."],
+        ["I'll call you when I arrive.", "Я позвоню, когда приеду.", "Yetib borgach qo‘ng‘iroq qilaman."],
+        ["What will you do if you lose?", "Что ты сделаешь, если проиграешь?", "Yutqazsang, nima qilasan?"],
+      ],
+      mistakes: [
+        ["If it will rain, …", "If it rains, …", "После if нет will.", "if dan keyin will yo‘q."],
+        ["When I will come home, …", "When I come home, …", "После when тоже нет will.", "when dan keyin ham will yo‘q."],
+      ],
+      gaps: [
+        ["If you ___ now, you'll catch the bus.", "leave", "will leave", "left"],
+        ["If she calls, I ___ you.", "'ll tell", "told", "telling"],
+        ["We'll be late if we ___ hurry.", "don't", "won't", "didn't"],
+        ["If it ___ sunny tomorrow, we'll go to the lake.", "is", "will be", "be"],
+        ["You ___ better if you drink this.", "'ll feel", "feel will", "felt"],
+        ["I'll give him the book when I ___ him.", "see", "will see", "saw"],
+        ["What will happen if I ___ this button?", "press", "will press", "pressed"],
+        ["If he ___ study, he won't pass.", "doesn't", "don't", "won't to"],
+      ],
+      picks: [
+        ["If you ask him, he'll help.", "If you will ask him, he'll help.", "If you ask him, he'll helps."],
+        ["I'll go if you go.", "I'll go if you will go.", "I go will if you go."],
+        ["If she doesn't come, we'll start.", "If she won't come, we'll start.", "If she not come, we'll start."],
+        ["When I finish, I'll call you.", "When I will finish, I'll call you.", "When I finish, I calling you."],
+      ],
+      extra: {
+        text: "A man is standing by a river. \"If I jump, I'll get wet,\" he thinks. \"If I get wet, I'll catch a cold. If I catch a cold, I won't go to work. If I don't go to work, I'll lose my job. If I lose my job, I won't have money for food.\" He looks at the river again. It is two metres wide. A little girl runs, jumps and lands on the other side. \"What will you do if you never jump?\" she asks.",
+        questions: [
+          ["What is the man afraid of first?", "Getting wet", "The girl", "Losing his way"],
+          ["How wide is the river?", "Two metres", "Ten metres", "Twenty metres"],
+          ["What does the girl do?", "She jumps over the river.", "She goes home.", "She falls in the water."],
+        ],
+        task: { en: "Write 5 sentences with if about tomorrow or next year.", ru: "Напишите 5 предложений с if о завтрашнем дне или следующем годе.", uz: "Ertangi kun yoki keyingi yil haqida if bilan 5 ta gap yozing." },
+        model: "If it is sunny tomorrow, I'll ride my bike. If my friend comes, we'll play chess. If I pass my exam, my parents will be happy. I'll buy a laptop if I save enough money. If I learn English well, I'll travel.",
+      },
+    },
+  ],
+};
