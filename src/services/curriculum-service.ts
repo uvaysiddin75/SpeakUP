@@ -1,4 +1,6 @@
 import { QuizType } from "@prisma/client";
+import { auth } from "@/auth";
+import { cachedContent } from "@/lib/content-cache";
 import { prisma } from "@/lib/prisma";
 import type {
   BreadcrumbItem,
@@ -27,34 +29,27 @@ export type {
   SubtopicDetail,
 } from "@/types/curriculum";
 
-type SubtopicRow = {
-  slug: string;
-  title: string;
-  description: string;
-  order: number;
-  quizzes: { id: string }[];
-  progress?: { status: string }[];
-};
-
 function isDone(status: string | undefined) {
   return status === "COMPLETED" || status === "MASTERED";
 }
 
-/** A lesson opens when the one before it is done. Worked out here, without writing to the database. */
-function withStatuses(rows: SubtopicRow[]): CurriculumSubtopic[] {
-  return rows.map((row, index) => {
-    const saved = row.progress?.[0]?.status;
-    const open = index === 0 || isDone(rows[index - 1].progress?.[0]?.status);
-    const status = saved && saved !== "LOCKED" ? saved : open ? "AVAILABLE" : "LOCKED";
-    return {
-      slug: row.slug,
-      title: row.title,
-      description: row.description,
-      order: row.order,
-      quizId: row.quizzes[0]?.id ?? null,
-      status: status as ProgressStatus,
-    };
+type SavedProgress = { status: string; lessonDone: boolean; progressPercent: number };
+
+async function getSavedProgress(userId: string | undefined, topicIds: string[]) {
+  if (!userId) return new Map<string, SavedProgress>();
+  const rows = await prisma.subtopicProgress.findMany({
+    where: { userId, subtopic: { topicId: { in: topicIds } } },
+    select: { subtopicId: true, status: true, lessonDone: true, progressPercent: true },
   });
+  return new Map<string, SavedProgress>(rows.map((row) => [row.subtopicId, row]));
+}
+
+/** A lesson opens when the one before it is done. Worked out here, without writing to the database. */
+function lessonStatus(ids: string[], index: number, saved: Map<string, SavedProgress>) {
+  const own = saved.get(ids[index])?.status;
+  if (own && own !== "LOCKED") return own as ProgressStatus;
+  const open = index === 0 || isDone(saved.get(ids[index - 1])?.status);
+  return (open ? "AVAILABLE" : "LOCKED") as ProgressStatus;
 }
 
 function countSubtopics(categories: CurriculumCategory[]): number {
@@ -69,38 +64,52 @@ function countSubtopics(categories: CurriculumCategory[]): number {
   );
 }
 
-async function buildLevelTreeFromDb(
-  levelSlug: string,
-  userId?: string,
-): Promise<CurriculumLevelTree | null> {
-  const level = await prisma.level.findUnique({
-    where: { slug: levelSlug, isPublished: true },
-    include: {
-      progress: userId ? { where: { userId }, take: 1 } : false,
+const loadLevel = cachedContent("level", (slug: string) =>
+  prisma.level.findUnique({
+    where: { slug, isPublished: true },
+    select: {
+      id: true,
+      code: true,
+      slug: true,
+      name: true,
+      description: true,
+      order: true,
       categories: {
         where: { isPublished: true },
         orderBy: { order: "asc" },
-        include: {
+        select: {
+          type: true,
+          slug: true,
+          name: true,
+          description: true,
+          order: true,
           topics: {
             where: { isPublished: true },
             orderBy: { order: "asc" },
-            include: {
-              progress: userId ? { where: { userId }, take: 1 } : false,
+            select: {
+              id: true,
+              slug: true,
+              title: true,
+              description: true,
+              order: true,
+              difficulty: true,
               subtopics: {
                 where: { isPublished: true },
                 orderBy: { order: "asc" },
-                include: {
-                  progress: userId ? { where: { userId }, take: 1 } : false,
+                select: {
+                  id: true,
+                  slug: true,
+                  title: true,
+                  description: true,
+                  order: true,
                   quizzes: {
                     where: { type: QuizType.SUBTOPIC, isPublished: true },
-                    take: 1,
                     select: { id: true },
                   },
                 },
               },
               quizzes: {
                 where: { type: QuizType.TOPIC_FINAL, isPublished: true },
-                take: 1,
                 select: { id: true },
               },
             },
@@ -108,9 +117,27 @@ async function buildLevelTreeFromDb(
         },
       },
     },
-  });
+  }),
+);
 
+/** Published lessons only: there is no generated filler to fall back to. */
+export async function getLevelTree(
+  levelSlug: string,
+  userId?: string,
+): Promise<CurriculumLevelTree | null> {
+  const level = await loadLevel(levelSlug);
   if (!level) return null;
+
+  const topicIds = level.categories.flatMap((category) => category.topics.map((topic) => topic.id));
+  const [saved, levelProgress] = await Promise.all([
+    getSavedProgress(userId, topicIds),
+    userId
+      ? prisma.levelProgress.findFirst({
+          where: { userId, levelId: level.id },
+          select: { percent: true },
+        })
+      : null,
+  ]);
 
   const categories: CurriculumCategory[] = level.categories.map((category) => ({
     type: category.type as CategoryType,
@@ -118,15 +145,25 @@ async function buildLevelTreeFromDb(
     name: category.name,
     description: category.description,
     order: category.order,
-    topics: category.topics.map((topic) => ({
-      slug: topic.slug,
-      title: topic.title,
-      description: topic.description,
-      order: topic.order,
-      difficulty: topic.difficulty as Difficulty,
-      subtopics: withStatuses(topic.subtopics),
-      topicFinalQuizId: topic.quizzes[0]?.id ?? null,
-    })),
+    topics: category.topics.map((topic) => {
+      const ids = topic.subtopics.map((subtopic) => subtopic.id);
+      return {
+        slug: topic.slug,
+        title: topic.title,
+        description: topic.description,
+        order: topic.order,
+        difficulty: topic.difficulty as Difficulty,
+        subtopics: topic.subtopics.map((subtopic, index): CurriculumSubtopic => ({
+          slug: subtopic.slug,
+          title: subtopic.title,
+          description: subtopic.description,
+          order: subtopic.order,
+          quizId: subtopic.quizzes[0]?.id ?? null,
+          status: lessonStatus(ids, index, saved),
+        })),
+        topicFinalQuizId: topic.quizzes[0]?.id ?? null,
+      };
+    }),
   }));
 
   const totalSubtopics = countSubtopics(categories);
@@ -142,18 +179,10 @@ async function buildLevelTreeFromDb(
     description: level.description,
     order: level.order,
     categories,
-    progressPercent: level.progress?.[0]?.percent ?? 0,
+    progressPercent: levelProgress?.percent ?? 0,
     totalSubtopics,
     completedSubtopics,
   };
-}
-
-export async function getLevelTree(
-  levelSlug: string,
-  userId?: string,
-): Promise<CurriculumLevelTree | null> {
-  // Published lessons only: there is no generated filler to fall back to.
-  return buildLevelTreeFromDb(levelSlug, userId);
 }
 
 export async function getCategoryFromLevel(
@@ -194,13 +223,10 @@ function parseJsonArray<T>(value: unknown): T[] | null {
   return value as T[];
 }
 
-async function loadLessonFromDb(
-  levelSlug: string,
-  categorySlug: string,
-  topicSlug: string,
-  subtopicSlug: string,
-): Promise<SubtopicDetail | null> {
-  const subtopic = await prisma.subtopic.findFirst({
+const loadLesson = cachedContent(
+  "lesson",
+  (levelSlug: string, categorySlug: string, topicSlug: string, subtopicSlug: string) =>
+    prisma.subtopic.findFirst({
     where: {
       slug: subtopicSlug,
       isPublished: true,
@@ -219,58 +245,43 @@ async function loadLessonFromDb(
       practice: { select: { id: true } },
       quizzes: {
         where: { type: QuizType.SUBTOPIC, isPublished: true },
-        take: 1,
         select: { id: true },
       },
       topic: {
         include: {
-          category: {
-            include: { level: true },
+          category: { include: { level: true } },
+          subtopics: {
+            where: { isPublished: true },
+            orderBy: { order: "asc" },
+            select: { id: true },
           },
         },
       },
     },
-  });
+  }),
+);
 
+export async function getSubtopicDetail(
+  levelSlug: string,
+  categorySlug: string,
+  topicSlug: string,
+  subtopicSlug: string,
+): Promise<SubtopicDetail | null> {
+  const [subtopic, session] = await Promise.all([
+    loadLesson(levelSlug, categorySlug, topicSlug, subtopicSlug),
+    auth(),
+  ]);
   if (!subtopic) return null;
 
   const { topic } = subtopic;
   const { category } = topic;
   const { level } = category;
 
-  const siblings = await prisma.subtopic.findMany({
-    where: { topicId: topic.id, isPublished: true },
-    orderBy: { order: "asc" },
-    select: { id: true, slug: true },
-  });
-  const subtopicIndex = siblings.findIndex((item) => item.slug === subtopicSlug);
-  let status: ProgressStatus =
-    subtopicIndex === 0 ? "AVAILABLE" : "LOCKED";
-  let lessonDone = false;
-  let progressPercent = 0;
-
-  // Optional user progress — caller may pass via ensure
-  try {
-    const { auth } = await import("@/auth");
-    const session = await auth();
-    const userId = session?.user?.id;
-    if (userId) {
-      const { ensureTopicUnlockState } = await import(
-        "@/services/progress-service"
-      );
-      await ensureTopicUnlockState(userId, topic.id);
-      const progress = await prisma.subtopicProgress.findUnique({
-        where: { userId_subtopicId: { userId, subtopicId: subtopic.id } },
-      });
-      if (progress) {
-        status = progress.status as ProgressStatus;
-        lessonDone = progress.lessonDone;
-        progressPercent = progress.progressPercent;
-      }
-    }
-  } catch {
-    // guest / auth unavailable
-  }
+  const saved = await getSavedProgress(session?.user?.id, [topic.id]);
+  const ids = topic.subtopics.map((item) => item.id);
+  const status = lessonStatus(ids, ids.indexOf(subtopic.id), saved);
+  const lessonDone = saved.get(subtopic.id)?.lessonDone ?? false;
+  const progressPercent = saved.get(subtopic.id)?.progressPercent ?? 0;
 
   const lesson: SubtopicLesson = subtopic.lesson
     ? {
@@ -312,15 +323,6 @@ async function loadLessonFromDb(
     lessonDone,
     progressPercent,
   };
-}
-
-export async function getSubtopicDetail(
-  levelSlug: string,
-  categorySlug: string,
-  topicSlug: string,
-  subtopicSlug: string,
-): Promise<SubtopicDetail | null> {
-  return loadLessonFromDb(levelSlug, categorySlug, topicSlug, subtopicSlug);
 }
 
 export type PracticeDetail = {

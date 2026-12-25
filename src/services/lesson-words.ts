@@ -1,9 +1,10 @@
+import { cachedContent } from "@/lib/content-cache";
 import { prisma } from "@/lib/prisma";
 
 const MAX_WORDS = 10;
 
 /** Dictionary words that appear in a lesson text, in the order of the text. */
-export async function getLessonWords(text: string) {
+export const getLessonWords = cachedContent("words", async (text: string) => {
   const tokens = [...new Set(text.toLowerCase().match(/[a-z]{4,}/g) ?? [])];
   const forms = new Map<string, number>();
   tokens.forEach((token, index) => {
@@ -27,4 +28,4 @@ export async function getLessonWords(text: string) {
       word: row.word,
       meaning: `${row.translationRu} · ${row.translationUz}`,
     }));
-}
+});

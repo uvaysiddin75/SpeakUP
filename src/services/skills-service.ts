@@ -1,4 +1,5 @@
 import { CefrCode, Prisma } from "@prisma/client";
+import { cachedContent } from "@/lib/content-cache";
 import { prisma } from "@/lib/prisma";
 import { LEVEL_META } from "@/lib/curriculum";
 
@@ -26,7 +27,7 @@ function asWordMeaning(
     .filter((item): item is { word: string; meaning: string } => Boolean(item));
 }
 
-export async function listVocabularyTopics(levelCode?: SkillLevelCode) {
+export const listVocabularyTopics = cachedContent("listVocabularyTopics", async (levelCode?: SkillLevelCode) => {
   return prisma.vocabularyTopic.findMany({
     where: {
       isPublished: true,
@@ -38,9 +39,9 @@ export async function listVocabularyTopics(levelCode?: SkillLevelCode) {
     },
     orderBy: [{ levelCode: "asc" }, { order: "asc" }],
   });
-}
+});
 
-export async function getVocabularyTopic(levelSlug: string, topicSlug: string) {
+export const getVocabularyTopic = cachedContent("getVocabularyTopic", async (levelSlug: string, topicSlug: string) => {
   const levelCode = levelSlug.toUpperCase() as CefrCode;
   return prisma.vocabularyTopic.findUnique({
     where: {
@@ -51,9 +52,9 @@ export async function getVocabularyTopic(levelSlug: string, topicSlug: string) {
       quiz: { select: { id: true, questionCount: true, passScore: true } },
     },
   });
-}
+});
 
-export async function listReadingLessons(levelCode?: SkillLevelCode) {
+export const listReadingLessons = cachedContent("listReadingLessons", async (levelCode?: SkillLevelCode) => {
   return prisma.readingText.findMany({
     where: {
       isPublished: true,
@@ -65,9 +66,9 @@ export async function listReadingLessons(levelCode?: SkillLevelCode) {
     },
     orderBy: [{ levelCode: "asc" }, { order: "asc" }],
   });
-}
+});
 
-export async function getReadingLesson(levelSlug: string, lessonSlug: string) {
+export const getReadingLesson = cachedContent("getReadingLesson", async (levelSlug: string, lessonSlug: string) => {
   const levelCode = levelSlug.toUpperCase() as CefrCode;
   const lesson = await prisma.readingText.findUnique({
     where: { levelCode_slug: { levelCode, slug: lessonSlug } },
@@ -82,9 +83,9 @@ export async function getReadingLesson(levelSlug: string, lessonSlug: string) {
     vocabulary: asWordMeaning(lesson.vocabulary),
     importantWords: asStringArray(lesson.importantWords),
   };
-}
+});
 
-export async function listListeningLessons(levelCode?: SkillLevelCode) {
+export const listListeningLessons = cachedContent("listListeningLessons", async (levelCode?: SkillLevelCode) => {
   return prisma.listeningTask.findMany({
     where: {
       isPublished: true,
@@ -96,9 +97,9 @@ export async function listListeningLessons(levelCode?: SkillLevelCode) {
     },
     orderBy: [{ levelCode: "asc" }, { order: "asc" }],
   });
-}
+});
 
-export async function getListeningLesson(levelSlug: string, lessonSlug: string) {
+export const getListeningLesson = cachedContent("getListeningLesson", async (levelSlug: string, lessonSlug: string) => {
   const levelCode = levelSlug.toUpperCase() as CefrCode;
   const lesson = await prisma.listeningTask.findUnique({
     where: { levelCode_slug: { levelCode, slug: lessonSlug } },
@@ -112,9 +113,9 @@ export async function getListeningLesson(levelSlug: string, lessonSlug: string) 
     ...lesson,
     vocabulary: asWordMeaning(lesson.vocabulary),
   };
-}
+});
 
-export async function listSpeakingLessons(levelCode?: SkillLevelCode) {
+export const listSpeakingLessons = cachedContent("listSpeakingLessons", async (levelCode?: SkillLevelCode) => {
   return prisma.speakingTask.findMany({
     where: {
       isPublished: true,
@@ -125,9 +126,9 @@ export async function listSpeakingLessons(levelCode?: SkillLevelCode) {
     },
     orderBy: [{ levelCode: "asc" }, { order: "asc" }],
   });
-}
+});
 
-export async function getSpeakingLesson(levelSlug: string, lessonSlug: string) {
+export const getSpeakingLesson = cachedContent("getSpeakingLesson", async (levelSlug: string, lessonSlug: string) => {
   const levelCode = levelSlug.toUpperCase() as CefrCode;
   const lesson = await prisma.speakingTask.findUnique({
     where: { levelCode_slug: { levelCode, slug: lessonSlug } },
@@ -138,7 +139,7 @@ export async function getSpeakingLesson(levelSlug: string, lessonSlug: string) {
     usefulVocabulary: asStringArray(lesson.usefulVocabulary),
     usefulPhrases: asStringArray(lesson.usefulPhrases),
   };
-}
+});
 
 export async function getSkillDashboardCounts() {
   const [vocabulary, reading, listening, speaking] = await Promise.all([
