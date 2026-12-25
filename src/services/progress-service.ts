@@ -347,7 +347,9 @@ export async function recalculateCategoryProgress(
   const done = category.topics.filter(
     (t) => t.progress[0]?.status === TopicStatus.COMPLETED,
   ).length;
-  const percent = total > 0 ? Math.round((done / total) * 1000) / 10 : 0;
+  // Average of the topics, so every finished lesson moves the bar.
+  const sum = category.topics.reduce((acc, t) => acc + (t.progress[0]?.percent ?? 0), 0);
+  const percent = total > 0 ? Math.round((sum / total) * 10) / 10 : 0;
 
   let finalPassed = false;
   let bestFinalScore: number | null = null;
@@ -363,7 +365,7 @@ export async function recalculateCategoryProgress(
   }
 
   const status: ProgressStatus =
-    done === 0
+    percent === 0
       ? ProgressStatus.AVAILABLE
       : done >= total
         ? ProgressStatus.COMPLETED

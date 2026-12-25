@@ -3,9 +3,9 @@
 import { useLocale, useTranslations } from "next-intl";
 import {
   BookOpen,
-  ChartColumnIncreasing,
   Gamepad2,
   LayoutDashboard,
+  Sun,
   User,
 } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -13,8 +13,8 @@ import { cn } from "@/lib/utils";
 
 const items = [
   { href: "/dashboard", key: "dashboard", icon: LayoutDashboard },
+  { href: "/today", key: "today", icon: Sun },
   { href: "/courses", key: "courses", icon: BookOpen },
-  { href: "/progress", key: "progress", icon: ChartColumnIncreasing },
   { href: "/profile", key: "profile", icon: User },
 ] as const;
 

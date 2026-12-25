@@ -31,8 +31,8 @@ export default async function CoursesPage({
             topicsLabel={tHome("topics", { count: level.topicsCount })}
             href={`/courses/${level.slug}`}
             progress={access[level.slug].percent}
-            locked={!access[level.slug].open}
-            lockedLabel={tLock("badge")}
+            locked={!access[level.slug].open || !access[level.slug].ready}
+            lockedLabel={access[level.slug].ready ? tLock("badge") : tLock("soonBadge")}
           />
         ))}
       </div>

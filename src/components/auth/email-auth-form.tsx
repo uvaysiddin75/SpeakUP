@@ -52,7 +52,7 @@ export function EmailAuthForm({ initialMode }: { initialMode: "login" | "registe
     if (mode !== "login") body.code = code;
     if (mode === "register") body.name = name;
     // Full load: the session is read on the server.
-    if (await post(body)) window.location.assign(`/${locale}/dashboard`);
+    if (await post(body)) window.location.assign(`/${locale}/today`);
   }
 
   function change(next: Mode) {

@@ -16,6 +16,7 @@
     "foundationNote": "Foundation stage — structure is ready."
   },
   "nav": {
+    "today": "Today",
     "play": "Game",
     "home": "Home",
     "courses": "Courses",
@@ -91,20 +92,56 @@
       }
     },
     "features": {
-      "grammar": { "title": "Grammar", "description": "Clear explanations with practice and topic tests." },
-      "vocabulary": { "title": "Vocabulary", "description": "Word lists, flashcards and spaced practice." },
-      "reading": { "title": "Reading", "description": "Texts with comprehension questions by level." },
-      "listening": { "title": "Listening", "description": "Audio lessons with transcripts and checks." },
-      "writing": { "title": "Writing", "description": "Guided writing tasks you can save and revisit." },
-      "speaking": { "title": "Speaking", "description": "Record yourself and build real speaking confidence." }
+      "grammar": {
+        "title": "Grammar",
+        "description": "Clear explanations with practice and topic tests."
+      },
+      "vocabulary": {
+        "title": "Vocabulary",
+        "description": "Word lists, flashcards and spaced practice."
+      },
+      "reading": {
+        "title": "Reading",
+        "description": "Texts with comprehension questions by level."
+      },
+      "listening": {
+        "title": "Listening",
+        "description": "Audio lessons with transcripts and checks."
+      },
+      "writing": {
+        "title": "Writing",
+        "description": "Guided writing tasks you can save and revisit."
+      },
+      "speaking": {
+        "title": "Speaking",
+        "description": "Record yourself and build real speaking confidence."
+      }
     },
     "levels": {
-      "A1": { "name": "Beginner", "description": "Start with basics: greetings, simple sentences, and everyday words." },
-      "A2": { "name": "Elementary", "description": "Build everyday communication for travel, shopping, and routines." },
-      "B1": { "name": "Intermediate", "description": "Express opinions, describe experiences, and handle most situations." },
-      "B2": { "name": "Upper-Intermediate", "description": "Discuss abstract topics and communicate fluently with native speakers." },
-      "C1": { "name": "Advanced", "description": "Use complex language flexibly for academic and professional goals." },
-      "C2": { "name": "Proficiency", "description": "Near-native mastery with precision, nuance, and stylistic control." }
+      "A1": {
+        "name": "Beginner",
+        "description": "Start with basics: greetings, simple sentences, and everyday words."
+      },
+      "A2": {
+        "name": "Elementary",
+        "description": "Build everyday communication for travel, shopping, and routines."
+      },
+      "B1": {
+        "name": "Intermediate",
+        "description": "Express opinions, describe experiences, and handle most situations."
+      },
+      "B2": {
+        "name": "Upper-Intermediate",
+        "description": "Discuss abstract topics and communicate fluently with native speakers."
+      },
+      "C1": {
+        "name": "Advanced",
+        "description": "Use complex language flexibly for academic and professional goals."
+      },
+      "C2": {
+        "name": "Proficiency",
+        "description": "Near-native mastery with precision, nuance, and stylistic control."
+      }
     }
   },
   "footer": {
@@ -247,6 +284,40 @@
     "badge": "Locked",
     "title": "Level {level} is still locked",
     "text": "Reach {percent}% in level {previous} or pass its final test, and this level will open.",
-    "go": "Go to {previous}"
+    "go": "Go to {previous}",
+    "soonBadge": "Coming soon",
+    "soonTitle": "Level {level} is coming soon",
+    "soonText": "We are writing and checking these lessons now. Meanwhile, new words and a new topic are waiting for you every day.",
+    "soonGo": "Open today's lesson",
+    "final": "Take the {level} final test"
+  },
+  "today": {
+    "title": "Today",
+    "day": "Day {day}",
+    "hello": "Hello, {name}!",
+    "words": "Today's 5 words",
+    "phrase": "Phrase of the day",
+    "topic": "Topic of the day",
+    "question": "Question of the day",
+    "questionHint": "Say your answer aloud, then write it down.",
+    "open": "Open the topic",
+    "lesson": "Continue A1 grammar",
+    "game": "Play the word game",
+    "tomorrow": "Tomorrow there will be new words and a new topic.",
+    "streak": "{count, plural, =0 {Start your streak today} one {# day in a row} other {# days in a row}}",
+    "goal": "Today's goal",
+    "goalDone": "Done! Come back tomorrow.",
+    "goalLeft": "Learn {left, plural, one {# more word} other {# more words}} today.",
+    "badges": "Your awards",
+    "badge": {
+      "streak3": "3 days in a row",
+      "streak7": "A week in a row",
+      "streak30": "A month in a row",
+      "words10": "10 words",
+      "words50": "50 words",
+      "words200": "200 words",
+      "test1": "First test passed",
+      "test10": "10 tests passed"
+    }
   }
 }

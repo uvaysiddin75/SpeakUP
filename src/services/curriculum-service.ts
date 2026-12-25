@@ -1,13 +1,5 @@
 import { QuizType } from "@prisma/client";
-import { CURRICULUM_TREE } from "@/data/curriculum/tree";
-import { buildLessonContent } from "@/data/curriculum/questions";
-import {
-  CATEGORY_META,
-  LEVEL_META,
-  type CategoryTypeValue,
-} from "@/lib/curriculum";
 import { prisma } from "@/lib/prisma";
-import { stableId } from "@/lib/stable-id";
 import type {
   BreadcrumbItem,
   CurriculumCategory,
@@ -54,78 +46,6 @@ function countSubtopics(categories: CurriculumCategory[]): number {
       ),
     0,
   );
-}
-
-function buildLevelTreeFromStatic(levelSlug: string): CurriculumLevelTree | null {
-  const meta = LEVEL_META.find((level) => level.slug === levelSlug);
-  if (!meta) return null;
-
-  const seed = CURRICULUM_TREE.find((level) => level.code === meta.code);
-  if (!seed) return null;
-
-  const categories: CurriculumCategory[] = seed.categories.map(
-    (categorySeed, catIndex) => {
-      const catMeta = CATEGORY_META[categorySeed.type as CategoryTypeValue];
-
-      const topics: CurriculumTopic[] = categorySeed.topics.map(
-        (topicSeed, topicIndex) => {
-          const topicId = stableId(
-            "top",
-            `${meta.code}:${categorySeed.type}:${topicSeed.slug}`,
-          );
-
-          const subtopics = assignSubtopicStatuses(
-            topicSeed.subtopics.map((subSeed, subIndex) => {
-              const subtopicId = stableId(
-                "sub",
-                `${meta.code}:${categorySeed.type}:${topicSeed.slug}:${subSeed.slug}`,
-              );
-              return {
-                slug: subSeed.slug,
-                title: subSeed.title,
-                description: subSeed.description,
-                order: subIndex + 1,
-                quizId: stableId("quiz", `sub:${subtopicId}`),
-              };
-            }),
-          );
-
-          return {
-            slug: topicSeed.slug,
-            title: topicSeed.title,
-            description: topicSeed.description,
-            order: topicIndex + 1,
-            difficulty: topicSeed.difficulty,
-            subtopics,
-            topicFinalQuizId: stableId("quiz", `topic:${topicId}`),
-          };
-        },
-      );
-
-      return {
-        type: categorySeed.type,
-        slug: catMeta.slug,
-        name: catMeta.name,
-        description: catMeta.description,
-        order: catIndex + 1,
-        topics,
-      };
-    },
-  );
-
-  const totalSubtopics = countSubtopics(categories);
-
-  return {
-    code: meta.code,
-    slug: meta.slug,
-    name: meta.name,
-    description: meta.description,
-    order: meta.order,
-    categories,
-    progressPercent: 0,
-    totalSubtopics,
-    completedSubtopics: 0,
-  };
 }
 
 async function buildLevelTreeFromDb(
@@ -311,14 +231,8 @@ export async function getLevelTree(
   levelSlug: string,
   userId?: string,
 ): Promise<CurriculumLevelTree | null> {
-  try {
-    const fromDb = await buildLevelTreeFromDb(levelSlug, userId);
-    if (fromDb) return fromDb;
-  } catch {
-    // Database unavailable — fall back to static curriculum
-  }
-
-  return buildLevelTreeFromStatic(levelSlug);
+  // Published lessons only: there is no generated filler to fall back to.
+  return buildLevelTreeFromDb(levelSlug, userId);
 }
 
 export async function getCategoryFromLevel(
@@ -437,19 +351,11 @@ async function loadLessonFromDb(
     // guest / auth unavailable
   }
 
-  const placeholder = buildLessonContent({
-    topicTitle: topic.title,
-    subtopicTitle: subtopic.title,
-    levelCode: level.code,
-    categoryType: category.type,
-  });
-
   const lesson: SubtopicLesson = subtopic.lesson
     ? {
         explanation: subtopic.lesson.explanation,
         examples:
-          parseJsonArray<LessonExample>(subtopic.lesson.examples) ??
-          placeholder.examples,
+          parseJsonArray<LessonExample>(subtopic.lesson.examples) ?? [],
         vocabulary: parseJsonArray<LessonVocabularyItem>(
           subtopic.lesson.vocabulary,
         ),
@@ -458,10 +364,10 @@ async function loadLessonFromDb(
         practiceId: subtopic.practice?.id ?? null,
       }
     : {
-        explanation: placeholder.explanation,
-        examples: placeholder.examples,
-        vocabulary: placeholder.vocabulary,
-        tips: placeholder.tips ?? null,
+        explanation: subtopic.description,
+        examples: [],
+        vocabulary: null,
+        tips: null,
         estimatedMin: 10,
         practiceId: subtopic.practice?.id ?? null,
       };
@@ -487,73 +393,13 @@ async function loadLessonFromDb(
   };
 }
 
-function loadLessonFromStatic(
-  levelSlug: string,
-  categorySlug: string,
-  topicSlug: string,
-  subtopicSlug: string,
-): SubtopicDetail | null {
-  const level = buildLevelTreeFromStatic(levelSlug);
-  if (!level) return null;
-
-  const category = level.categories.find((item) => item.slug === categorySlug);
-  if (!category) return null;
-
-  const topic = category.topics.find((item) => item.slug === topicSlug);
-  if (!topic) return null;
-
-  const subtopic = topic.subtopics.find((item) => item.slug === subtopicSlug);
-  if (!subtopic) return null;
-
-  const placeholder = buildLessonContent({
-    topicTitle: topic.title,
-    subtopicTitle: subtopic.title,
-    levelCode: level.code,
-    categoryType: category.type,
-  });
-
-  return {
-    ...subtopic,
-    id: `static-${level.slug}-${category.slug}-${topic.slug}-${subtopic.slug}`,
-    levelSlug: level.slug,
-    levelCode: level.code,
-    categorySlug: category.slug,
-    categoryName: category.name,
-    categoryType: category.type,
-    topicSlug: topic.slug,
-    topicTitle: topic.title,
-    lesson: {
-      explanation: placeholder.explanation,
-      examples: placeholder.examples,
-      vocabulary: placeholder.vocabulary,
-      tips: placeholder.tips ?? null,
-      estimatedMin: 10,
-      practiceId: null,
-    },
-    lessonDone: false,
-    progressPercent: 0,
-  };
-}
-
 export async function getSubtopicDetail(
   levelSlug: string,
   categorySlug: string,
   topicSlug: string,
   subtopicSlug: string,
 ): Promise<SubtopicDetail | null> {
-  try {
-    const fromDb = await loadLessonFromDb(
-      levelSlug,
-      categorySlug,
-      topicSlug,
-      subtopicSlug,
-    );
-    if (fromDb) return fromDb;
-  } catch {
-    // Database unavailable — fall back to static curriculum
-  }
-
-  return loadLessonFromStatic(levelSlug, categorySlug, topicSlug, subtopicSlug);
+  return loadLessonFromDb(levelSlug, categorySlug, topicSlug, subtopicSlug);
 }
 
 export type PracticeDetail = {

@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { Link } from "@/i18n/navigation";
+import { getA1Lesson } from "@/data/a1";
 import { getQuizHref } from "@/lib/curriculum";
 import {
   buildCourseBreadcrumbs,
@@ -44,6 +45,9 @@ export default async function CourseSubtopicPage({
     subtopicSlug,
   );
   if (!subtopic) notFound();
+
+  const written = levelSlug === "a1" ? getA1Lesson(subtopic.slug) : undefined;
+  const language = locale === "ru" || locale === "uz" ? locale : "en";
 
   const tHome = await getTranslations("home");
   const tCourses = await getTranslations("courses");
@@ -109,7 +113,7 @@ export default async function CourseSubtopicPage({
         <h1 className="font-display text-3xl font-bold tracking-tight">
           {subtopic.title}
         </h1>
-        <p className="max-w-2xl text-muted-foreground">{subtopic.description}</p>
+        <p className="max-w-2xl text-muted-foreground">{written?.goal[language] ?? subtopic.description}</p>
         <div className="max-w-md">
           <ProgressBar
             value={subtopic.progressPercent ?? 0}
@@ -127,7 +131,7 @@ export default async function CourseSubtopicPage({
         </CardHeader>
         <CardContent>
           <div className="prose prose-sm max-w-none whitespace-pre-wrap text-foreground dark:prose-invert">
-            {subtopic.lesson.explanation}
+            {written?.rule[language] ?? subtopic.lesson.explanation}
           </div>
         </CardContent>
       </Card>
@@ -143,8 +147,10 @@ export default async function CourseSubtopicPage({
               className="rounded-xl border border-border bg-muted/30 p-4"
             >
               <p className="font-medium">{example.en}</p>
-              {example.note ? (
-                <p className="mt-1 text-sm text-muted-foreground">{example.note}</p>
+              {(language !== "en" && example[language]) || example.note ? (
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {(language !== "en" && example[language]) || example.note}
+                </p>
               ) : null}
             </div>
           ))}

@@ -13,7 +13,7 @@ export default async function LoginPage({
   setRequestLocale(locale);
 
   const session = await auth();
-  if (session?.user?.id) redirect({ href: "/dashboard", locale });
+  if (session?.user?.id) redirect({ href: "/today", locale });
 
   const t = await getTranslations("pages.login");
   const tNav = await getTranslations("nav");
@@ -25,7 +25,7 @@ export default async function LoginPage({
         <CardDescription>{t("subtitle")}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <SignInOptions mode="login" callbackUrl={`/${locale}/dashboard`} />
+        <SignInOptions mode="login" callbackUrl={`/${locale}/today`} />
         <p className="text-center text-sm text-muted-foreground">
           <Link href="/register" className="font-medium text-primary hover:underline">
             {tNav("signUp")}

@@ -1,11 +1,11 @@
 import { auth } from "@/auth";
-import { LEVEL_META } from "@/lib/curriculum";
+import { LEVEL_META, READY_LEVELS } from "@/lib/curriculum";
 import { prisma } from "@/lib/prisma";
 
 /** The next level opens at this progress, or when the previous level's final test is passed. */
 export const LEVEL_UNLOCK_PERCENT = 60;
 
-export type LevelAccess = { open: boolean; percent: number; previous: string | null };
+export type LevelAccess = { open: boolean; percent: number; previous: string | null; ready: boolean };
 
 export async function getLevelAccess(): Promise<Record<string, LevelAccess>> {
   const session = await auth().catch(() => null);
@@ -24,6 +24,7 @@ export async function getLevelAccess(): Promise<Record<string, LevelAccess>> {
     const percent = bySlug.get(level.slug)?.percent ?? 0;
     access[level.slug] = {
       percent,
+      ready: READY_LEVELS.includes(level.slug),
       previous: previous?.code ?? null,
       open:
         !previous ||
