@@ -1,3 +1,4 @@
+import { cache } from "react";
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
 import GitHub from "next-auth/providers/github";
@@ -38,7 +39,7 @@ const providers = [
     : []),
 ];
 
-export const { handlers, auth, signIn, signOut } = NextAuth({
+const nextAuth = NextAuth({
   adapter: {
     ...adapter,
     async createUser(data) {
@@ -91,3 +92,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   },
   trustHost: true,
 });
+
+export const { handlers, signIn, signOut } = nextAuth;
+
+/** The layout, the page and the services all ask who is signed in: look it up once per request. */
+export const auth = cache(() => nextAuth.auth());

@@ -1,3 +1,4 @@
+import { auth } from "@/auth";
 import { notFound } from "next/navigation";
 import { translateUi } from "@/i18n/ui";
 import { translateTitle } from "@/data/titles";
@@ -21,7 +22,11 @@ export default async function CourseCategoryPage({
   const { locale, level: levelSlug, category: categorySlug } = await params;
   setRequestLocale(locale);
 
-  const result = await getCategoryFromLevel(levelSlug, categorySlug);
+  const result = await getCategoryFromLevel(
+    levelSlug,
+    categorySlug,
+    (await auth())?.user?.id,
+  );
   if (!result) notFound();
 
   const { level, category } = result;

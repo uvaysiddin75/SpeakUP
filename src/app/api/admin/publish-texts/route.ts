@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
+import { refreshContent } from "@/lib/content-cache";
 import { prisma } from "@/lib/prisma";
 import { publishTexts } from "@/services/publish-texts";
 
@@ -21,5 +22,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("publish texts failed", error);
     return NextResponse.json({ error: "Failed, it is safe to try again" }, { status: 500 });
+  } finally {
+    refreshContent();
   }
 }
