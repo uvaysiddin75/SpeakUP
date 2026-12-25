@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { saveSpeakingSelfEval } from "@/lib/guest-progress";
 import { cn } from "@/lib/utils";
+import { useUi } from "@/i18n/ui";
 
 const CRITERIA = [
   { key: "pronunciation", label: "Pronunciation" },
@@ -22,6 +23,7 @@ type SpeakingSelfEvalProps = {
 };
 
 export function SpeakingSelfEval({ taskId, onComplete }: SpeakingSelfEvalProps) {
+  const u = useUi();
   const [scores, setScores] = useState<Scores>({
     pronunciation: 3,
     fluency: 3,
@@ -35,7 +37,7 @@ export function SpeakingSelfEval({ taskId, onComplete }: SpeakingSelfEvalProps) 
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="font-display text-2xl">Speaking Result</CardTitle>
+          <CardTitle className="font-display text-2xl">{u("Speaking Result")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           {CRITERIA.map((item) => (
@@ -43,16 +45,15 @@ export function SpeakingSelfEval({ taskId, onComplete }: SpeakingSelfEvalProps) 
               key={item.key}
               className="flex items-center justify-between rounded-xl bg-muted px-3 py-2 text-sm"
             >
-              <span>{item.label}</span>
+              <span>{u(item.label)}</span>
               <span className="font-semibold">{result[item.key]}/5</span>
             </div>
           ))}
           <p className="pt-2 font-display text-xl font-bold">
-            Total Score: {result.total}%
+            {u("Total Score:")}{" "}{result.total}%
           </p>
           <p className="text-xs text-muted-foreground">
-            Self-evaluation for now. Architecture is ready for Speech-to-Text / AI
-            scoring later.
+            {u("Self-evaluation for now. Architecture is ready for Speech-to-Text / AI scoring later.")}
           </p>
         </CardContent>
       </Card>
@@ -62,13 +63,13 @@ export function SpeakingSelfEval({ taskId, onComplete }: SpeakingSelfEvalProps) 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Self Evaluation</CardTitle>
+        <CardTitle>{u("Self Evaluation")}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-5">
         {CRITERIA.map((item) => (
           <div key={item.key}>
             <div className="mb-2 flex justify-between text-sm">
-              <span className="font-medium">{item.label}</span>
+              <span className="font-medium">{u(item.label)}</span>
               <span className="text-muted-foreground">{scores[item.key]}/5</span>
             </div>
             <div className="flex gap-2">
@@ -101,7 +102,7 @@ export function SpeakingSelfEval({ taskId, onComplete }: SpeakingSelfEvalProps) 
             onComplete?.(total, payload);
           }}
         >
-          Save speaking result
+          {u("Save speaking result")}
         </Button>
       </CardContent>
     </Card>

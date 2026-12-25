@@ -5,6 +5,7 @@ import { SpeakingPracticeClient } from "@/components/speaking/speaking-practice-
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getSpeakingLesson } from "@/services/skills-service";
+import { translateUi } from "@/i18n/ui";
 
 export default async function SpeakingLessonPage({
   params,
@@ -13,6 +14,7 @@ export default async function SpeakingLessonPage({
 }) {
   const { locale, level, lesson: lessonSlug } = await params;
   setRequestLocale(locale);
+  const u = (text: string) => translateUi(locale, text);
 
   let lesson: Awaited<ReturnType<typeof getSpeakingLesson>> = null;
   try {
@@ -27,8 +29,8 @@ export default async function SpeakingLessonPage({
       <div className="space-y-2">
         <div className="flex flex-wrap gap-2">
           <Badge variant="primary">{lesson.levelCode}</Badge>
-          <Badge>{lesson.difficulty}</Badge>
-          <Badge variant="accent">{lesson.exerciseType.replaceAll("_", " ")}</Badge>
+          <Badge>{u(lesson.difficulty)}</Badge>
+          <Badge variant="accent">{u(lesson.exerciseType.replaceAll("_", " "))}</Badge>
         </div>
         <h1 className="font-display text-3xl font-bold tracking-tight">
           {lesson.title}
@@ -47,7 +49,7 @@ export default async function SpeakingLessonPage({
       />
 
       <Button asChild variant="outline">
-        <Link href="/speaking">All speaking topics</Link>
+        <Link href="/speaking">{u("All speaking topics")}</Link>
       </Button>
     </div>
   );

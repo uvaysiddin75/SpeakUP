@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Award, CheckCircle2, Flame, Info, X, XCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useUi } from "@/i18n/ui";
 
 export type ToastTone = "success" | "error" | "achievement" | "streak" | "info";
 
@@ -66,6 +67,7 @@ function ToastCard({
   toast: ToastItem;
   onDismiss: (id: number) => void;
 }) {
+  const u = useUi();
   const [leaving, setLeaving] = useState(false);
   const Icon = ICONS[toast.icon];
 
@@ -108,7 +110,7 @@ function ToastCard({
       <button
         type="button"
         className="rounded-lg p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-        aria-label="Dismiss"
+        aria-label={u("Dismiss")}
         onClick={() => onDismiss(toast.id)}
       >
         <X className="h-3.5 w-3.5" />

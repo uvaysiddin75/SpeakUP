@@ -21,6 +21,8 @@ import { Badge } from "@/components/ui/badge";
 import { CircularProgress } from "@/components/ui/circular-progress";
 import type { DashboardProgress } from "@/services/progress-service";
 import { cn } from "@/lib/utils";
+import { useLocale } from "next-intl";
+import { translateActivity, useUi } from "@/i18n/ui";
 
 const SKILL_ICONS: Record<string, typeof Languages> = {
   grammar: SpellCheck2,
@@ -71,7 +73,9 @@ export function DashboardClient({
   authenticated: boolean;
   userName: string | null;
 }) {
-  const name = userName?.split(" ")[0] || "Learner";
+  const u = useUi();
+  const locale = useLocale();
+  const name = userName?.split(" ")[0] || u("Learner");
   const continueSkill =
     data.skills.find((s) => s.percent > 0 && s.percent < 100) ?? data.skills[0];
 
@@ -87,19 +91,19 @@ export function DashboardClient({
         <Reveal className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-sm font-medium text-muted-foreground">
-              {greeting()}, {name}
+              {u(greeting())}, {name}
             </p>
             <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-              Your English App
+              {u("Your English App")}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
               {authenticated
-                ? "Real progress from your lessons, practice and tests."
-                : "Sign in to save real progress across devices."}
+                ? u("Real progress from your lessons, practice and tests.")
+                : u("Sign in to save real progress across devices.")}
             </p>
           </div>
           <Badge variant="primary" className="animate-count-pop">
-            Overall {data.overallPercent}%
+            {u("Overall")}{" "}{data.overallPercent}%
           </Badge>
         </Reveal>
 
@@ -107,11 +111,10 @@ export function DashboardClient({
           <Card className="border-dashed">
             <CardContent className="flex flex-wrap items-center justify-between gap-3 p-5">
               <p className="text-sm text-muted-foreground">
-                Progress starts at 0% until you sign in and complete real learning
-                activities.
+                {u("Progress starts at 0% until you sign in and complete real learning activities.")}
               </p>
               <Button asChild>
-                <Link href="/login">Sign in</Link>
+                <Link href="/login">{u("Sign in")}</Link>
               </Button>
             </CardContent>
           </Card>
@@ -123,25 +126,25 @@ export function DashboardClient({
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="primary">{data.currentLevel}</Badge>
-                  <Badge variant="accent">Continue</Badge>
+                  <Badge variant="accent">{u("Continue")}</Badge>
                 </div>
                 <h2 className="font-display text-2xl font-bold tracking-tight">
-                  Continue where you left off
+                  {u("Continue where you left off")}
                 </h2>
                 <p className="text-sm text-muted-foreground">
-                  {data.continueLabel} · next step in your path.
+                  {u(data.continueLabel)}{" "}{u("· next step in your path.")}
                 </p>
                 <ProgressBar
                   value={continueSkill?.percent ?? 0}
-                  label="Skill progress"
+                  label={u("Skill progress")}
                 />
                 <Button asChild>
-                  <Link href={data.continueHref}>Continue</Link>
+                  <Link href={data.continueHref}>{u("Continue")}</Link>
                 </Button>
               </div>
               <CircularProgress
                 value={data.overallPercent}
-                label="Overall"
+                label={u("Overall")}
               />
             </CardContent>
           </Card>
@@ -149,10 +152,10 @@ export function DashboardClient({
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { label: "Lessons", value: data.lessonsCompleted },
-            { label: "Tests passed", value: data.testsPassed },
-            { label: "Words learned", value: data.wordsLearned },
-            { label: "Avg score", value: `${data.averageScore}%` },
+            { label: u("Lessons"), value: data.lessonsCompleted },
+            { label: u("Tests passed"), value: data.testsPassed },
+            { label: u("Words learned"), value: data.wordsLearned },
+            { label: u("Avg score"), value: `${data.averageScore}%` },
           ].map((stat) => (
             <Card key={stat.label} interactive>
               <CardContent className="p-4">
@@ -167,7 +170,7 @@ export function DashboardClient({
           <div>
             <div className="mb-3 flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-primary" />
-              <h2 className="font-display text-xl font-bold">Quick launch</h2>
+              <h2 className="font-display text-xl font-bold">{u("Quick launch")}</h2>
             </div>
             <Stagger
               className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
@@ -182,7 +185,7 @@ export function DashboardClient({
                   <span className="rounded-xl bg-primary/10 p-2.5 text-primary transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground">
                     <Icon className="h-5 w-5" aria-hidden />
                   </span>
-                  <span className="text-sm font-semibold">{title}</span>
+                  <span className="text-sm font-semibold">{u(title)}</span>
                 </Link>
               ))}
             </Stagger>
@@ -204,7 +207,7 @@ export function DashboardClient({
                       <span className="card-icon rounded-xl bg-primary/10 p-2 text-primary">
                         <Icon className="h-4 w-4" />
                       </span>
-                      {skill.title}
+                      {u(skill.title)}
                     </CardTitle>
                     <span className="text-sm font-bold tabular-nums">
                       {skill.percent}%
@@ -213,7 +216,7 @@ export function DashboardClient({
                   <CardContent className="space-y-3">
                     <ProgressBar value={skill.percent} showValue={false} />
                     <p className="text-xs text-muted-foreground">
-                      {skill.done} / {skill.total || "—"} completed
+                      {skill.done} / {skill.total || "—"}{" "}{u("completed")}
                     </p>
                     <Button asChild variant="outline" size="sm">
                       <Link
@@ -221,7 +224,7 @@ export function DashboardClient({
                           skill.key === "grammar" ? "/grammar" : `/${skill.key}`
                         }
                       >
-                        Open
+                        {u("Open")}
                       </Link>
                     </Button>
                   </CardContent>
@@ -237,7 +240,7 @@ export function DashboardClient({
                   <span className="animate-fire" aria-hidden>
                     {"🔥".repeat(Math.min(3, Math.max(1, data.currentStreak || 1)))}
                   </span>
-                  {data.currentStreak} Day Streak
+                  {data.currentStreak}{" "}{u("Day Streak")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -256,21 +259,21 @@ export function DashboardClient({
                           {data.streakDays[i] ? (
                             <CheckCircle2 className="h-4 w-4" />
                           ) : (
-                            day[0]
+                            u(day)[0]
                           )}
                         </div>
-                        <p className="text-[10px] text-muted-foreground">{day}</p>
+                        <p className="text-[10px] text-muted-foreground">{u(day)}</p>
                       </div>
                     ),
                   )}
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <div className="rounded-xl bg-muted/70 px-3 py-2">
-                    <p className="text-xs text-muted-foreground">Best streak</p>
-                    <p className="font-semibold">{data.longestStreak} days</p>
+                    <p className="text-xs text-muted-foreground">{u("Best streak")}</p>
+                    <p className="font-semibold">{data.longestStreak}{" "}{u("days")}</p>
                   </div>
                   <div className="rounded-xl bg-muted/70 px-3 py-2">
-                    <p className="text-xs text-muted-foreground">Learning time</p>
+                    <p className="text-xs text-muted-foreground">{u("Learning time")}</p>
                     <p className="font-semibold">
                       {formatLearningTime(data.learningTimeSec)}
                     </p>
@@ -284,7 +287,7 @@ export function DashboardClient({
         <div>
           <Reveal className="mb-3 flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-primary" />
-            <h2 className="font-display text-xl font-bold">Your levels</h2>
+            <h2 className="font-display text-xl font-bold">{u("Your levels")}</h2>
           </Reveal>
           <Stagger className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" stepMs={70}>
             {(data.levels.length
@@ -314,7 +317,7 @@ export function DashboardClient({
                     >
                       {level.code}
                     </Badge>
-                    <span className="text-xs text-muted-foreground">{level.name}</span>
+                    <span className="text-xs text-muted-foreground">{u(level.name)}</span>
                   </div>
                   <ProgressBar value={level.percent} showValue />
                   <Button
@@ -323,7 +326,7 @@ export function DashboardClient({
                     variant={index === 0 ? "primary" : "outline"}
                   >
                     <Link href={`/courses/${level.slug}`}>
-                      {level.percent > 0 ? "Continue" : "Open"}
+                      {level.percent > 0 ? u("Continue") : u("Open")}
                     </Link>
                   </Button>
                 </CardContent>
@@ -335,15 +338,15 @@ export function DashboardClient({
         <Reveal>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle>Recent activity</CardTitle>
+              <CardTitle>{u("Recent activity")}</CardTitle>
               <Button asChild variant="ghost" size="sm">
-                <Link href="/progress">View all</Link>
+                <Link href="/progress">{u("View all")}</Link>
               </Button>
             </CardHeader>
             <CardContent className="space-y-2 text-sm">
               {data.recentActivity.length === 0 ? (
                 <p className="text-muted-foreground">
-                  No activity yet. Start learning to build your path.
+                  {u("No activity yet. Start learning to build your path.")}
                 </p>
               ) : (
                 data.recentActivity.map((item) => (
@@ -352,7 +355,7 @@ export function DashboardClient({
                     className="flex flex-wrap items-start justify-between gap-2 rounded-xl border border-border bg-muted/30 px-3 py-2"
                   >
                     <div>
-                      <p className="font-medium">{item.title}</p>
+                      <p className="font-medium">{translateActivity(locale, item.title)}</p>
                       {item.description ? (
                         <p className="text-xs text-muted-foreground">
                           {item.description}

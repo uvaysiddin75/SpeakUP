@@ -3,6 +3,7 @@
  */
 import { CefrCode, PrismaClient, Role } from "@prisma/client";
 import { publishA1 } from "../src/services/publish-a1";
+import { publishTexts } from "../src/services/publish-texts";
 import { seedSkillContent } from "./seed-skills";
 
 const prisma = new PrismaClient();
@@ -36,6 +37,7 @@ async function main() {
   console.log("✓ admin user");
   console.table(await seedSkillContent(prisma));
   console.table(await publishA1(prisma));
+  console.table(await publishTexts(prisma));
   console.log("✅ Seed completed");
 }
 

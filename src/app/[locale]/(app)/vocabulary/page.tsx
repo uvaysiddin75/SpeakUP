@@ -1,6 +1,8 @@
 import { setRequestLocale } from "next-intl/server";
 import { SkillHubClient } from "@/components/skills/skill-hub-client";
 import { listVocabularyTopics } from "@/services/skills-service";
+import { translateTitle } from "@/data/titles";
+import { translateUi } from "@/i18n/ui";
 
 export default async function VocabularyPage({
   params,
@@ -9,6 +11,7 @@ export default async function VocabularyPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const u = (text: string) => translateUi(locale, text);
 
   let topics: Awaited<ReturnType<typeof listVocabularyTopics>> = [];
   try {
@@ -21,7 +24,7 @@ export default async function VocabularyPage({
     id: topic.id,
     slug: topic.slug,
     title: topic.title,
-    description: topic.description,
+    description: translateTitle(locale, topic.title) ?? topic.description,
     levelCode: topic.levelCode,
     difficulty: topic.difficulty,
     lessonsCount: topic._count.words,
@@ -30,8 +33,8 @@ export default async function VocabularyPage({
 
   return (
     <SkillHubClient
-      title="Vocabulary"
-      subtitle="Learn words by level and topic — flashcards, pronunciation, and tests for A1–C2."
+      title={u("Vocabulary")}
+      subtitle={u("Learn words by level and topic — flashcards, pronunciation, and tests for A1–C2.")}
       skill="vocabulary"
       items={items}
       accent="#0f766e"

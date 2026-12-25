@@ -5,6 +5,7 @@ import { Mic, Square, Play, RotateCcw, Trash2, Check } from "lucide-react";
 import { useUxOptional } from "@/components/providers/ux-provider";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useUi } from "@/i18n/ui";
 
 type SpeakingRecorderProps = {
   maxSeconds?: number;
@@ -17,6 +18,7 @@ export function SpeakingRecorder({
   onRecordingReady,
   className,
 }: SpeakingRecorderProps) {
+  const u = useUi();
   const ux = useUxOptional();
   const [supported, setSupported] = useState(true);
   const [permissionError, setPermissionError] = useState<string | null>(null);
@@ -107,7 +109,7 @@ export function SpeakingRecorder({
         setJustFinished(true);
         ux?.play("recording-stop");
         ux?.toast({
-          title: "Recording Complete ✓",
+          title: u("Recording Complete ✓"),
           description: formatTime(durationRef.current),
           tone: "success",
           icon: "success",
@@ -163,10 +165,10 @@ export function SpeakingRecorder({
           className,
         )}
       >
-        <p className="font-semibold">Microphone unavailable</p>
+        <p className="font-semibold">{u("Microphone unavailable")}</p>
         <p className="mt-1 opacity-90">
-          {permissionError ??
-            "This browser does not support MediaRecorder / getUserMedia."}
+          {(permissionError && u(permissionError)) ??
+            u("This browser does not support MediaRecorder / getUserMedia.")}
         </p>
       </div>
     );
@@ -194,10 +196,10 @@ export function SpeakingRecorder({
         <div className="text-center">
           <p className="text-sm font-semibold">
             {recording
-              ? "Recording"
+              ? u("Recording")
               : justFinished
-                ? "Recording Complete ✓"
-                : "Ready to record"}
+                ? u("Recording Complete ✓")
+                : u("Ready to record")}
           </p>
           <p className="font-display text-2xl font-semibold tabular-nums">
             {formatTime(duration)}
@@ -222,7 +224,7 @@ export function SpeakingRecorder({
         {!recording ? (
           <Button type="button" onClick={startRecording}>
             <Mic className="mr-1.5 h-4 w-4" />
-            Start Recording
+            {u("Start Recording")}
           </Button>
         ) : (
           <Button
@@ -232,7 +234,7 @@ export function SpeakingRecorder({
             onClick={stopRecording}
           >
             <Square className="mr-1.5 h-4 w-4" />
-            Stop Recording
+            {u("Stop Recording")}
           </Button>
         )}
         {audioUrl ? (
@@ -246,15 +248,15 @@ export function SpeakingRecorder({
               }}
             >
               <Play className="mr-1.5 h-4 w-4" />
-              Play Recording
+              {u("Play Recording")}
             </Button>
             <Button type="button" variant="secondary" onClick={clearRecording}>
               <RotateCcw className="mr-1.5 h-4 w-4" />
-              Record Again
+              {u("Record Again")}
             </Button>
             <Button type="button" variant="ghost" onClick={clearRecording}>
               <Trash2 className="mr-1.5 h-4 w-4" />
-              Delete
+              {u("Delete")}
             </Button>
           </>
         ) : null}
@@ -263,7 +265,7 @@ export function SpeakingRecorder({
       {justFinished ? (
         <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-sm font-medium text-success animate-fade-up">
           <Check className="h-4 w-4" />
-          Recording saved — you can play it back or continue.
+          {u("Recording saved — you can play it back or continue.")}
         </p>
       ) : null}
     </div>

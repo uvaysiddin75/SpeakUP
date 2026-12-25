@@ -1,4 +1,5 @@
 import { ChevronRight } from "lucide-react";
+import { useUi } from "@/i18n/ui";
 import { Link } from "@/i18n/navigation";
 import type { BreadcrumbItem } from "@/types/curriculum";
 import { cn } from "@/lib/utils";
@@ -9,6 +10,7 @@ interface CourseBreadcrumbsProps {
 }
 
 export function CourseBreadcrumbs({ items, className }: CourseBreadcrumbsProps) {
+  const u = useUi();
   if (items.length === 0) return null;
 
   return (
@@ -32,7 +34,7 @@ export function CourseBreadcrumbs({ items, className }: CourseBreadcrumbsProps) 
                 href={item.href}
                 className="text-muted-foreground transition-colors hover:text-primary"
               >
-                {item.label}
+                {u(item.label)}
               </Link>
             ) : (
               <span
@@ -41,7 +43,7 @@ export function CourseBreadcrumbs({ items, className }: CourseBreadcrumbsProps) 
                 )}
                 aria-current={isLast ? "page" : undefined}
               >
-                {item.label}
+                {u(item.label)}
               </span>
             )}
           </span>

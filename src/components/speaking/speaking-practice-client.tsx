@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SpeakingRecorder } from "@/components/speaking/speaking-recorder";
 import { SpeakingSelfEval } from "@/components/speaking/speaking-self-eval";
+import { useUi } from "@/i18n/ui";
 
 type Props = {
   taskId: string;
@@ -26,6 +27,7 @@ export function SpeakingPracticeClient({
   timerSec,
   tips,
 }: Props) {
+  const u = useUi();
   const [remaining, setRemaining] = useState(timerSec);
   const [timerOn, setTimerOn] = useState(false);
   const [hasRecording, setHasRecording] = useState(false);
@@ -44,11 +46,11 @@ export function SpeakingPracticeClient({
     <div className="space-y-4">
       <Card>
         <CardHeader>
-          <CardTitle>Speaking task</CardTitle>
+          <CardTitle>{u("Speaking task")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 text-sm leading-relaxed">
           <p className="text-base font-medium">{prompt}</p>
-          {instructions ? <p className="text-muted-foreground">{instructions}</p> : null}
+          {instructions ? <p className="whitespace-pre-line text-muted-foreground">{instructions}</p> : null}
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -58,7 +60,7 @@ export function SpeakingPracticeClient({
                 setTimerOn(true);
               }}
             >
-              Start timer ({timerSec}s)
+              {u("Start timer (")}{timerSec})
             </button>
             <span className="font-display text-lg font-semibold tabular-nums">
               {Math.floor(remaining / 60)
@@ -74,7 +76,7 @@ export function SpeakingPracticeClient({
       {usefulVocabulary.length > 0 ? (
         <Card>
           <CardHeader>
-            <CardTitle>Useful vocabulary</CardTitle>
+            <CardTitle>{u("Useful vocabulary")}</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-wrap gap-2">
             {usefulVocabulary.map((word) => (
@@ -92,7 +94,7 @@ export function SpeakingPracticeClient({
       {usefulPhrases.length > 0 ? (
         <Card>
           <CardHeader>
-            <CardTitle>Useful phrases</CardTitle>
+            <CardTitle>{u("Useful phrases")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
             {usefulPhrases.map((phrase) => (
@@ -107,7 +109,7 @@ export function SpeakingPracticeClient({
       {exampleAnswer ? (
         <Card>
           <CardHeader>
-            <CardTitle>Example answer</CardTitle>
+            <CardTitle>{u("Example answer")}</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="whitespace-pre-wrap text-sm leading-relaxed italic">

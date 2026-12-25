@@ -11,15 +11,20 @@ export function PublishLessonsButton() {
     setBusy(true);
     setMessage("");
     try {
-      const response = await fetch("/api/admin/publish-a1", { method: "POST" });
-      const data = await response.json();
-      setMessage(
-        response.ok
-          ? `Published ${data.lessons} lessons and ${data.questions} questions. Old tests hidden: ${data.hiddenTests}.`
-          : data.error,
-      );
+      const done: string[] = [];
+      for (const [part, label] of [
+        ["publish-a1", "A1 grammar"],
+        ["publish-texts", "Reading, listening, speaking"],
+      ]) {
+        setMessage([...done, `${label}…`].join(" "));
+        const response = await fetch(`/api/admin/${part}`, { method: "POST" });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error);
+        done.push(`${label} ✓`);
+        setMessage(done.join(" "));
+      }
     } catch {
-      setMessage("No answer from the server. It is safe to try again.");
+      setMessage("Not finished. It is safe to press the button again.");
     }
     setBusy(false);
   }
@@ -27,7 +32,7 @@ export function PublishLessonsButton() {
   return (
     <div className="flex flex-col items-start gap-1">
       <Button loading={busy} onClick={publish}>
-        Publish A1 lessons
+        Publish lessons
       </Button>
       {message ? (
         <p className="max-w-xs text-xs text-muted-foreground" role="status">

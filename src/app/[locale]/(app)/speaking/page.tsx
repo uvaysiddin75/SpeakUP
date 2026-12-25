@@ -1,6 +1,8 @@
 import { setRequestLocale } from "next-intl/server";
 import { SkillHubClient } from "@/components/skills/skill-hub-client";
 import { listSpeakingLessons } from "@/services/skills-service";
+import { translateTitle } from "@/data/titles";
+import { translateUi } from "@/i18n/ui";
 
 export default async function SpeakingPage({
   params,
@@ -9,6 +11,7 @@ export default async function SpeakingPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const u = (text: string) => translateUi(locale, text);
 
   let lessons: Awaited<ReturnType<typeof listSpeakingLessons>> = [];
   try {
@@ -21,7 +24,7 @@ export default async function SpeakingPage({
     id: lesson.id,
     slug: lesson.slug,
     title: lesson.title,
-    description: lesson.prompt,
+    description: translateTitle(locale, lesson.title) ?? lesson.prompt,
     levelCode: lesson.levelCode,
     difficulty: lesson.difficulty,
     lessonsCount: 1,
@@ -30,8 +33,8 @@ export default async function SpeakingPage({
 
   return (
     <SkillHubClient
-      title="Speaking"
-      subtitle="Practice speaking with guided tasks, useful phrases, recording, and self-evaluation."
+      title={u("Speaking")}
+      subtitle={u("Practice speaking with guided tasks, useful phrases, recording, and self-evaluation.")}
       skill="speaking"
       items={items}
       accent="#ea580c"

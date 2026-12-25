@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { translateUi } from "@/i18n/ui";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { ThemeSwitcher } from "@/components/ui/theme-switcher";
 import { SignOutCard } from "@/components/settings/sign-out-card";
@@ -38,7 +39,7 @@ export default async function SettingsPage({
         <Card>
           <CardHeader>
             <CardTitle>{tTheme("label")}</CardTitle>
-            <CardDescription>Light · Dark · System</CardDescription>
+            <CardDescription>{translateUi(locale, "Light · Dark · System")}</CardDescription>
           </CardHeader>
           <CardContent>
             <ThemeSwitcher variant="select" />

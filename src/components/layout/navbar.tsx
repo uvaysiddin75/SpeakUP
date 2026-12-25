@@ -12,8 +12,10 @@ import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { Logo } from "@/components/ui/logo";
 import { ThemeSwitcher } from "@/components/ui/theme-switcher";
 import { SignOutButton } from "@/components/auth/google-sign-in-button";
+import { useUi } from "@/i18n/ui";
 
 export function Navbar() {
+  const u = useUi();
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -75,7 +77,7 @@ export function Navbar() {
           className="lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? u("Close menu") : u("Open menu")}
           onClick={() => setOpen((prev) => !prev)}
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

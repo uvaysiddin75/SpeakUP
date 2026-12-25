@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import type { DashboardProgress } from "@/services/progress-service";
+import { useUi } from "@/i18n/ui";
 
 function formatLearningTime(sec: number) {
   const h = Math.floor(sec / 3600);
@@ -26,6 +27,7 @@ export function ProfileClient({
   userName: string | null;
   email: string | null;
 }) {
+  const u = useUi();
   const initials = (userName || "SU")
     .split(" ")
     .map((p) => p[0])
@@ -48,18 +50,18 @@ export function ProfileClient({
               </div>
               <div>
                 <h1 className="font-display text-2xl font-bold tracking-tight">
-                  {userName || "SpeakUp Learner"}
+                  {userName || u("SpeakUp Learner")}
                 </h1>
                 <p className="text-sm text-muted-foreground">
-                  {email || "Guest"} · Level {data.currentLevel}
+                  {email || u("Guest")}{" "}{u("· Level")}{" "}{data.currentLevel}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
-                  <Badge variant="primary">{data.overallPercent}% overall</Badge>
+                  <Badge variant="primary">{data.overallPercent}{u("% overall")}</Badge>
                   <Badge variant="accent">
                     <span className="animate-fire mr-1" aria-hidden>
                       🔥
                     </span>
-                    {data.currentStreak} day streak
+                    {data.currentStreak}{" "}{u("day streak")}
                   </Badge>
                 </div>
               </div>
@@ -67,7 +69,7 @@ export function ProfileClient({
             <Button asChild variant="outline" size="sm">
               <Link href="/settings">
                 <Settings className="mr-1.5 h-4 w-4" />
-                Settings
+                {u("Settings")}
               </Link>
             </Button>
           </div>
@@ -78,10 +80,10 @@ export function ProfileClient({
         <Card className="border-dashed">
           <CardContent className="flex flex-wrap items-center justify-between gap-3 p-5">
             <p className="text-sm text-muted-foreground">
-              Sign in to keep statistics in your account.
+              {u("Sign in to keep statistics in your account.")}
             </p>
             <Button asChild>
-              <Link href="/login">Sign in</Link>
+              <Link href="/login">{u("Sign in")}</Link>
             </Button>
           </CardContent>
         </Card>
@@ -89,14 +91,14 @@ export function ProfileClient({
 
       <div className="grid gap-4 sm:grid-cols-3">
         {[
-          { label: "Lessons completed", value: String(data.lessonsCompleted) },
-          { label: "Words learned", value: String(data.wordsLearned) },
-          { label: "Tests passed", value: String(data.testsPassed) },
-          { label: "Average score", value: `${data.averageScore}%` },
-          { label: "Learning time", value: formatLearningTime(data.learningTimeSec) },
+          { label: u("Lessons completed"), value: String(data.lessonsCompleted) },
+          { label: u("Words learned"), value: String(data.wordsLearned) },
+          { label: u("Tests passed"), value: String(data.testsPassed) },
+          { label: u("Average score"), value: `${data.averageScore}%` },
+          { label: u("Learning time"), value: formatLearningTime(data.learningTimeSec) },
           {
-            label: "Longest streak",
-            value: `${data.longestStreak} days`,
+            label: u("Longest streak"),
+            value: `${data.longestStreak} ${u("days")}`,
           },
         ].map((stat) => (
           <Card key={stat.label} interactive>
@@ -110,11 +112,11 @@ export function ProfileClient({
 
       <Card>
         <CardHeader>
-          <CardTitle>Skills</CardTitle>
+          <CardTitle>{u("Skills")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {data.skills.map((row) => (
-            <ProgressBar key={row.key} value={row.percent} label={row.title} />
+            <ProgressBar key={row.key} value={row.percent} label={u(row.title)} />
           ))}
         </CardContent>
       </Card>

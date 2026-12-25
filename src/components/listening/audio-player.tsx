@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useUi } from "@/i18n/ui";
 
 const SPEEDS = [0.75, 1, 1.25, 1.5] as const;
 
@@ -23,6 +24,19 @@ type AudioPlayerProps = {
   className?: string;
 };
 
+/** Drops "Man:" labels and splits the text into sentences, which browsers read reliably. */
+function toSpokenLines(transcript: string) {
+  const speakers: string[] = [];
+  return transcript.split("\n").flatMap((line) => {
+    const label = /^([A-Z][\w' ]{1,20}):\s/.exec(line);
+    if (label && !speakers.includes(label[1]!)) speakers.push(label[1]!);
+    const speaker = label ? speakers.indexOf(label[1]!) : 0;
+    return (line.slice(label?.[0].length ?? 0).match(/.+?(?:[.!?]+["”]?(?=\s|$)|$)/g) ?? [])
+      .map((text) => ({ text: text.trim(), speaker }))
+      .filter(({ text }) => text);
+  });
+}
+
 /**
  * Modern listening player.
  * Prefers real audioUrl; falls back to speechSynthesis for transcript-only lessons.
@@ -33,6 +47,7 @@ export function AudioPlayer({
   title,
   className,
 }: AudioPlayerProps) {
+  const u = useUi();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -70,32 +85,37 @@ export function AudioPlayer({
   const speak = useCallback(() => {
     if (!transcript || typeof window === "undefined") return;
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(transcript);
-    utter.rate = speed;
-    utter.volume = muted ? 0 : volume;
-    utter.lang = "en-US";
+    const lines = toSpokenLines(transcript);
+    const voices = window.speechSynthesis
+      .getVoices()
+      .filter((voice) => /^en[-_]/i.test(voice.lang));
     const estimated = Math.max(8, transcript.split(/\s+/).length / (2.2 * speed));
     setDuration(estimated);
     setProgress(0);
     const started = Date.now();
+    if (speechTimer.current) clearInterval(speechTimer.current);
     speechTimer.current = setInterval(() => {
       const elapsed = (Date.now() - started) / 1000;
-      setProgress(Math.min(100, (elapsed / estimated) * 100));
-      if (elapsed >= estimated) {
-        if (speechTimer.current) clearInterval(speechTimer.current);
-      }
+      setProgress(Math.min(99, (elapsed / estimated) * 100));
     }, 200);
-    utter.onend = () => {
+    const finish = (percent?: number) => {
       setPlaying(false);
-      setProgress(100);
+      if (percent !== undefined) setProgress(percent);
       if (speechTimer.current) clearInterval(speechTimer.current);
     };
-    utter.onerror = () => {
-      setPlaying(false);
-      if (speechTimer.current) clearInterval(speechTimer.current);
-    };
-    utteranceRef.current = utter;
-    window.speechSynthesis.speak(utter);
+    lines.forEach(({ text, speaker }, index) => {
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = speed;
+      utter.volume = muted ? 0 : volume;
+      // Two people in a dialogue should not sound the same.
+      utter.pitch = speaker === 1 ? 0.7 : 1.1;
+      if (voices.length) utter.voice = voices[speaker % voices.length]!;
+      if (index === lines.length - 1) utter.onend = () => finish(100);
+      utter.onerror = () => finish();
+      utteranceRef.current = utter;
+      window.speechSynthesis.speak(utter);
+    });
     setPlaying(true);
   }, [transcript, speed, muted, volume]);
 
@@ -147,8 +167,8 @@ export function AudioPlayer({
           🎧
         </div>
         <div>
-          <p className="text-sm font-medium text-muted-foreground">Listening player</p>
-          <p className="font-display text-lg font-semibold">{title ?? "Audio lesson"}</p>
+          <p className="text-sm font-medium text-muted-foreground">{u("Listening player")}</p>
+          <p className="font-display text-lg font-semibold">{title ?? u("Audio lesson")}</p>
         </div>
       </div>
 
@@ -197,7 +217,7 @@ export function AudioPlayer({
           type="button"
           size="icon"
           onClick={togglePlay}
-          aria-label={playing ? "Pause" : "Play"}
+          aria-label={playing ? u("Pause") : u("Play")}
         >
           {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
         </Button>
@@ -206,7 +226,7 @@ export function AudioPlayer({
           size="icon"
           variant="outline"
           onClick={replay}
-          aria-label="Replay"
+          aria-label={u("Replay")}
         >
           <RotateCcw className="h-4 w-4" />
         </Button>
@@ -219,7 +239,7 @@ export function AudioPlayer({
             value={Number.isFinite(progress) ? progress : 0}
             onChange={(e) => seek(Number(e.target.value))}
             className="h-2 w-full cursor-pointer accent-[var(--primary)]"
-            aria-label="Progress"
+            aria-label={u("Progress")}
             disabled={mode === "speech"}
           />
           <div className="mt-1 flex justify-between text-[11px] text-muted-foreground">
@@ -237,7 +257,7 @@ export function AudioPlayer({
             setMuted(next);
             if (audioRef.current) audioRef.current.muted = next;
           }}
-          aria-label={muted ? "Unmute" : "Mute"}
+          aria-label={muted ? u("Unmute") : u("Mute")}
         >
           {muted || volume === 0 ? (
             <VolumeX className="h-4 w-4" />
@@ -258,12 +278,12 @@ export function AudioPlayer({
             if (audioRef.current) audioRef.current.volume = v;
           }}
           className="w-20 accent-[var(--primary)]"
-          aria-label="Volume"
+          aria-label={u("Volume")}
         />
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="text-xs text-muted-foreground">Speed</span>
+        <span className="text-xs text-muted-foreground">{u("Speed")}</span>
         {SPEEDS.map((value) => (
           <button
             key={value}
@@ -295,19 +315,19 @@ export function AudioPlayer({
             onClick={() => setShowTranscript((v) => !v)}
           >
             <FileText className="mr-1.5 h-3.5 w-3.5" />
-            {showTranscript ? "Hide Transcript" : "Show Transcript"}
+            {showTranscript ? u("Hide Transcript") : u("Show Transcript")}
           </Button>
         ) : null}
       </div>
 
       {!audioUrl && transcript ? (
         <p className="mt-2 text-xs text-muted-foreground">
-          Audio is generated with your browser voice (Speech Synthesis).
+          {u("Audio is generated with your browser voice (Speech Synthesis).")}
         </p>
       ) : null}
 
       {showTranscript && transcript ? (
-        <div className="mt-4 rounded-xl bg-muted/60 p-4 text-sm leading-relaxed">
+        <div className="mt-4 rounded-xl bg-muted/60 p-4 text-sm leading-relaxed whitespace-pre-line">
           {transcript}
         </div>
       ) : null}

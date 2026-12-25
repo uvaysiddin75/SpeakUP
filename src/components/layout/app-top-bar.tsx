@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Bell, Menu, Search, UserRound } from "lucide-react";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { Logo } from "@/components/ui/logo";
@@ -11,8 +11,15 @@ import { SearchBar } from "@/components/ui/search-bar";
 import { ThemeSwitcher } from "@/components/ui/theme-switcher";
 import { Sidebar } from "@/components/layout/sidebar";
 import { cn } from "@/lib/utils";
+import { useUi } from "@/i18n/ui";
 
 export function AppTopBar() {
+  const u = useUi();
+  const router = useRouter();
+  const search = (query: string) => {
+    router.push(`/search?q=${encodeURIComponent(query.trim())}`);
+    setSearchOpen(false);
+  };
   const t = useTranslations("nav");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -38,20 +45,20 @@ export function AppTopBar() {
             variant="outline"
             size="icon"
             className="lg:hidden"
-            aria-label="Open sidebar"
+            aria-label={u("Open sidebar")}
             onClick={() => setSidebarOpen(true)}
           >
             <Menu className="h-5 w-5" />
           </Button>
           <Logo className="lg:hidden" />
-          <nav className="ml-2 hidden items-center gap-1 xl:flex" aria-label="Quick links">
+          <nav className="ml-2 hidden items-center gap-1 xl:flex" aria-label={u("Quick links")}>
             {[
-              { href: "/dashboard", label: "Home" },
-              { href: "/courses", label: "Learn" },
-              { href: "/vocabulary", label: "Vocabulary" },
-              { href: "/reading", label: "Reading" },
-              { href: "/listening", label: "Listening" },
-              { href: "/speaking", label: "Speaking" },
+              { href: "/dashboard", label: u("Home") },
+              { href: "/courses", label: u("Learn") },
+              { href: "/vocabulary", label: u("Vocabulary") },
+              { href: "/reading", label: u("Reading") },
+              { href: "/listening", label: u("Listening") },
+              { href: "/speaking", label: u("Speaking") },
             ].map((item) => (
               <Link
                 key={item.href}
@@ -65,7 +72,7 @@ export function AppTopBar() {
         </div>
 
         <div className="hidden max-w-md flex-1 md:block">
-          <SearchBar placeholder={t("searchPlaceholder")} />
+          <SearchBar placeholder={t("searchPlaceholder")} onSubmit={search} />
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
@@ -78,9 +85,10 @@ export function AppTopBar() {
           >
             <Search className="h-5 w-5" />
           </Button>
-          <Button variant="ghost" size="icon" aria-label="Notifications" className="relative">
-            <Bell className="h-5 w-5" />
-            <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-accent" aria-hidden />
+          <Button asChild variant="ghost" size="icon">
+            <Link href="/today" aria-label={u("New today")}>
+              <Bell className="h-5 w-5" />
+            </Link>
           </Button>
           <LanguageSwitcher compact className="hidden sm:inline-flex" />
           <ThemeSwitcher className="hidden sm:inline-flex" />
@@ -94,7 +102,7 @@ export function AppTopBar() {
 
       {searchOpen ? (
         <div className="border-b border-border bg-background px-4 py-3 md:hidden">
-          <SearchBar placeholder={t("searchPlaceholder")} />
+          <SearchBar placeholder={t("searchPlaceholder")} onSubmit={search} />
         </div>
       ) : null}
 
@@ -110,7 +118,7 @@ export function AppTopBar() {
             "absolute inset-0 bg-black/50 transition-opacity",
             sidebarOpen ? "opacity-100" : "opacity-0",
           )}
-          aria-label="Close sidebar"
+          aria-label={u("Close sidebar")}
           onClick={() => setSidebarOpen(false)}
         />
         <div

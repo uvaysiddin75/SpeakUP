@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useUxOptional } from "@/components/providers/ux-provider";
+import { useUi } from "@/i18n/ui";
 
 type Props = {
   subtopicId: string;
@@ -17,6 +18,7 @@ export function CompleteLessonButton({
   alreadyDone = false,
   guestMode = false,
 }: Props) {
+  const u = useUi();
   const router = useRouter();
   const ux = useUxOptional();
   const [done, setDone] = useState(alreadyDone);
@@ -26,7 +28,7 @@ export function CompleteLessonButton({
   if (guestMode) {
     return (
       <Button variant="outline" disabled>
-        Sign in to save lesson progress
+        {u("Sign in to save lesson progress")}
       </Button>
     );
   }
@@ -35,7 +37,7 @@ export function CompleteLessonButton({
     return (
       <Button variant="success" disabled className="animate-check-pop">
         <Check className="h-4 w-4" />
-        Lesson completed ✓
+        {u("Lesson completed ✓")}
       </Button>
     );
   }
@@ -58,25 +60,25 @@ export function CompleteLessonButton({
             });
             const data = (await res.json()) as { error?: string };
             if (!res.ok) {
-              setError(data.error ?? "Could not complete lesson");
+              setError(data.error ?? u("Could not complete lesson"));
               return;
             }
             setDone(true);
             ux?.toast({
-              title: "Lesson completed ✓",
+              title: u("Lesson completed ✓"),
               tone: "success",
               icon: "success",
             });
             router.refresh();
           } catch {
-            setError("Network error");
+            setError(u("Network error"));
           } finally {
             setLoading(false);
           }
         }}
       >
         {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-        Complete lesson
+        {u("Complete lesson")}
       </Button>
       {error ? <p className="text-sm text-danger">{error}</p> : null}
     </div>

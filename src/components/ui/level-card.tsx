@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { cn } from "@/lib/utils";
+import { useUi } from "@/i18n/ui";
 
 interface LevelCardProps {
   code: string;
@@ -28,6 +29,7 @@ export function LevelCard({
   lockedLabel,
   className,
 }: LevelCardProps) {
+  const u = useUi();
   return (
     <Link
       href={href}
@@ -58,7 +60,7 @@ export function LevelCard({
           <CardDescription>{description}</CardDescription>
         </CardHeader>
         <CardContent>
-          <ProgressBar value={progress} label="Progress" />
+          <ProgressBar value={progress} label={u("Progress")} />
         </CardContent>
       </Card>
     </Link>

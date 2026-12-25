@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useUi } from "@/i18n/ui";
 
 interface ProgressBarProps {
   value: number;
@@ -29,6 +30,7 @@ export function ProgressBar({
   tone = "primary",
   animated = true,
 }: ProgressBarProps) {
+  const u = useUi();
   const clamped = Math.max(0, Math.min(100, value));
   const [display, setDisplay] = useState(animated ? 0 : clamped);
   const [completeFlash, setCompleteFlash] = useState(false);
@@ -65,7 +67,7 @@ export function ProgressBar({
                   "h-3.5 w-3.5 text-success",
                   completeFlash && "animate-check-pop",
                 )}
-                aria-label="Complete"
+                aria-label={u("Complete")}
               />
             ) : null}
           </span>
@@ -77,7 +79,7 @@ export function ProgressBar({
         aria-valuenow={clamped}
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-label={label ?? "Progress"}
+        aria-label={label ?? u("Progress")}
       >
         <div
           className={cn(
