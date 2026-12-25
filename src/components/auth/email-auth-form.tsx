@@ -124,7 +124,13 @@ export function EmailAuthForm({ initialMode }: { initialMode: "login" | "registe
           {error}
         </p>
       ) : null}
-      <Button type="submit" className="w-full" disabled={busy}>
+      <Button type="submit" className="w-full" disabled={busy} aria-busy={busy}>
+        {busy ? (
+          <span
+            className="h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent"
+            aria-hidden
+          />
+        ) : null}
         {mode === "login"
           ? t("login")
           : !codeSent

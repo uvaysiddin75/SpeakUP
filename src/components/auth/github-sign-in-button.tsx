@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { signIn, signOut } from "next-auth/react";
 import { Button } from "@/components/ui/button";
 
@@ -18,13 +19,27 @@ export function GitHubSignInButton({
   label?: string;
   callbackUrl?: string;
 }) {
+  const [busy, setBusy] = useState(false);
   return (
     <Button
       type="button"
       className="w-full"
-      onClick={() => signIn("github", { callbackUrl })}
+      disabled={busy}
+      aria-busy={busy}
+      onClick={() => {
+        setBusy(true);
+        // The browser leaves the page on success; unlock the button if it could not.
+        signIn("github", { callbackUrl }).catch(() => setBusy(false));
+      }}
     >
-      <GitHubIcon className="mr-2 h-4 w-4" />
+      {busy ? (
+        <span
+          className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent"
+          aria-hidden
+        />
+      ) : (
+        <GitHubIcon className="mr-2 h-4 w-4" />
+      )}
       {label}
     </Button>
   );

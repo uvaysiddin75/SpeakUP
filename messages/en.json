@@ -215,7 +215,9 @@
   },
   "account": {
     "google": "Continue with Google",
-    "googleHint": "Sign in to save your progress on every device.",
+    "github": "Continue with GitHub",
+    "hint": "Sign in to open the lessons and save your progress.",
+    "unavailable": "Sign-in is temporarily unavailable. Please try again later.",
     "or": "or with email",
     "name": "Name",
     "email": "Email",

@@ -215,7 +215,9 @@
   },
   "account": {
     "google": "Google orqali davom etish",
-    "googleHint": "Natijalar barcha qurilmalarda saqlanishi uchun kiring.",
+    "github": "GitHub orqali davom etish",
+    "hint": "Darslarni ochish va natijalarni saqlash uchun kiring.",
+    "unavailable": "Kirish vaqtincha ishlamayapti. Keyinroq urinib ko‘ring.",
     "or": "yoki pochta orqali",
     "name": "Ism",
     "email": "Pochta",
