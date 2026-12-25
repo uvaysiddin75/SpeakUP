@@ -8,6 +8,7 @@ import { ProgressBar } from "@/components/ui/progress-bar";
 import { useUxOptional } from "@/components/providers/ux-provider";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
+import { useUi } from "@/i18n/ui";
 
 export type PracticeItemView = {
   id: string;
@@ -33,6 +34,7 @@ export function PracticePlayer({
   testHref,
   guestMode = false,
 }: Props) {
+  const u = useUi();
   const router = useRouter();
   const ux = useUxOptional();
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -54,7 +56,7 @@ export function PracticePlayer({
     return (
       <Card>
         <CardContent className="p-8 text-center text-muted-foreground">
-          No practice items yet.
+          {u("No practice items yet.")}
         </CardContent>
       </Card>
     );
@@ -71,10 +73,10 @@ export function PracticePlayer({
               result.passed ? "text-success" : "text-danger",
             )}
           >
-            {result.passed ? "Practice completed ✓" : "Keep practicing"}
+            {result.passed ? u("Practice completed ✓") : u("Keep practicing")}
           </p>
           <p className="text-sm text-muted-foreground">
-            {result.correctAnswers}/{result.total} correct
+            {result.correctAnswers}/{result.total}{" "}{u("correct")}
           </p>
           <div className="flex flex-wrap justify-center gap-2">
             {!result.passed ? (
@@ -85,14 +87,14 @@ export function PracticePlayer({
                   setAnswers({});
                 }}
               >
-                Try again
+                {u("Try again")}
               </Button>
             ) : null}
             <Button asChild variant="outline">
-              <Link href={lessonHref}>Back to lesson</Link>
+              <Link href={lessonHref}>{u("Back to lesson")}</Link>
             </Button>
             <Button asChild>
-              <Link href={testHref}>Start test</Link>
+              <Link href={testHref}>{u("Start test")}</Link>
             </Button>
           </div>
         </CardContent>
@@ -142,7 +144,7 @@ export function PracticePlayer({
               ) : (
                 <input
                   className="h-11 w-full rounded-xl border border-border bg-card px-3 text-sm"
-                  placeholder="Type your answer"
+                  placeholder={u("Type your answer")}
                   value={answers[item.id] ?? ""}
                   onChange={(e) =>
                     setAnswers((prev) => ({
@@ -159,7 +161,7 @@ export function PracticePlayer({
 
       {guestMode ? (
         <Button variant="outline" disabled>
-          Sign in to save practice progress
+          {u("Sign in to save practice progress")}
         </Button>
       ) : (
         <Button
@@ -189,7 +191,7 @@ export function PracticePlayer({
                 passed?: boolean;
               };
               if (!res.ok) {
-                setError(data.error ?? "Failed");
+                setError(data.error ?? u("Failed"));
                 return;
               }
               setResult({
@@ -201,7 +203,7 @@ export function PracticePlayer({
               if (data.passed) {
                 ux?.play("correct");
                 ux?.toast({
-                  title: "Practice completed ✓",
+                  title: u("Practice completed ✓"),
                   description: `${data.percentage}%`,
                   tone: "success",
                   icon: "success",
@@ -211,13 +213,13 @@ export function PracticePlayer({
               }
               router.refresh();
             } catch {
-              setError("Network error");
+              setError(u("Network error"));
             } finally {
               setLoading(false);
             }
           }}
         >
-          Submit practice
+          {u("Submit practice")}
         </Button>
       )}
       {error ? <p className="text-sm text-danger">{error}</p> : null}

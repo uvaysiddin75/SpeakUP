@@ -5,8 +5,9 @@ import { Clock3 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ProgressBar } from "@/components/ui/progress-bar";
 import { getReadingLesson } from "@/services/skills-service";
+import { translateTitle } from "@/data/titles";
+import { translateUi } from "@/i18n/ui";
 
 export default async function ReadingLessonPage({
   params,
@@ -15,6 +16,7 @@ export default async function ReadingLessonPage({
 }) {
   const { locale, level, lesson: lessonSlug } = await params;
   setRequestLocale(locale);
+  const u = (text: string) => translateUi(locale, text);
 
   let lesson: Awaited<ReturnType<typeof getReadingLesson>> = null;
   try {
@@ -32,24 +34,22 @@ export default async function ReadingLessonPage({
       <div className="space-y-2">
         <div className="flex flex-wrap gap-2">
           <Badge variant="primary">{lesson.levelCode}</Badge>
-          <Badge>{lesson.difficulty}</Badge>
+          <Badge>{u(lesson.difficulty)}</Badge>
           <Badge variant="accent">
             <Clock3 className="mr-1 h-3 w-3" />
-            {readMinutes} min
+            {readMinutes}{" "}{u("min")}
           </Badge>
         </div>
         <h1 className="font-display text-3xl font-bold tracking-tight">
           {lesson.title}
         </h1>
-        {lesson.description ? (
-          <p className="text-muted-foreground">{lesson.description}</p>
-        ) : null}
+        <p className="text-muted-foreground">{translateTitle(locale, lesson.title)}</p>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[1.4fr_0.9fr]">
         <Card>
           <CardHeader>
-            <CardTitle>Article</CardTitle>
+            <CardTitle>{u("Article")}</CardTitle>
           </CardHeader>
           <CardContent>
             <article className="whitespace-pre-wrap text-base leading-8 tracking-[0.01em]">
@@ -59,22 +59,10 @@ export default async function ReadingLessonPage({
         </Card>
 
         <div className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle>Reading progress</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <ProgressBar value={0} label="In progress" />
-              <p className="text-xs text-muted-foreground">
-                ~{wordCount} words · difficulty {lesson.difficulty}
-              </p>
-            </CardContent>
-          </Card>
-
           {lesson.vocabulary.length > 0 ? (
             <Card>
               <CardHeader>
-                <CardTitle>Vocabulary</CardTitle>
+                <CardTitle>{u("Vocabulary")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
                 {lesson.vocabulary.map((item) => (
@@ -103,11 +91,11 @@ export default async function ReadingLessonPage({
           <div className="flex flex-wrap gap-2">
             {lesson.quiz?.id ? (
               <Button asChild className="w-full sm:w-auto">
-                <Link href={`/quiz/${lesson.quiz.id}`}>Start reading test</Link>
+                <Link href={`/quiz/${lesson.quiz.id}`}>{u("Start reading test")}</Link>
               </Button>
             ) : null}
             <Button asChild variant="outline" className="w-full sm:w-auto">
-              <Link href="/reading">All lessons</Link>
+              <Link href="/reading">{u("All lessons")}</Link>
             </Button>
           </div>
         </div>

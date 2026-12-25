@@ -1,0 +1,158 @@
+import { createHash } from "node:crypto";
+import type { PrismaClient } from "@prisma/client";
+import { A1_LISTENING, A1_READING } from "@/data/texts/a1";
+import { A2_LISTENING, A2_READING } from "@/data/texts/a2";
+import { A1_SPEAKING, A2_SPEAKING } from "@/data/texts/speaking";
+import type { PracticeText } from "@/data/texts/types";
+import { PASSING_SCORE } from "@/lib/curriculum";
+
+function stableId(prefix: string, key: string) {
+  return `${prefix}_${createHash("sha256").update(key).digest("hex").slice(0, 24)}`;
+}
+
+/** Publishes the written reading and listening texts and hides the generated ones. */
+export async function publishTexts(prisma: PrismaClient) {
+  const keepReading: string[] = [];
+  const keepListening: string[] = [];
+
+  async function publish(
+    kind: "reading" | "listening",
+    levelCode: "A1" | "A2",
+    item: PracticeText,
+    order: number,
+  ) {
+    const vocabulary = item.words.map(([word, ru, uz]) => ({ word, meaning: `${ru} · ${uz}` }));
+    const where = { levelCode_slug: { levelCode, slug: item.slug } };
+    const common = {
+      title: item.title,
+      description: null,
+      vocabulary,
+      difficulty: levelCode === "A1" ? ("EASY" as const) : ("MEDIUM" as const),
+      order,
+      isPublished: true,
+    };
+    const rows = item.questions.map(([prompt, right, ...wrong], index) => ({
+      type: "MULTIPLE_CHOICE" as const,
+      prompt,
+      options: [right, ...wrong].sort((a, b) => a.localeCompare(b)),
+      correctAnswer: right,
+      explanation: null,
+      order: index + 1,
+    }));
+
+    let link: { readingTextId: string } | { listeningTaskId: string };
+    if (kind === "reading") {
+      const data = { ...common, text: item.text, importantWords: [] };
+      const text = await prisma.readingText.upsert({
+        where,
+        update: data,
+        create: { levelCode, slug: item.slug, ...data },
+      });
+      await prisma.$transaction([
+        prisma.readingQuestion.deleteMany({ where: { readingId: text.id } }),
+        prisma.readingQuestion.createMany({ data: rows.map((row) => ({ readingId: text.id, ...row })) }),
+      ]);
+      keepReading.push(text.id);
+      link = { readingTextId: text.id };
+    } else {
+      const data = {
+        ...common,
+        transcript: item.text,
+        durationSec: Math.round(item.text.split(/\s+/).length / 2.2),
+      };
+      const task = await prisma.listeningTask.upsert({
+        where,
+        update: data,
+        create: { levelCode, slug: item.slug, ...data },
+      });
+      await prisma.$transaction([
+        prisma.listeningQuestion.deleteMany({ where: { listeningId: task.id } }),
+        prisma.listeningQuestion.createMany({ data: rows.map((row) => ({ listeningId: task.id, ...row })) }),
+      ]);
+      keepListening.push(task.id);
+      link = { listeningTaskId: task.id };
+    }
+
+    const quiz = {
+      type: "TOPIC_FINAL" as const,
+      title: item.title,
+      questionCount: rows.length,
+      passScore: PASSING_SCORE,
+      isPublished: true,
+    };
+    const { id: quizId } = await prisma.quiz.upsert({
+      where: link as { readingTextId: string },
+      update: quiz,
+      create: { ...quiz, ...link },
+    });
+    const questions = rows.map((row) => ({
+      id: stableId("tq", `${kind}:${levelCode}:${item.slug}:${row.prompt}:${row.options.join("|")}:${row.correctAnswer}`),
+      tags: [kind, item.slug],
+      type: row.type,
+      prompt: row.prompt,
+      options: row.options,
+      correctAnswer: row.correctAnswer,
+    }));
+    await prisma.$transaction([
+      prisma.question.createMany({ data: questions, skipDuplicates: true }),
+      prisma.quizQuestion.deleteMany({ where: { quizId } }),
+      prisma.quizQuestion.createMany({
+        data: questions.map((question, index) => ({ quizId, questionId: question.id, order: index })),
+      }),
+    ]);
+  }
+
+  const jobs = [
+    ...A1_READING.map((item, i) => () => publish("reading", "A1", item, i + 1)),
+    ...A2_READING.map((item, i) => () => publish("reading", "A2", item, i + 1)),
+    ...A1_LISTENING.map((item, i) => () => publish("listening", "A1", item, i + 1)),
+    ...A2_LISTENING.map((item, i) => () => publish("listening", "A2", item, i + 1)),
+  ];
+  for (let i = 0; i < jobs.length; i += 4) {
+    await Promise.all(jobs.slice(i, i + 4).map((job) => job()));
+  }
+
+  await prisma.readingText.updateMany({ where: { id: { notIn: keepReading } }, data: { isPublished: false } });
+  await prisma.listeningTask.updateMany({ where: { id: { notIn: keepListening } }, data: { isPublished: false } });
+  await prisma.quiz.updateMany({
+    where: {
+      OR: [
+        { readingTextId: { not: null, notIn: keepReading } },
+        { listeningTaskId: { not: null, notIn: keepListening } },
+      ],
+    },
+    data: { isPublished: false },
+  });
+
+  const speaking = [
+    ...A1_SPEAKING.map((item, i) => ({ item, levelCode: "A1" as const, order: i + 1 })),
+    ...A2_SPEAKING.map((item, i) => ({ item, levelCode: "A2" as const, order: i + 1 })),
+  ];
+  const tasks = await prisma.$transaction(
+    speaking.map(({ item, levelCode, order }) => {
+      const data = {
+        title: item.title,
+        prompt: item.task[0],
+        instructions: `${item.task[1]}\n${item.task[2]}`,
+        usefulVocabulary: item.words.map(([word, ru, uz]) => `${word} — ${ru} · ${uz}`),
+        usefulPhrases: item.phrases,
+        exampleAnswer: item.example,
+        timerSec: item.seconds,
+        tips: null,
+        difficulty: levelCode === "A1" ? ("EASY" as const) : ("MEDIUM" as const),
+        order,
+        isPublished: true,
+      };
+      return prisma.speakingTask.upsert({
+        where: { levelCode_slug: { levelCode, slug: item.slug } },
+        update: data,
+        create: { levelCode, slug: item.slug, ...data },
+      });
+    }),
+  );
+  await prisma.speakingTask.updateMany({
+    where: { id: { notIn: tasks.map((task) => task.id) } },
+    data: { isPublished: false },
+  });
+  return { texts: jobs.length, speaking: tasks.length };
+}

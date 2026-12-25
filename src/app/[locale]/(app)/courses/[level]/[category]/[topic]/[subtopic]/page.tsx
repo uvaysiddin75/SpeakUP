@@ -19,6 +19,7 @@ import {
   buildCourseBreadcrumbs,
   getSubtopicDetail,
 } from "@/services/curriculum-service";
+import { translateUi } from "@/i18n/ui";
 
 export default async function CourseSubtopicPage({
   params,
@@ -39,6 +40,7 @@ export default async function CourseSubtopicPage({
     subtopic: subtopicSlug,
   } = await params;
   setRequestLocale(locale);
+  const u = (text: string) => translateUi(locale, text);
 
   const session = await auth();
   const subtopic = await getSubtopicDetail(
@@ -113,7 +115,7 @@ export default async function CourseSubtopicPage({
           </Badge>
           {subtopic.status === "COMPLETED" || subtopic.status === "MASTERED" ? (
             <Badge variant="success">
-              {subtopic.status === "MASTERED" ? "⭐ Mastered" : "✓ Completed"}
+              {subtopic.status === "MASTERED" ? u("⭐ Mastered") : u("✓ Completed")}
             </Badge>
           ) : null}
         </div>
@@ -124,7 +126,7 @@ export default async function CourseSubtopicPage({
         <div className="max-w-md">
           <ProgressBar
             value={subtopic.progressPercent ?? 0}
-            label="Subtopic progress"
+            label={u("Subtopic progress")}
           />
         </div>
       </div>

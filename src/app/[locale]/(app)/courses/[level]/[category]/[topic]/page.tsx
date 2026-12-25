@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { translateUi } from "@/i18n/ui";
+import { translateTitle } from "@/data/titles";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
   CheckCircle2,
@@ -93,15 +95,15 @@ export default async function CourseTopicPage({
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="primary">{level.code}</Badge>
-          <Badge variant="default">{category.name}</Badge>
+          <Badge variant="default">{translateUi(locale, category.name)}</Badge>
           <Badge variant="default" className="capitalize">
-            {topic.difficulty.toLowerCase()}
+            {translateUi(locale, topic.difficulty)}
           </Badge>
         </div>
         <h1 className="font-display text-3xl font-bold tracking-tight">
           {topic.title}
         </h1>
-        <p className="max-w-2xl text-muted-foreground">{topic.description}</p>
+        <p className="max-w-2xl text-muted-foreground">{translateTitle(locale, topic.description) ?? topic.description}</p>
       </div>
 
       <div className="space-y-3">
@@ -132,7 +134,7 @@ export default async function CourseTopicPage({
                       <div>
                         <p className="font-medium">{subtopic.title}</p>
                         <p className="text-sm text-muted-foreground">
-                          {subtopic.description}
+                          {translateTitle(locale, subtopic.description) ?? subtopic.description}
                         </p>
                         <p className="mt-1 text-xs text-muted-foreground">
                           {tCourses("lockedNote")}
@@ -154,7 +156,7 @@ export default async function CourseTopicPage({
                             {subtopic.title}
                           </p>
                           <p className="text-sm text-muted-foreground">
-                            {subtopic.description}
+                            {translateTitle(locale, subtopic.description) ?? subtopic.description}
                           </p>
                         </div>
                       </CardContent>

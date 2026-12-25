@@ -1,6 +1,8 @@
 import { setRequestLocale } from "next-intl/server";
 import { SkillHubClient } from "@/components/skills/skill-hub-client";
 import { listListeningLessons } from "@/services/skills-service";
+import { translateTitle } from "@/data/titles";
+import { translateUi } from "@/i18n/ui";
 
 export default async function ListeningPage({
   params,
@@ -9,6 +11,7 @@ export default async function ListeningPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const u = (text: string) => translateUi(locale, text);
 
   let lessons: Awaited<ReturnType<typeof listListeningLessons>> = [];
   try {
@@ -21,7 +24,7 @@ export default async function ListeningPage({
     id: lesson.id,
     slug: lesson.slug,
     title: lesson.title,
-    description: lesson.description ?? "Listening practice with transcript and quiz.",
+    description: translateTitle(locale, lesson.title) ?? lesson.description ?? u("Listening practice with transcript and quiz."),
     levelCode: lesson.levelCode,
     difficulty: lesson.difficulty,
     lessonsCount: Math.max(1, lesson._count.questions),
@@ -30,8 +33,8 @@ export default async function ListeningPage({
 
   return (
     <SkillHubClient
-      title="Listening"
-      subtitle="Train your ear with dialogues, talks, and reports — player, transcript, and tests."
+      title={u("Listening")}
+      subtitle={u("Short dialogues and stories to listen to, with the text and questions.")}
       skill="listening"
       items={items}
       accent="#7c3aed"

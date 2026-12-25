@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { prisma } from "@/lib/prisma";
 import { getLevelTree } from "@/services/curriculum-service";
+import { translateUi } from "@/i18n/ui";
 
 export default async function CourseLevelPage({
   params,
@@ -16,6 +17,7 @@ export default async function CourseLevelPage({
 }) {
   const { locale, level: levelSlug } = await params;
   setRequestLocale(locale);
+  const u = (text: string) => translateUi(locale, text);
 
   const session = await auth();
   const level = await getLevelTree(levelSlug, session?.user?.id);
@@ -46,7 +48,7 @@ export default async function CourseLevelPage({
           />
         </div>
         <p className="text-sm text-muted-foreground">
-          {level.completedSubtopics}/{level.totalSubtopics} subtopics completed
+          {level.completedSubtopics}/{level.totalSubtopics}{" "}{u("subtopics completed")}
         </p>
       </div>
 

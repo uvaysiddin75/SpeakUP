@@ -7,6 +7,8 @@ import {
   Lock,
   PlayCircle,
 } from "lucide-react";
+import { useLocale } from "next-intl";
+import { translateTitle } from "@/data/titles";
 import { Link } from "@/i18n/navigation";
 import {
   Accordion,
@@ -22,6 +24,7 @@ import type {
 } from "@/types/curriculum";
 import type { ProgressStatus } from "@/types";
 import { cn } from "@/lib/utils";
+import { useUi } from "@/i18n/ui";
 
 interface CourseTreeProps {
   level: CurriculumLevelTree;
@@ -64,12 +67,13 @@ const statusConfig: Record<
 
 function StatusIcon({ status }: { status: ProgressStatus }) {
   const config = statusConfig[status];
+  const u = useUi();
   const Icon = config.icon;
 
   return (
-    <span className={cn("inline-flex shrink-0", config.className)} title={config.label}>
+    <span className={cn("inline-flex shrink-0", config.className)} title={u(config.label)}>
       <Icon className="h-4 w-4" aria-hidden />
-      <span className="sr-only">{config.label}</span>
+      <span className="sr-only">{u(config.label)}</span>
     </span>
   );
 }
@@ -83,6 +87,8 @@ function TopicBlock({
   category: CurriculumCategory;
   topic: CurriculumCategory["topics"][number];
 }) {
+  const locale = useLocale();
+  const u = useUi();
   const topicHref = `/courses/${levelSlug}/${category.slug}/${topic.slug}`;
   const testFallback = `${topicHref}/test`;
 
@@ -97,11 +103,11 @@ function TopicBlock({
             {topic.title}
           </Link>
           <p className="mt-0.5 text-xs text-muted-foreground line-clamp-2">
-            {topic.description}
+            {translateTitle(locale, topic.description) ?? topic.description}
           </p>
         </div>
         <Badge variant="default" className="shrink-0 capitalize">
-          {topic.difficulty.toLowerCase()}
+          {u(topic.difficulty)}
         </Badge>
       </div>
 
@@ -139,7 +145,7 @@ function TopicBlock({
             className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-primary/10"
           >
             <ClipboardCheck className="h-4 w-4 shrink-0" aria-hidden />
-            <span>Final Topic Test</span>
+            <span>{u("Final Topic Test")}</span>
           </Link>
         </li>
       </ul>
@@ -148,6 +154,7 @@ function TopicBlock({
 }
 
 export function CourseTree({ level }: CourseTreeProps) {
+  const u = useUi();
   const defaultOpen = level.categories.map((category) => category.slug);
 
   return (
@@ -158,12 +165,12 @@ export function CourseTree({ level }: CourseTreeProps) {
             <div className="space-y-0.5">
               <div className="flex items-center gap-2">
                 <span className="font-display text-base font-semibold">
-                  {category.name}
+                  {u(category.name)}
                 </span>
-                <Badge variant="primary">{category.topics.length} topics</Badge>
+                <Badge variant="primary">{category.topics.length}{" "}{u("topics")}</Badge>
               </div>
               <p className="text-sm font-normal text-muted-foreground">
-                {category.description}
+                {u(category.description)}
               </p>
             </div>
           </AccordionTrigger>

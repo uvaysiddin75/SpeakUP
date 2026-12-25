@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { VocabularyFlashcards } from "@/components/vocabulary/vocabulary-flashcards";
 import { getVocabularyTopic } from "@/services/skills-service";
+import { translateUi } from "@/i18n/ui";
 
 export default async function VocabularyTopicPage({
   params,
@@ -14,6 +15,7 @@ export default async function VocabularyTopicPage({
 }) {
   const { locale, level, topic: topicSlug } = await params;
   setRequestLocale(locale);
+  const u = (text: string) => translateUi(locale, text);
 
   let topic: Awaited<ReturnType<typeof getVocabularyTopic>> = null;
   try {
@@ -28,7 +30,7 @@ export default async function VocabularyTopicPage({
       <div className="space-y-2">
         <div className="flex flex-wrap gap-2">
           <Badge variant="primary">{topic.levelCode}</Badge>
-          <Badge>{topic.difficulty}</Badge>
+          <Badge>{u(topic.difficulty)}</Badge>
         </div>
         <h1 className="font-display text-3xl font-bold tracking-tight">
           {topic.title}
@@ -38,7 +40,7 @@ export default async function VocabularyTopicPage({
 
       <Card>
         <CardHeader>
-          <CardTitle>Word cards</CardTitle>
+          <CardTitle>{u("Word cards")}</CardTitle>
         </CardHeader>
         <CardContent>
           <VocabularyFlashcards topicId={topic.id} words={topic.words} />
@@ -48,11 +50,11 @@ export default async function VocabularyTopicPage({
       <div className="flex flex-wrap gap-2">
         {topic.quiz?.id ? (
           <Button asChild>
-            <Link href={`/quiz/${topic.quiz.id}`}>Take vocabulary test</Link>
+            <Link href={`/quiz/${topic.quiz.id}`}>{u("Take vocabulary test")}</Link>
           </Button>
         ) : null}
         <Button asChild variant="outline">
-          <Link href="/vocabulary">All topics</Link>
+          <Link href="/vocabulary">{u("All topics")}</Link>
         </Button>
       </div>
     </div>

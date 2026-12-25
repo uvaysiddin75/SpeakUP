@@ -5,10 +5,12 @@ import { Volume2 } from "lucide-react";
 import { useUx } from "@/components/providers/ux-provider";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useUi } from "@/i18n/ui";
 
 const VOLUME_STEPS = [0, 0.25, 0.5, 0.75, 1] as const;
 
 export function SoundSettingsPanel() {
+  const u = useUi();
   const { soundSettings, updateSoundSettings, play, toast } = useUx();
   const [mounted, setMounted] = useState(false);
 
@@ -28,8 +30,8 @@ export function SoundSettingsPanel() {
 
   const saveToast = () => {
     toast({
-      title: "Settings saved ✓",
-      description: "Sound preferences updated",
+      title: u("Settings saved ✓"),
+      description: u("Sound preferences updated"),
       tone: "success",
       icon: "success",
       durationMs: 2000,
@@ -40,8 +42,8 @@ export function SoundSettingsPanel() {
     <div className="space-y-5">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="font-semibold">Sound Effects</p>
-          <p className="text-sm text-muted-foreground">Master switch for UI sounds</p>
+          <p className="font-semibold">{u("Sound Effects")}</p>
+          <p className="text-sm text-muted-foreground">{u("Master switch for UI sounds")}</p>
         </div>
         <button
           type="button"
@@ -66,7 +68,7 @@ export function SoundSettingsPanel() {
       </div>
 
       <div className={cn(!soundSettings.enabled && "pointer-events-none opacity-50")}>
-        <p className="mb-2 text-sm font-medium">Volume</p>
+        <p className="mb-2 text-sm font-medium">{u("Volume")}</p>
         <div className="flex flex-wrap gap-2">
           {VOLUME_STEPS.map((step) => (
             <button
@@ -91,7 +93,7 @@ export function SoundSettingsPanel() {
 
       <div className={cn("space-y-3", !soundSettings.enabled && "pointer-events-none opacity-50")}>
         <ToggleRow
-          label="🔊 Correct Answer Sounds"
+          label={u("🔊 Correct Answer Sounds")}
           checked={soundSettings.correctAnswer}
           onChange={(checked) => {
             updateSoundSettings({ correctAnswer: checked });
@@ -99,7 +101,7 @@ export function SoundSettingsPanel() {
           }}
         />
         <ToggleRow
-          label="🔊 Achievement Sounds"
+          label={u("🔊 Achievement Sounds")}
           checked={soundSettings.achievement}
           onChange={(checked) => {
             updateSoundSettings({ achievement: checked });
@@ -107,7 +109,7 @@ export function SoundSettingsPanel() {
           }}
         />
         <ToggleRow
-          label="🔊 Speaking Sounds"
+          label={u("🔊 Speaking Sounds")}
           checked={soundSettings.speaking}
           onChange={(checked) => {
             updateSoundSettings({ speaking: checked });
@@ -124,7 +126,7 @@ export function SoundSettingsPanel() {
         onClick={() => play("achievement")}
       >
         <Volume2 className="mr-1.5 h-4 w-4" />
-        Test sound
+        {u("Test sound")}
       </Button>
     </div>
   );

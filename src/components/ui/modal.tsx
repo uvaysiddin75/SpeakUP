@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useUi } from "@/i18n/ui";
 
 interface ModalProps {
   open: boolean;
@@ -14,6 +15,7 @@ interface ModalProps {
 }
 
 export function Modal({ open, onClose, title, children, className }: ModalProps) {
+  const u = useUi();
   const [visible, setVisible] = useState(open);
   const [closing, setClosing] = useState(false);
 
@@ -60,7 +62,7 @@ export function Modal({ open, onClose, title, children, className }: ModalProps)
           "absolute inset-0 bg-black/50",
           closing ? "modal-backdrop-out" : "modal-backdrop",
         )}
-        aria-label="Close dialog"
+        aria-label={u("Close dialog")}
         onClick={onClose}
       />
       <div
@@ -74,7 +76,7 @@ export function Modal({ open, onClose, title, children, className }: ModalProps)
           <h2 id="modal-title" className="font-display text-lg font-semibold">
             {title}
           </h2>
-          <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close">
+          <Button variant="ghost" size="icon" onClick={onClose} aria-label={u("Close")}>
             <X className="h-4 w-4" />
           </Button>
         </div>

@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { cn } from "@/lib/utils";
 import { markWordLearned } from "@/lib/guest-progress";
+import { useUi } from "@/i18n/ui";
 
 export type FlashcardWord = {
   id: string;
@@ -35,6 +36,7 @@ export function VocabularyFlashcards({
   initiallyLearned = [],
   onLearnedChange,
 }: VocabularyFlashcardsProps) {
+  const u = useUi();
   const ux = useUxOptional();
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -93,15 +95,15 @@ export function VocabularyFlashcards({
         if (next.size === words.length && words.length > 0) {
           ux?.play("achievement");
           ux?.toast({
-            title: "🏆 Achievement Unlocked!",
-            description: "Topic vocabulary completed",
+            title: u("🏆 Achievement Unlocked!"),
+            description: u("Topic vocabulary completed"),
             tone: "achievement",
             icon: "achievement",
           });
           ux?.celebrate({ intensity: "soft" });
         } else {
           ux?.toast({
-            title: "Word learned ✓",
+            title: u("Word learned ✓"),
             description: current.word,
             tone: "success",
             icon: "success",
@@ -122,7 +124,7 @@ export function VocabularyFlashcards({
   if (!current) {
     return (
       <div className="rounded-2xl border border-border bg-card p-8 text-center text-muted-foreground">
-        No words in this topic yet.
+        {u("No words in this topic yet.")}
       </div>
     );
   }
@@ -131,7 +133,7 @@ export function VocabularyFlashcards({
     <div className="space-y-4">
       <ProgressBar
         value={progress}
-        label={`Learned ${learned.size} / ${words.length}`}
+        label={`${u("Learned")}: ${learned.size} / ${words.length}`}
         tone="success"
       />
 
@@ -143,13 +145,13 @@ export function VocabularyFlashcards({
             "relative w-full min-h-[280px] rounded-2xl border border-border bg-card text-left shadow-[var(--shadow)] transition-transform duration-500 [transform-style:preserve-3d] hover:shadow-[var(--shadow-hover)] sm:min-h-[320px]",
             flipped && "[transform:rotateY(180deg)]",
           )}
-          aria-label={flipped ? "Show word" : "Show translation"}
+          aria-label={flipped ? u("Show word") : u("Show translation")}
         >
           <div className="absolute inset-0 flex flex-col p-6 [backface-visibility:hidden]">
             <div className="flex items-start justify-between gap-3">
-              <Badge>{current.partOfSpeech ?? "word"}</Badge>
+              <Badge>{u(current.partOfSpeech ?? "word")}</Badge>
               {current.difficulty ? (
-                <Badge variant="primary">{current.difficulty}</Badge>
+                <Badge variant="primary">{u(current.difficulty)}</Badge>
               ) : null}
             </div>
             <div className="mt-auto space-y-3 pb-6 text-center">
@@ -159,7 +161,7 @@ export function VocabularyFlashcards({
               {current.pronunciation ? (
                 <p className="text-sm text-muted-foreground">/{current.pronunciation}/</p>
               ) : null}
-              <p className="text-xs text-muted-foreground">Tap to flip</p>
+              <p className="text-xs text-muted-foreground">{u("Tap to flip")}</p>
             </div>
           </div>
 
@@ -176,7 +178,7 @@ export function VocabularyFlashcards({
                   “{current.example}”
                 </p>
               ) : null}
-              <p className="pt-2 text-xs text-muted-foreground">Tap to flip back</p>
+              <p className="pt-2 text-xs text-muted-foreground">{u("Tap to flip back")}</p>
             </div>
           </div>
         </button>
@@ -189,7 +191,7 @@ export function VocabularyFlashcards({
           size="icon"
           onClick={() => goTo(Math.max(0, index - 1))}
           disabled={index === 0}
-          aria-label="Previous word"
+          aria-label={u("Previous word")}
         >
           <ChevronLeft className="h-4 w-4" />
         </Button>
@@ -197,16 +199,16 @@ export function VocabularyFlashcards({
           type="button"
           variant="outline"
           onClick={() => void speak(current.word, current.audioUrl)}
-          aria-label="Pronounce word"
+          aria-label={u("Pronounce word")}
         >
           <Volume2 className="mr-1.5 h-4 w-4" />
-          🔊 Pronounce
+          {u("🔊 Pronounce")}
         </Button>
         <Button
           type="button"
           variant={favorites.has(current.id) ? "accent" : "ghost"}
           size="icon"
-          aria-label="Favorite"
+          aria-label={u("Favorite")}
           onClick={() =>
             setFavorites((prev) => {
               const next = new Set(prev);
@@ -226,11 +228,11 @@ export function VocabularyFlashcards({
           onClick={toggleLearned}
         >
           <Check className="mr-1.5 h-4 w-4" />
-          {knownLabel ? "Learned" : "Mark learned"}
+          {knownLabel ? u("Learned") : u("Mark learned")}
         </Button>
         <Button type="button" variant="ghost" onClick={() => goTo(0)}>
           <RotateCcw className="mr-1.5 h-4 w-4" />
-          Restart
+          {u("Restart")}
         </Button>
         <Button
           type="button"
@@ -239,13 +241,13 @@ export function VocabularyFlashcards({
           className="ml-auto"
           onClick={() => goTo(Math.min(words.length - 1, index + 1))}
           disabled={index >= words.length - 1}
-          aria-label="Next word"
+          aria-label={u("Next word")}
         >
           <ChevronRight className="h-4 w-4" />
         </Button>
       </div>
       <p className="text-center text-xs text-muted-foreground">
-        Word {index + 1} of {words.length}
+        {u("Word")}{" "}{index + 1}{" "}{u("of")}{" "}{words.length}
       </p>
     </div>
   );

@@ -10,6 +10,7 @@ import { ProgressBar } from "@/components/ui/progress-bar";
 import { CircularProgress } from "@/components/ui/circular-progress";
 import { cn } from "@/lib/utils";
 import type { PublicQuestion } from "@/services/quiz-service";
+import { useUi } from "@/i18n/ui";
 
 type QuizPlayerProps = {
   quizId: string;
@@ -50,6 +51,7 @@ export function QuizPlayer({
   passScore,
   questions,
 }: QuizPlayerProps) {
+  const u = useUi();
   const router = useRouter();
   const ux = useUxOptional();
   const [index, setIndex] = useState(0);
@@ -85,15 +87,15 @@ export function QuizPlayer({
       ux.play(result.percentage >= 90 ? "level-complete" : "achievement");
       ux.celebrate({ intensity: result.percentage >= 90 ? "strong" : "soft" });
       ux.toast({
-        title: result.percentage >= 90 ? "🎉 Excellent score!" : "🎉 Test Completed",
+        title: result.percentage >= 90 ? u("🎉 Excellent score!") : u("🎉 Test Completed"),
         description: `${result.percentage}% · ${result.title}`,
         tone: "success",
         icon: "success",
       });
     } else {
       ux.toast({
-        title: "Keep practicing",
-        description: `You need ${result.passScore}% to pass.`,
+        title: u("Keep practicing"),
+        description: `${u("Score needed to pass:")} ${result.passScore}%`,
         tone: "info",
         icon: "info",
       });
@@ -106,7 +108,7 @@ export function QuizPlayer({
     return (
       <Card>
         <CardContent className="p-8 text-center text-muted-foreground">
-          No questions available for this test yet.
+          {u("No questions available for this test yet.")}
         </CardContent>
       </Card>
     );
@@ -119,7 +121,7 @@ export function QuizPlayer({
           <div className="speakup-hero-panel px-6 py-8 text-center text-white">
             <CircularProgress
               value={result.percentage}
-              label={result.passed ? "Passed" : "Retry"}
+              label={result.passed ? u("Passed") : u("Retry")}
               className="mx-auto"
               light
             />
@@ -127,16 +129,16 @@ export function QuizPlayer({
               {result.percentage}%
             </h1>
             <p className="mt-1 text-lg font-semibold text-white/95">
-              {result.passed ? "Test Completed 🎉" : "Keep practicing"}
+              {result.passed ? u("Test Completed 🎉") : u("Keep practicing")}
             </p>
             <p className="mt-1 text-sm text-white/75">{result.title}</p>
           </div>
           <CardContent className="space-y-4 p-6">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <Stat label="Correct" value={String(result.correctAnswers)} />
-              <Stat label="Wrong" value={String(result.wrongAnswers)} />
-              <Stat label="Score" value={`${result.score}`} />
-              <Stat label="Time" value={formatTime(result.timeSpentSec)} />
+              <Stat label={u("Correct")} value={String(result.correctAnswers)} />
+              <Stat label={u("Wrong")} value={String(result.wrongAnswers)} />
+              <Stat label={u("Score")} value={`${result.score}`} />
+              <Stat label={u("Time")} value={formatTime(result.timeSpentSec)} />
             </div>
             <p
               className={cn(
@@ -148,12 +150,12 @@ export function QuizPlayer({
               role="status"
             >
               {result.passed
-                ? "✓ Completed — you passed this test."
-                : `You need ${result.passScore}% to complete this test. Try again.`}
+                ? u("✓ Completed — you passed this test.")
+                : `${u("Score needed to pass:")} ${result.passScore}%`}
             </p>
             <div className="flex flex-wrap gap-2">
               <Button variant="outline" onClick={() => setReviewOpen((v) => !v)}>
-                {reviewOpen ? "Hide answers" : "Review Answers"}
+                {reviewOpen ? u("Hide answers") : u("Review Answers")}
               </Button>
               <Button
                 variant="secondary"
@@ -167,9 +169,9 @@ export function QuizPlayer({
                   setReviewOpen(false);
                 }}
               >
-                Try Again
+                {u("Try Again")}
               </Button>
-              <Button onClick={() => router.back()}>Continue Learning</Button>
+              <Button onClick={() => router.back()}>{u("Continue Learning")}</Button>
             </div>
           </CardContent>
         </Card>
@@ -180,18 +182,18 @@ export function QuizPlayer({
               <Card key={item.questionId}>
                 <CardContent className="space-y-2 p-5">
                   <p className="text-xs font-semibold text-muted-foreground">
-                    Question {i + 1}
+                    {u("Question")}{" "}{i + 1}
                   </p>
                   <p className="font-medium">{item.prompt}</p>
                   <p className={item.isCorrect ? "text-success" : "text-danger"}>
-                    Your answer: {formatAnswer(item.userAnswer)}
+                    {u("Your answer:")}{" "}{formatAnswer(item.userAnswer)}
                     <span className="sr-only">
                       {item.isCorrect ? " correct" : " incorrect"}
                     </span>
                   </p>
                   {!item.isCorrect ? (
                     <p className="text-sm">
-                      Correct: {formatAnswer(item.correctAnswer)}
+                      {u("Correct:")}{" "}{formatAnswer(item.correctAnswer)}
                     </p>
                   ) : null}
                   {item.explanation ? (
@@ -213,10 +215,10 @@ export function QuizPlayer({
       <div>
         <p className="text-sm text-muted-foreground">{title}</p>
         <h1 className="font-display text-2xl font-bold tracking-tight">
-          Question {index + 1} / {questions.length}
+          {u("Question")}{" "}{index + 1} / {questions.length}
         </h1>
         <div className="mt-3">
-          <ProgressBar value={progress} label="Progress" />
+          <ProgressBar value={progress} label={u("Progress")} />
         </div>
       </div>
 
@@ -225,7 +227,7 @@ export function QuizPlayer({
           <p className="text-lg font-medium leading-relaxed">{question!.prompt}</p>
 
           {options.length > 0 ? (
-            <div className="space-y-2" role="listbox" aria-label="Answer options">
+            <div className="space-y-2" role="listbox" aria-label={u("Answer options")}>
               {options.map((option) => {
                 const active = selected === option;
                 const showCorrect =
@@ -268,7 +270,7 @@ export function QuizPlayer({
           ) : (
             <input
               className="h-11 w-full rounded-xl border border-border bg-card px-3 text-sm"
-              placeholder="Type your answer"
+              placeholder={u("Type your answer")}
               value={typeof selected === "string" ? selected : ""}
               disabled={revealed || pending}
               onChange={(event) => setSelected(event.target.value)}
@@ -298,11 +300,11 @@ export function QuizPlayer({
               </span>
               <div>
                 <p className="font-semibold">
-                  {feedback.isCorrect ? "Correct ✓" : "Incorrect ✕"}
+                  {feedback.isCorrect ? u("Correct ✓") : u("Incorrect ✕")}
                 </p>
                 {!feedback.isCorrect ? (
                   <p className="mt-1">
-                    Correct answer: {formatAnswer(feedback.correctAnswer)}
+                    {u("Correct answer:")}{" "}{formatAnswer(feedback.correctAnswer)}
                   </p>
                 ) : null}
                 {feedback.explanation ? (
@@ -331,8 +333,8 @@ export function QuizPlayer({
                       setShake(true);
                       window.setTimeout(() => setShake(false), 400);
                       ux?.toast({
-                        title: "Something went wrong",
-                        description: "Could not check this answer.",
+                        title: u("Something went wrong"),
+                        description: u("Could not check this answer."),
                         tone: "error",
                         icon: "error",
                       });
@@ -359,7 +361,7 @@ export function QuizPlayer({
                   });
                 }}
               >
-                Check
+                {u("Check")}
               </Button>
             ) : index < questions.length - 1 ? (
               <Button
@@ -370,7 +372,7 @@ export function QuizPlayer({
                   setFeedback(null);
                 }}
               >
-                Next
+                {u("Next")}
               </Button>
             ) : (
               <Button
@@ -398,8 +400,8 @@ export function QuizPlayer({
                       setShake(true);
                       window.setTimeout(() => setShake(false), 400);
                       ux?.toast({
-                        title: "Something went wrong",
-                        description: "Failed to grade quiz.",
+                        title: u("Something went wrong"),
+                        description: u("Failed to grade quiz."),
                         tone: "error",
                         icon: "error",
                       });
@@ -410,12 +412,12 @@ export function QuizPlayer({
                   });
                 }}
               >
-                See results
+                {u("See results")}
               </Button>
             )}
           </div>
           <p className="text-xs text-muted-foreground">
-            Passing score: {passScore}%
+            {u("Passing score:")}{" "}{passScore}%
           </p>
         </CardContent>
       </Card>

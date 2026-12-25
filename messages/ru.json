@@ -39,7 +39,7 @@
     "searchPlaceholder": "Искать уроки, словарь, тесты…"
   },
   "home": {
-    "heroTitle": "Learn English. Speak with Confidence.",
+    "heroTitle": "Учите английский. Говорите уверенно.",
     "heroSubtitle": "Полноценное приложение для английского: уроки, тесты, словарь, говорение и личный прогресс от A1 до C2.",
     "startLearning": "Открыть приложение",
     "exploreCourses": "Смотреть курсы",
@@ -60,17 +60,17 @@
     "heroFloatingStreak": "Текущая серия",
     "heroFloatingWords": "Выучено слов",
     "days": "дней",
-    "pathGrammar": "Grammar & Vocabulary",
+    "pathGrammar": "Грамматика и словарь",
     "pathGrammarValue": "Структурные уроки",
-    "pathSkills": "Reading & Listening",
+    "pathSkills": "Чтение и аудирование",
     "pathSkillsValue": "Понимание на практике",
-    "pathSpeaking": "Writing & Speaking",
+    "pathSpeaking": "Письмо и говорение",
     "pathSpeakingValue": "Активная практика",
     "statLevelsShort": "Уровни",
     "statSkillsShort": "Навыки",
     "statRangeShort": "Диапазон",
     "stats": {
-      "lessons": "Уроки и практика",
+      "lessons": "слов с переводом",
       "levels": "Уровни CEFR",
       "skills": "Ключевые навыки",
       "path": "Полный путь"
@@ -93,60 +93,60 @@
     },
     "features": {
       "grammar": {
-        "title": "Grammar",
+        "title": "Грамматика",
         "description": "Понятные объяснения, практика и тесты по темам."
       },
       "vocabulary": {
-        "title": "Vocabulary",
+        "title": "Словарь",
         "description": "Списки слов, карточки и регулярная практика."
       },
       "reading": {
-        "title": "Reading",
+        "title": "Чтение",
         "description": "Тексты с вопросами на понимание по уровням."
       },
       "listening": {
-        "title": "Listening",
+        "title": "Аудирование",
         "description": "Аудиоуроки с транскриптом и проверкой."
       },
       "writing": {
-        "title": "Writing",
+        "title": "Письмо",
         "description": "Письменные задания с сохранением ответов."
       },
       "speaking": {
-        "title": "Speaking",
+        "title": "Говорение",
         "description": "Записывайте себя и растите уверенность в речи."
       }
     },
     "levels": {
       "A1": {
-        "name": "Beginner",
-        "description": "Start with basics: greetings, simple sentences, and everyday words."
+        "name": "Начальный",
+        "description": "Приветствия, простые предложения и слова на каждый день."
       },
       "A2": {
-        "name": "Elementary",
-        "description": "Build everyday communication for travel, shopping, and routines."
+        "name": "Элементарный",
+        "description": "Общение в поездках, магазинах и повседневных делах."
       },
       "B1": {
-        "name": "Intermediate",
-        "description": "Express opinions, describe experiences, and handle most situations."
+        "name": "Средний",
+        "description": "Выражайте мнение и рассказывайте о своём опыте."
       },
       "B2": {
-        "name": "Upper-Intermediate",
-        "description": "Discuss abstract topics and communicate fluently with native speakers."
+        "name": "Выше среднего",
+        "description": "Обсуждайте сложные темы и свободно общайтесь."
       },
       "C1": {
-        "name": "Advanced",
-        "description": "Use complex language flexibly for academic and professional goals."
+        "name": "Продвинутый",
+        "description": "Английский для учёбы и работы."
       },
       "C2": {
-        "name": "Proficiency",
-        "description": "Near-native mastery with precision, nuance, and stylistic control."
+        "name": "Профессиональный",
+        "description": "Точная и естественная речь, почти как у носителя."
       }
     }
   },
   "footer": {
     "privacy": "Политика конфиденциальности",
-    "tagline": "Learn English. Speak with Confidence.",
+    "tagline": "Учите английский. Говорите уверенно.",
     "product": "Продукт",
     "learn": "Обучение",
     "account": "Аккаунт",

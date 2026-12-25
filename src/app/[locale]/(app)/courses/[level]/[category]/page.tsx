@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { translateUi } from "@/i18n/ui";
+import { translateTitle } from "@/data/titles";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ClipboardCheck } from "lucide-react";
 import { CourseBreadcrumbs } from "@/components/courses/course-breadcrumbs";
@@ -41,9 +43,9 @@ export default async function CourseCategoryPage({
       <div className="space-y-3">
         <Badge variant="primary">{level.code}</Badge>
         <h1 className="font-display text-3xl font-bold tracking-tight">
-          {category.name}
+          {translateUi(locale, category.name)}
         </h1>
-        <p className="max-w-2xl text-muted-foreground">{category.description}</p>
+        <p className="max-w-2xl text-muted-foreground">{translateUi(locale, category.description)}</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -62,10 +64,10 @@ export default async function CourseCategoryPage({
                       {topic.title}
                     </CardTitle>
                     <Badge variant="default" className="capitalize">
-                      {topic.difficulty.toLowerCase()}
+                      {translateUi(locale, topic.difficulty)}
                     </Badge>
                   </div>
-                  <CardDescription>{topic.description}</CardDescription>
+                  <CardDescription>{translateTitle(locale, topic.description) ?? topic.description}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">

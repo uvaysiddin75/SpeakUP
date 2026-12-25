@@ -7,6 +7,8 @@ import { ProgressBar } from "@/components/ui/progress-bar";
 import { CircularProgress } from "@/components/ui/circular-progress";
 import { Badge } from "@/components/ui/badge";
 import type { DashboardProgress } from "@/services/progress-service";
+import { useLocale } from "next-intl";
+import { translateActivity, useUi } from "@/i18n/ui";
 
 function formatLearningTime(sec: number) {
   const h = Math.floor(sec / 3600);
@@ -34,19 +36,21 @@ export function ProgressClient({
     attempts: number;
   }>;
 }) {
+  const u = useUi();
+  const locale = useLocale();
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl font-bold tracking-tight">Progress</h1>
+          <h1 className="font-display text-3xl font-bold tracking-tight">{u("Progress")}</h1>
           <p className="mt-1 text-muted-foreground">
             {authenticated
-              ? "Calculated from your real lessons, practice and tests in the database."
-              : "Sign in to track real progress."}
+              ? u("Calculated from your real lessons, practice and tests in the database.")
+              : u("Sign in to track real progress.")}
           </p>
         </div>
         <Button asChild variant="outline" size="sm">
-          <Link href="/progress/tests">Test history</Link>
+          <Link href="/progress/tests">{u("Test history")}</Link>
         </Button>
       </div>
 
@@ -54,10 +58,10 @@ export function ProgressClient({
         <Card className="border-dashed">
           <CardContent className="flex flex-wrap items-center justify-between gap-3 p-5">
             <p className="text-sm text-muted-foreground">
-              Overall progress is 0% until you sign in and complete learning activities.
+              {u("Overall progress is 0% until you sign in and complete learning activities.")}
             </p>
             <Button asChild>
-              <Link href="/login">Sign in</Link>
+              <Link href="/login">{u("Sign in")}</Link>
             </Button>
           </CardContent>
         </Card>
@@ -66,36 +70,36 @@ export function ProgressClient({
       <div className="grid gap-4 lg:grid-cols-[1fr_auto]">
         <Card>
           <CardHeader>
-            <CardTitle>Overall Progress</CardTitle>
+            <CardTitle>{u("Overall Progress")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <ProgressBar value={data.overallPercent} label="All levels" />
+            <ProgressBar value={data.overallPercent} label={u("All levels")} />
             <div className="grid gap-3 sm:grid-cols-3">
-              <Stat label="Current level" value={data.currentLevel} />
-              <Stat label="Lessons" value={String(data.lessonsCompleted)} />
-              <Stat label="Subtopics done" value={String(data.subtopicsCompleted)} />
-              <Stat label="Topics done" value={String(data.topicsCompleted)} />
-              <Stat label="Tests" value={`${data.testsPassed}/${data.testsCompleted}`} />
-              <Stat label="Avg score" value={`${data.averageScore}%`} />
-              <Stat label="Words" value={String(data.wordsLearned)} />
-              <Stat label="Streak" value={`${data.currentStreak} days`} />
-              <Stat label="Time" value={formatLearningTime(data.learningTimeSec)} />
+              <Stat label={u("Current level")} value={data.currentLevel} />
+              <Stat label={u("Lessons")} value={String(data.lessonsCompleted)} />
+              <Stat label={u("Subtopics done")} value={String(data.subtopicsCompleted)} />
+              <Stat label={u("Topics done")} value={String(data.topicsCompleted)} />
+              <Stat label={u("Tests")} value={`${data.testsPassed}/${data.testsCompleted}`} />
+              <Stat label={u("Avg score")} value={`${data.averageScore}%`} />
+              <Stat label={u("Words")} value={String(data.wordsLearned)} />
+              <Stat label={u("Streak")} value={`${data.currentStreak} ${u("days")}`} />
+              <Stat label={u("Time")} value={formatLearningTime(data.learningTimeSec)} />
             </div>
           </CardContent>
         </Card>
         <Card className="flex items-center justify-center p-6">
-          <CircularProgress value={data.overallPercent} label="Overall" />
+          <CircularProgress value={data.overallPercent} label={u("Overall")} />
         </Card>
       </div>
 
       <div>
-        <h2 className="mb-3 font-display text-xl font-bold">Skills</h2>
+        <h2 className="mb-3 font-display text-xl font-bold">{u("Skills")}</h2>
         <div className="grid gap-4">
           {data.skills.map((skill) => (
             <Card key={skill.key}>
               <CardHeader>
                 <CardTitle className="flex items-center justify-between gap-3 text-base">
-                  <span>{skill.title}</span>
+                  <span>{u(skill.title)}</span>
                   <span className="text-sm text-muted-foreground">
                     {skill.done}/{skill.total || 0}
                   </span>
@@ -110,18 +114,18 @@ export function ProgressClient({
       </div>
 
       <div>
-        <h2 className="mb-3 font-display text-xl font-bold">Levels</h2>
+        <h2 className="mb-3 font-display text-xl font-bold">{u("Levels")}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {data.levels.map((level) => (
             <Card key={level.code} interactive>
               <CardContent className="space-y-3 p-5">
                 <div className="flex items-center justify-between">
                   <Badge variant="primary">{level.code}</Badge>
-                  <span className="text-xs text-muted-foreground">{level.status}</span>
+                  <span className="text-xs text-muted-foreground">{u(level.status)}</span>
                 </div>
                 <ProgressBar value={level.percent} />
                 <Button asChild size="sm" variant="outline">
-                  <Link href={`/courses/${level.slug}`}>Open</Link>
+                  <Link href={`/courses/${level.slug}`}>{u("Open")}</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -130,11 +134,11 @@ export function ProgressClient({
       </div>
 
       <div>
-        <h2 className="mb-3 font-display text-xl font-bold">Recent tests</h2>
+        <h2 className="mb-3 font-display text-xl font-bold">{u("Recent tests")}</h2>
         {tests.length === 0 ? (
           <Card>
             <CardContent className="p-6 text-sm text-muted-foreground">
-              No tests yet.
+              {u("No tests yet.")}
             </CardContent>
           </Card>
         ) : (
@@ -147,11 +151,11 @@ export function ProgressClient({
                     <p className="text-xs text-muted-foreground">
                       {test.correctAnswers}/{test.totalQuestions} ·{" "}
                       {new Date(test.completedAt).toLocaleDateString()} ·{" "}
-                      {test.attempts} attempt(s)
+                      {test.attempts}{" "}{u("attempt(s)")}
                     </p>
                   </div>
                   <Badge variant={test.passed ? "success" : "danger"}>
-                    {test.score}% {test.passed ? "Passed" : "Failed"}
+                    {test.score}% {test.passed ? u("Passed") : u("Failed")}
                   </Badge>
                 </CardContent>
               </Card>
@@ -161,15 +165,15 @@ export function ProgressClient({
       </div>
 
       <div>
-        <h2 className="mb-3 font-display text-xl font-bold">Recent activity</h2>
+        <h2 className="mb-3 font-display text-xl font-bold">{u("Recent activity")}</h2>
         <Card>
           <CardContent className="space-y-2 p-5 text-sm">
             {data.recentActivity.length === 0 ? (
-              <p className="text-muted-foreground">Start learning to see activity here.</p>
+              <p className="text-muted-foreground">{u("Start learning to see activity here.")}</p>
             ) : (
               data.recentActivity.map((item) => (
                 <div key={item.id} className="rounded-xl bg-muted/40 px-3 py-2">
-                  <p className="font-medium">{item.title}</p>
+                  <p className="font-medium">{translateActivity(locale, item.title)}</p>
                   <p className="text-xs text-muted-foreground">
                     {new Date(item.createdAt).toLocaleString()}
                   </p>

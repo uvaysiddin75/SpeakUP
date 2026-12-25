@@ -26,6 +26,7 @@ import { APP_NAV } from "@/lib/constants";
 import { LEVEL_META } from "@/lib/curriculum";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/logo";
+import { useUi } from "@/i18n/ui";
 
 const icons: Record<string, LucideIcon> = {
   LayoutDashboard,
@@ -59,6 +60,7 @@ interface SidebarProps {
 }
 
 export function Sidebar({ className, onNavigate }: SidebarProps) {
+  const u = useUi();
   const t = useTranslations("nav");
   const locale = useLocale();
   const { data: session } = useSession();
@@ -70,7 +72,7 @@ export function Sidebar({ className, onNavigate }: SidebarProps) {
         "flex h-full w-72 shrink-0 flex-col border-r border-white/10 bg-sidebar text-sidebar-foreground",
         className,
       )}
-      aria-label="App sidebar"
+      aria-label={u("App sidebar")}
     >
       <div className="flex h-16 items-center border-b border-white/10 px-4">
         <Logo inverted />
@@ -79,7 +81,7 @@ export function Sidebar({ className, onNavigate }: SidebarProps) {
       <nav className="flex-1 space-y-5 overflow-y-auto p-3">
         <div className="space-y-1">
           <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-white/40">
-            Overview
+            {u("Overview")}
           </p>
           {APP_NAV.filter((item) =>
             item.href === "/admin"
@@ -112,7 +114,7 @@ export function Sidebar({ className, onNavigate }: SidebarProps) {
 
         <div className="space-y-1">
           <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-white/40">
-            Learn
+            {u("Learn")}
           </p>
           {/* Static page in public/play, so a plain anchor instead of the localized Link */}
           <a
@@ -147,7 +149,7 @@ export function Sidebar({ className, onNavigate }: SidebarProps) {
 
         <div className="space-y-1">
           <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-white/40">
-            Levels
+            {u("Levels")}
           </p>
           {LEVEL_META.map((level, index) => {
             const href = `/courses/${level.slug}`;
@@ -174,10 +176,10 @@ export function Sidebar({ className, onNavigate }: SidebarProps) {
                   >
                     {level.code}
                   </span>
-                  {level.name}
+                  {u(level.name)}
                 </span>
                 {locked ? (
-                  <Lock className="h-3.5 w-3.5 opacity-60" aria-label="Locked" />
+                  <Lock className="h-3.5 w-3.5 opacity-60" aria-label={u("Locked")} />
                 ) : index === 0 ? (
                   <span className="text-[10px] text-success">→</span>
                 ) : null}

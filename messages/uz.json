@@ -27,7 +27,7 @@
     "writing": "Yozish",
     "speaking": "Gapirish",
     "tests": "Testlar",
-    "progress": "Progress",
+    "progress": "Natijalar",
     "dashboard": "Kabinet",
     "profile": "Profil",
     "settings": "Sozlamalar",
@@ -39,7 +39,7 @@
     "searchPlaceholder": "Darslar, lug‘at, testlarni qidirish…"
   },
   "home": {
-    "heroTitle": "Learn English. Speak with Confidence.",
+    "heroTitle": "Ingliz tilini o‘rganing. Ishonch bilan gapiring.",
     "heroSubtitle": "To‘liq ingliz tili ilovasi: darslar, testlar, lug‘at, gapirish va A1 dan C2 gacha shaxsiy progress.",
     "startLearning": "Ilovani ochish",
     "exploreCourses": "Kurslarni ko‘rish",
@@ -60,17 +60,17 @@
     "heroFloatingStreak": "Joriy seriya",
     "heroFloatingWords": "O‘rganilgan so‘zlar",
     "days": "kun",
-    "pathGrammar": "Grammar & Vocabulary",
+    "pathGrammar": "Grammatika va lug‘at",
     "pathGrammarValue": "Tuzilgan darslar",
-    "pathSkills": "Reading & Listening",
+    "pathSkills": "O‘qish va tinglash",
     "pathSkillsValue": "Haqiqiy tushunish",
-    "pathSpeaking": "Writing & Speaking",
+    "pathSpeaking": "Yozish va gapirish",
     "pathSpeakingValue": "Faol mashq",
     "statLevelsShort": "Darajalar",
     "statSkillsShort": "Ko‘nikmalar",
     "statRangeShort": "Diapazon",
     "stats": {
-      "lessons": "Darslar va mashq",
+      "lessons": "tarjimasi bor so‘z",
       "levels": "CEFR darajalari",
       "skills": "Asosiy ko‘nikmalar",
       "path": "To‘liq yo‘l"
@@ -93,60 +93,60 @@
     },
     "features": {
       "grammar": {
-        "title": "Grammar",
+        "title": "Grammatika",
         "description": "Tushunarli izohlar, mashq va mavzu testlari."
       },
       "vocabulary": {
-        "title": "Vocabulary",
+        "title": "Lug‘at",
         "description": "So‘z ro‘yxatlari, kartochkalar va muntazam mashq."
       },
       "reading": {
-        "title": "Reading",
+        "title": "O‘qish",
         "description": "Daraja bo‘yicha matnlar va tushunish savollari."
       },
       "listening": {
-        "title": "Listening",
+        "title": "Tinglash",
         "description": "Transkript va tekshiruvli audio darslar."
       },
       "writing": {
-        "title": "Writing",
+        "title": "Yozish",
         "description": "Saqlanadigan yo‘naltirilgan yozuv mashqlari."
       },
       "speaking": {
-        "title": "Speaking",
+        "title": "Gapirish",
         "description": "O‘zingizni yozib oling va gapirish ishonchini oshiring."
       }
     },
     "levels": {
       "A1": {
-        "name": "Beginner",
-        "description": "Start with basics: greetings, simple sentences, and everyday words."
+        "name": "Boshlang‘ich",
+        "description": "Salomlashish, sodda gaplar va kundalik so‘zlar."
       },
       "A2": {
-        "name": "Elementary",
-        "description": "Build everyday communication for travel, shopping, and routines."
+        "name": "Elementar",
+        "description": "Sayohat, do‘kon va kundalik ishlarda muloqot."
       },
       "B1": {
-        "name": "Intermediate",
-        "description": "Express opinions, describe experiences, and handle most situations."
+        "name": "O‘rta",
+        "description": "Fikringizni ayting va tajribangiz haqida gapiring."
       },
       "B2": {
-        "name": "Upper-Intermediate",
-        "description": "Discuss abstract topics and communicate fluently with native speakers."
+        "name": "O‘rtadan yuqori",
+        "description": "Murakkab mavzularni muhokama qiling va erkin gaplashing."
       },
       "C1": {
-        "name": "Advanced",
-        "description": "Use complex language flexibly for academic and professional goals."
+        "name": "Yuqori",
+        "description": "O‘qish va ish uchun ingliz tili."
       },
       "C2": {
-        "name": "Proficiency",
-        "description": "Near-native mastery with precision, nuance, and stylistic control."
+        "name": "Mukammal",
+        "description": "Aniq va tabiiy nutq, deyarli ona tilidek."
       }
     }
   },
   "footer": {
     "privacy": "Maxfiylik siyosati",
-    "tagline": "Learn English. Speak with Confidence.",
+    "tagline": "Ingliz tilini o‘rganing. Ishonch bilan gapiring.",
     "product": "Mahsulot",
     "learn": "O‘rganish",
     "account": "Hisob",
@@ -187,7 +187,7 @@
       "subtitle": "Mavzu va ko‘nikma testlari."
     },
     "progress": {
-      "title": "Progress",
+      "title": "Natijalar",
       "subtitle": "Ballar, streak va tugallangan darslar."
     },
     "dashboard": {
@@ -229,7 +229,7 @@
     "uz": "O‘zbek"
   },
   "courses": {
-    "progress": "Progress",
+    "progress": "Natijalar",
     "curriculum": "Dastur",
     "subtopicsCount": "{count} submavzu",
     "subtopicsInTopic": "{count} submavzu",

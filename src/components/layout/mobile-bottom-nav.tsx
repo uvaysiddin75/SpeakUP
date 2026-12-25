@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { useUi } from "@/i18n/ui";
 
 const items = [
   { href: "/dashboard", key: "dashboard", icon: LayoutDashboard },
@@ -19,6 +20,7 @@ const items = [
 ] as const;
 
 export function MobileBottomNav() {
+  const u = useUi();
   const t = useTranslations("nav");
   const locale = useLocale();
   const pathname = usePathname();
@@ -26,7 +28,7 @@ export function MobileBottomNav() {
   return (
     <nav
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur md:hidden"
-      aria-label="Bottom navigation"
+      aria-label={u("Bottom navigation")}
     >
       <ul className="mx-auto grid max-w-lg grid-cols-5 gap-1 px-2 py-2">
         {items.map(({ href, key, icon: Icon }) => {

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Reveal, Stagger } from "@/components/motion/reveal";
 
 const stats = [
-  { key: "lessons", icon: BookOpen, value: "500+" },
+  { key: "lessons", icon: BookOpen, value: "1000+" },
   { key: "levels", icon: Layers3, value: "6" },
   { key: "skills", icon: Target, value: "6" },
   { key: "path", icon: Route, value: "A1→C2" },

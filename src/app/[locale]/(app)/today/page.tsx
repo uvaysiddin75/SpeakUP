@@ -1,4 +1,5 @@
 import { Award, Flame, Gamepad2, MessageCircle, Quote, Target } from "lucide-react";
+import { translateTitle } from "@/data/titles";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { auth } from "@/auth";
 import { Button } from "@/components/ui/button";
@@ -107,7 +108,7 @@ export default async function TodayPage({
               </CardHeader>
               <CardContent className="space-y-3">
                 <p className="text-lg font-semibold">{today.topic.title}</p>
-                <p className="text-sm text-muted-foreground">{today.topic.description}</p>
+                <p className="text-sm text-muted-foreground">{translateTitle(locale, today.topic.title) ?? today.topic.description}</p>
                 <Button asChild>
                   <Link
                     href={`/vocabulary/${today.topic.levelCode.toLowerCase()}/${today.topic.slug}`}
