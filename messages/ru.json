@@ -16,6 +16,7 @@
     "foundationNote": "Этап Foundation — структура готова."
   },
   "nav": {
+    "today": "Сегодня",
     "play": "Игра",
     "home": "Главная",
     "courses": "Курсы",
@@ -91,20 +92,56 @@
       }
     },
     "features": {
-      "grammar": { "title": "Grammar", "description": "Понятные объяснения, практика и тесты по темам." },
-      "vocabulary": { "title": "Vocabulary", "description": "Списки слов, карточки и регулярная практика." },
-      "reading": { "title": "Reading", "description": "Тексты с вопросами на понимание по уровням." },
-      "listening": { "title": "Listening", "description": "Аудиоуроки с транскриптом и проверкой." },
-      "writing": { "title": "Writing", "description": "Письменные задания с сохранением ответов." },
-      "speaking": { "title": "Speaking", "description": "Записывайте себя и растите уверенность в речи." }
+      "grammar": {
+        "title": "Grammar",
+        "description": "Понятные объяснения, практика и тесты по темам."
+      },
+      "vocabulary": {
+        "title": "Vocabulary",
+        "description": "Списки слов, карточки и регулярная практика."
+      },
+      "reading": {
+        "title": "Reading",
+        "description": "Тексты с вопросами на понимание по уровням."
+      },
+      "listening": {
+        "title": "Listening",
+        "description": "Аудиоуроки с транскриптом и проверкой."
+      },
+      "writing": {
+        "title": "Writing",
+        "description": "Письменные задания с сохранением ответов."
+      },
+      "speaking": {
+        "title": "Speaking",
+        "description": "Записывайте себя и растите уверенность в речи."
+      }
     },
     "levels": {
-      "A1": { "name": "Beginner", "description": "Start with basics: greetings, simple sentences, and everyday words." },
-      "A2": { "name": "Elementary", "description": "Build everyday communication for travel, shopping, and routines." },
-      "B1": { "name": "Intermediate", "description": "Express opinions, describe experiences, and handle most situations." },
-      "B2": { "name": "Upper-Intermediate", "description": "Discuss abstract topics and communicate fluently with native speakers." },
-      "C1": { "name": "Advanced", "description": "Use complex language flexibly for academic and professional goals." },
-      "C2": { "name": "Proficiency", "description": "Near-native mastery with precision, nuance, and stylistic control." }
+      "A1": {
+        "name": "Beginner",
+        "description": "Start with basics: greetings, simple sentences, and everyday words."
+      },
+      "A2": {
+        "name": "Elementary",
+        "description": "Build everyday communication for travel, shopping, and routines."
+      },
+      "B1": {
+        "name": "Intermediate",
+        "description": "Express opinions, describe experiences, and handle most situations."
+      },
+      "B2": {
+        "name": "Upper-Intermediate",
+        "description": "Discuss abstract topics and communicate fluently with native speakers."
+      },
+      "C1": {
+        "name": "Advanced",
+        "description": "Use complex language flexibly for academic and professional goals."
+      },
+      "C2": {
+        "name": "Proficiency",
+        "description": "Near-native mastery with precision, nuance, and stylistic control."
+      }
     }
   },
   "footer": {
@@ -247,6 +284,40 @@
     "badge": "Закрыт",
     "title": "Уровень {level} пока закрыт",
     "text": "Наберите {percent}% на уровне {previous} или сдайте его итоговый тест, и этот уровень откроется.",
-    "go": "Перейти к {previous}"
+    "go": "Перейти к {previous}",
+    "soonBadge": "Скоро",
+    "soonTitle": "Уровень {level} скоро появится",
+    "soonText": "Сейчас мы пишем и проверяем эти уроки. А пока каждый день вас ждут новые слова и новая тема.",
+    "soonGo": "Открыть урок дня",
+    "final": "Итоговый тест {level}"
+  },
+  "today": {
+    "title": "Сегодня",
+    "day": "День {day}",
+    "hello": "Привет, {name}!",
+    "words": "5 слов на сегодня",
+    "phrase": "Фраза дня",
+    "topic": "Тема дня",
+    "question": "Вопрос дня",
+    "questionHint": "Ответьте вслух, а потом запишите ответ.",
+    "open": "Открыть тему",
+    "lesson": "Продолжить грамматику A1",
+    "game": "Сыграть в слова",
+    "tomorrow": "Завтра здесь будут новые слова и новая тема.",
+    "streak": "{count, plural, =0 {Начните серию сегодня} one {# день подряд} few {# дня подряд} many {# дней подряд} other {# дня подряд}}",
+    "goal": "Цель на день",
+    "goalDone": "Готово! Возвращайтесь завтра.",
+    "goalLeft": "Выучите сегодня ещё {left, plural, one {# слово} few {# слова} many {# слов} other {# слова}}.",
+    "badges": "Ваши награды",
+    "badge": {
+      "streak3": "3 дня подряд",
+      "streak7": "Неделя подряд",
+      "streak30": "Месяц подряд",
+      "words10": "10 слов",
+      "words50": "50 слов",
+      "words200": "200 слов",
+      "test1": "Первый тест сдан",
+      "test10": "10 тестов сдано"
+    }
   }
 }

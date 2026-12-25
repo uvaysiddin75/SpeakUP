@@ -43,6 +43,8 @@ export interface CurriculumLevelTree {
 export interface LessonExample {
   en: string;
   note?: string;
+  ru?: string;
+  uz?: string;
 }
 
 export interface LessonVocabularyItem {

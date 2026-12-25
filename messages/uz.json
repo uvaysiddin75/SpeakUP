@@ -16,6 +16,7 @@
     "foundationNote": "Foundation bosqichi — tuzilma tayyor."
   },
   "nav": {
+    "today": "Bugun",
     "play": "O‘yin",
     "home": "Bosh sahifa",
     "courses": "Kurslar",
@@ -91,20 +92,56 @@
       }
     },
     "features": {
-      "grammar": { "title": "Grammar", "description": "Tushunarli izohlar, mashq va mavzu testlari." },
-      "vocabulary": { "title": "Vocabulary", "description": "So‘z ro‘yxatlari, kartochkalar va muntazam mashq." },
-      "reading": { "title": "Reading", "description": "Daraja bo‘yicha matnlar va tushunish savollari." },
-      "listening": { "title": "Listening", "description": "Transkript va tekshiruvli audio darslar." },
-      "writing": { "title": "Writing", "description": "Saqlanadigan yo‘naltirilgan yozuv mashqlari." },
-      "speaking": { "title": "Speaking", "description": "O‘zingizni yozib oling va gapirish ishonchini oshiring." }
+      "grammar": {
+        "title": "Grammar",
+        "description": "Tushunarli izohlar, mashq va mavzu testlari."
+      },
+      "vocabulary": {
+        "title": "Vocabulary",
+        "description": "So‘z ro‘yxatlari, kartochkalar va muntazam mashq."
+      },
+      "reading": {
+        "title": "Reading",
+        "description": "Daraja bo‘yicha matnlar va tushunish savollari."
+      },
+      "listening": {
+        "title": "Listening",
+        "description": "Transkript va tekshiruvli audio darslar."
+      },
+      "writing": {
+        "title": "Writing",
+        "description": "Saqlanadigan yo‘naltirilgan yozuv mashqlari."
+      },
+      "speaking": {
+        "title": "Speaking",
+        "description": "O‘zingizni yozib oling va gapirish ishonchini oshiring."
+      }
     },
     "levels": {
-      "A1": { "name": "Beginner", "description": "Start with basics: greetings, simple sentences, and everyday words." },
-      "A2": { "name": "Elementary", "description": "Build everyday communication for travel, shopping, and routines." },
-      "B1": { "name": "Intermediate", "description": "Express opinions, describe experiences, and handle most situations." },
-      "B2": { "name": "Upper-Intermediate", "description": "Discuss abstract topics and communicate fluently with native speakers." },
-      "C1": { "name": "Advanced", "description": "Use complex language flexibly for academic and professional goals." },
-      "C2": { "name": "Proficiency", "description": "Near-native mastery with precision, nuance, and stylistic control." }
+      "A1": {
+        "name": "Beginner",
+        "description": "Start with basics: greetings, simple sentences, and everyday words."
+      },
+      "A2": {
+        "name": "Elementary",
+        "description": "Build everyday communication for travel, shopping, and routines."
+      },
+      "B1": {
+        "name": "Intermediate",
+        "description": "Express opinions, describe experiences, and handle most situations."
+      },
+      "B2": {
+        "name": "Upper-Intermediate",
+        "description": "Discuss abstract topics and communicate fluently with native speakers."
+      },
+      "C1": {
+        "name": "Advanced",
+        "description": "Use complex language flexibly for academic and professional goals."
+      },
+      "C2": {
+        "name": "Proficiency",
+        "description": "Near-native mastery with precision, nuance, and stylistic control."
+      }
     }
   },
   "footer": {
@@ -247,6 +284,40 @@
     "badge": "Yopiq",
     "title": "{level} darajasi hali yopiq",
     "text": "{previous} darajasida {percent}% to‘plang yoki yakuniy testidan o‘ting, shunda bu daraja ochiladi.",
-    "go": "{previous} darajasiga o‘tish"
+    "go": "{previous} darajasiga o‘tish",
+    "soonBadge": "Tez orada",
+    "soonTitle": "{level} darajasi tez orada ochiladi",
+    "soonText": "Hozir bu darslarni yozib, tekshiryapmiz. Hozircha sizni har kuni yangi so‘zlar va yangi mavzu kutadi.",
+    "soonGo": "Bugungi darsni ochish",
+    "final": "{level} yakuniy testi"
+  },
+  "today": {
+    "title": "Bugun",
+    "day": "{day}-kun",
+    "hello": "Salom, {name}!",
+    "words": "Bugungi 5 ta so‘z",
+    "phrase": "Kun iborasi",
+    "topic": "Kun mavzusi",
+    "question": "Kun savoli",
+    "questionHint": "Avval ovoz chiqarib javob bering, keyin yozing.",
+    "open": "Mavzuni ochish",
+    "lesson": "A1 grammatikasini davom ettirish",
+    "game": "So‘z o‘yinini o‘ynash",
+    "tomorrow": "Ertaga bu yerda yangi so‘zlar va yangi mavzu bo‘ladi.",
+    "streak": "{count, plural, =0 {Seriyani bugun boshlang} other {# kun ketma-ket}}",
+    "goal": "Bugungi maqsad",
+    "goalDone": "Bajarildi! Ertaga yana keling.",
+    "goalLeft": "Bugun yana {left} ta so‘z o‘rganing.",
+    "badges": "Sizning mukofotlaringiz",
+    "badge": {
+      "streak3": "3 kun ketma-ket",
+      "streak7": "Bir hafta ketma-ket",
+      "streak30": "Bir oy ketma-ket",
+      "words10": "10 ta so‘z",
+      "words50": "50 ta so‘z",
+      "words200": "200 ta so‘z",
+      "test1": "Birinchi test topshirildi",
+      "test10": "10 ta test topshirildi"
+    }
   }
 }

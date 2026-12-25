@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { PublishLessonsButton } from "@/components/admin/publish-lessons-button";
 import { prisma } from "@/lib/prisma";
 import { getAdminSummary, getAdminUserProgressList } from "@/services/progress-service";
 
@@ -105,9 +106,12 @@ export default async function AdminPage({
             Curriculum overview and real user progress from PostgreSQL.
           </p>
         </div>
-        <Button asChild variant="outline">
-          <Link href="/dashboard">Back to app</Link>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <PublishLessonsButton />
+          <Button asChild variant="outline">
+            <Link href="/dashboard">Back to app</Link>
+          </Button>
+        </div>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

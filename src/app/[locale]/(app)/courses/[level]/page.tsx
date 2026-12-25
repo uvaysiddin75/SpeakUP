@@ -4,6 +4,9 @@ import { auth } from "@/auth";
 import { CourseTree } from "@/components/courses/course-tree";
 import { Badge } from "@/components/ui/badge";
 import { ProgressBar } from "@/components/ui/progress-bar";
+import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
+import { prisma } from "@/lib/prisma";
 import { getLevelTree } from "@/services/curriculum-service";
 
 export default async function CourseLevelPage({
@@ -18,6 +21,11 @@ export default async function CourseLevelPage({
   const level = await getLevelTree(levelSlug, session?.user?.id);
   if (!level) notFound();
 
+  const finalTest = await prisma.quiz.findFirst({
+    where: { type: "LEVEL_FINAL", isPublished: true, level: { slug: levelSlug } },
+    select: { id: true },
+  });
+  const tLock = await getTranslations("levelLock");
   const tHome = await getTranslations("home");
   const tCourses = await getTranslations("courses");
 
@@ -47,6 +55,11 @@ export default async function CourseLevelPage({
           {tCourses("curriculum")}
         </h2>
         <CourseTree level={level} />
+        {finalTest ? (
+          <Button asChild>
+            <Link href={`/quiz/${finalTest.id}`}>{tLock("final", { level: level.code })}</Link>
+          </Button>
+        ) : null}
       </div>
     </div>
   );

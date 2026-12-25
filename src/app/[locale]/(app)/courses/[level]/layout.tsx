@@ -1,4 +1,4 @@
-import { Lock } from "lucide-react";
+import { Hammer, Lock } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,22 @@ export default async function LevelLayout({
   const { locale, level } = await params;
   setRequestLocale(locale);
   const access = (await getLevelAccess())[level];
+
+  if (access && !access.ready) {
+    const t = await getTranslations("levelLock");
+    return (
+      <div data-level={level} className="level-room mx-auto max-w-xl space-y-4 text-center">
+        <Hammer className="mx-auto h-12 w-12 text-primary" aria-hidden />
+        <h1 className="font-display text-3xl font-bold tracking-tight">
+          {t("soonTitle", { level: level.toUpperCase() })}
+        </h1>
+        <p className="text-muted-foreground">{t("soonText")}</p>
+        <Button asChild>
+          <Link href="/today">{t("soonGo")}</Link>
+        </Button>
+      </div>
+    );
+  }
 
   if (access && !access.open) {
     const t = await getTranslations("levelLock");

@@ -17,6 +17,7 @@ import {
   PenLine,
   Settings,
   Shield,
+  Sun,
   User,
   type LucideIcon,
 } from "lucide-react";
@@ -43,6 +44,7 @@ const icons: Record<string, LucideIcon> = {
 };
 
 const LEARN_LINKS = [
+  { href: "/today", key: "today", icon: Sun },
   { href: "/courses", key: "courses", icon: BookOpen },
   { href: "/grammar", key: "grammar", icon: PencilRuler },
   { href: "/vocabulary", key: "vocabulary", icon: Languages },
