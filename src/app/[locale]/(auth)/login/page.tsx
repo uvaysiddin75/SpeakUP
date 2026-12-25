@@ -1,7 +1,9 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { EmailAuthForm } from "@/components/auth/email-auth-form";
 import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
+import { isEmailConfigured } from "@/lib/mailer";
 
 export default async function LoginPage({
   params,
@@ -12,6 +14,7 @@ export default async function LoginPage({
   setRequestLocale(locale);
   const t = await getTranslations("pages.login");
   const tNav = await getTranslations("nav");
+  const tAccount = await getTranslations("account");
 
   return (
     <Card>
@@ -21,12 +24,18 @@ export default async function LoginPage({
       </CardHeader>
       <CardContent className="space-y-4">
         <p className="text-sm text-muted-foreground">
-          Sign in with Google to save progress and solve lessons online.
+          {tAccount("googleHint")}
         </p>
         <GoogleSignInButton
-          label={`${tNav("login")} with Google`}
+          label={tAccount("google")}
           callbackUrl={`/${locale}/dashboard`}
         />
+        {isEmailConfigured() ? (
+          <>
+            <p className="text-center text-sm text-muted-foreground">{tAccount("or")}</p>
+            <EmailAuthForm initialMode="login" />
+          </>
+        ) : null}
         <p className="text-center text-sm text-muted-foreground">
           <Link href="/register" className="font-medium text-primary hover:underline">
             {tNav("signUp")}

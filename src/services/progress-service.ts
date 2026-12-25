@@ -1397,6 +1397,18 @@ export async function getTestHistory(userId: string) {
   }));
 }
 
+export async function getAdminSummary() {
+  const day = 24 * 60 * 60 * 1000;
+  const week = new Date(Date.now() - 7 * day);
+  const [users, newUsers, activeUsers, tests] = await Promise.all([
+    prisma.user.count(),
+    prisma.user.count({ where: { createdAt: { gte: week } } }),
+    prisma.user.count({ where: { lastActiveAt: { gte: new Date(Date.now() - day) } } }),
+    prisma.quizAttempt.count({ where: { completedAt: { gte: week } } }),
+  ]);
+  return { users, newUsers, activeUsers, tests };
+}
+
 export async function getAdminUserProgressList() {
   const users = await prisma.user.findMany({
     orderBy: { lastActiveAt: "desc" },
@@ -1432,6 +1444,7 @@ export async function getAdminUserProgressList() {
       subtopics: u._count.subtopicProgress,
       words: u._count.userVocabulary,
       lastActivityAt: u.lastActiveAt?.toISOString() ?? null,
+      createdAt: u.createdAt.toISOString(),
     };
   });
 }

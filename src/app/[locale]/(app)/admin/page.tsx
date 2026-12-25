@@ -1,10 +1,12 @@
+import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
+import { auth } from "@/auth";
 import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { prisma } from "@/lib/prisma";
-import { getAdminUserProgressList } from "@/services/progress-service";
+import { getAdminSummary, getAdminUserProgressList } from "@/services/progress-service";
 
 async function safeCounts() {
   try {
@@ -52,8 +54,14 @@ export default async function AdminPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+
+  // Names and emails below: admins only.
+  const session = await auth();
+  if (!session?.user?.isAdmin) notFound();
+
   const counts = await safeCounts();
   const users = await getAdminUserProgressList().catch(() => []);
+  const summary = await getAdminSummary().catch(() => null);
 
   const sections = [
     {
@@ -103,6 +111,10 @@ export default async function AdminPage({
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <Stat label="Users" value={summary?.users ?? 0} />
+        <Stat label="New in 7 days" value={summary?.newUsers ?? 0} />
+        <Stat label="Active in 24 hours" value={summary?.activeUsers ?? 0} />
+        <Stat label="Tests in 7 days" value={summary?.tests ?? 0} />
         <Stat label="Levels" value={counts?.levels ?? 0} />
         <Stat label="Categories" value={counts?.categories ?? 0} />
         <Stat label="Course topics" value={counts?.topics ?? 0} />
@@ -147,6 +159,10 @@ export default async function AdminPage({
                 <div>
                   <p className="font-semibold">{user.name}</p>
                   <p className="text-xs text-muted-foreground">{user.email}</p>
+                  <p className="text-xs text-muted-foreground">
+                    Joined {user.createdAt.slice(0, 10)} · last active{" "}
+                    {user.lastActivityAt?.slice(0, 10) ?? "never"}
+                  </p>
                 </div>
                 <div className="flex flex-wrap gap-2 text-xs">
                   <Badge variant="primary">{user.currentLevel}</Badge>

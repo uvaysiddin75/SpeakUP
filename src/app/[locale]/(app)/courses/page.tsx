@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CEFR_LEVELS } from "@/lib/constants";
 import { LevelCard } from "@/components/ui/level-card";
+import { getLevelAccess } from "@/services/level-access";
 
 export default async function CoursesPage({
   params,
@@ -11,6 +12,8 @@ export default async function CoursesPage({
   setRequestLocale(locale);
   const t = await getTranslations("pages.courses");
   const tHome = await getTranslations("home");
+  const tLock = await getTranslations("levelLock");
+  const access = await getLevelAccess();
 
   return (
     <div className="space-y-8">
@@ -27,6 +30,9 @@ export default async function CoursesPage({
             description={tHome(`levels.${level.code}.description`)}
             topicsLabel={tHome("topics", { count: level.topicsCount })}
             href={`/courses/${level.slug}`}
+            progress={access[level.slug].percent}
+            locked={!access[level.slug].open}
+            lockedLabel={tLock("badge")}
           />
         ))}
       </div>

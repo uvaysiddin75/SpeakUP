@@ -16,6 +16,7 @@
     "foundationNote": "Foundation bosqichi — tuzilma tayyor."
   },
   "nav": {
+    "play": "O‘yin",
     "home": "Bosh sahifa",
     "courses": "Kurslar",
     "grammar": "Grammatika",
@@ -211,5 +212,38 @@
     "practiceEmpty": "Mashqlar mavjud bo‘lganda shu yerda ko‘rinadi.",
     "backToLesson": "Darsga qaytish",
     "estimatedMin": "{count} daqiqa"
+  },
+  "account": {
+    "google": "Google orqali davom etish",
+    "googleHint": "Natijalar barcha qurilmalarda saqlanishi uchun kiring.",
+    "or": "yoki pochta orqali",
+    "name": "Ism",
+    "email": "Pochta",
+    "password": "Parol (kamida 8 ta belgi)",
+    "newPassword": "Yangi parol (kamida 8 ta belgi)",
+    "code": "Xatdagi kod",
+    "codeSent": "Manzil to‘g‘ri bo‘lsa, kod {email} manziliga yuborildi. «Spam» papkasini ham tekshiring.",
+    "login": "Kirish",
+    "register": "Akkaunt yaratish",
+    "sendCode": "Kod olish",
+    "savePassword": "Parolni saqlash va kirish",
+    "resend": "Kodni qayta yuborish",
+    "forgot": "Parolni unutdingizmi?",
+    "back": "Kirishga qaytish",
+    "resetHint": "Pochtangizni kiriting. Kod yuboramiz va siz yangi parol o‘rnatasiz.",
+    "errors": {
+      "wait": "Yangi kod so‘rashdan oldin bir daqiqa kuting.",
+      "too_many": "Urinishlar juda ko‘p. Keyinroq urinib ko‘ring.",
+      "bad_code": "Kod noto‘g‘ri yoki eskirgan.",
+      "bad_login": "Pochta yoki parol noto‘g‘ri.",
+      "invalid": "Maydonlarni tekshirib, qayta urinib ko‘ring.",
+      "server": "Xatolik yuz berdi. Keyinroq urinib ko‘ring."
+    }
+  },
+  "levelLock": {
+    "badge": "Yopiq",
+    "title": "{level} darajasi hali yopiq",
+    "text": "{previous} darajasida {percent}% to‘plang yoki yakuniy testidan o‘ting, shunda bu daraja ochiladi.",
+    "go": "{previous} darajasiga o‘tish"
   }
 }

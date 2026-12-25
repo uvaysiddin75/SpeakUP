@@ -16,6 +16,7 @@
     "foundationNote": "Foundation stage — structure is ready."
   },
   "nav": {
+    "play": "Game",
     "home": "Home",
     "courses": "Courses",
     "grammar": "Grammar",
@@ -211,5 +212,38 @@
     "practiceEmpty": "Practice items will appear here when available.",
     "backToLesson": "Back to lesson",
     "estimatedMin": "{count} min"
+  },
+  "account": {
+    "google": "Continue with Google",
+    "googleHint": "Sign in to save your progress on every device.",
+    "or": "or with email",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password (8 characters or more)",
+    "newPassword": "New password (8 characters or more)",
+    "code": "Code from the email",
+    "codeSent": "If the address is correct, a code was sent to {email}. Check spam too.",
+    "login": "Sign in",
+    "register": "Create account",
+    "sendCode": "Send code",
+    "savePassword": "Save password and sign in",
+    "resend": "Send the code again",
+    "forgot": "Forgot your password?",
+    "back": "Back to sign in",
+    "resetHint": "Enter your email. We will send a code, and you will set a new password.",
+    "errors": {
+      "wait": "Wait a minute before asking for another code.",
+      "too_many": "Too many attempts. Try again later.",
+      "bad_code": "The code is wrong or has expired.",
+      "bad_login": "Wrong email or password.",
+      "invalid": "Check the fields and try again.",
+      "server": "Something went wrong. Try again later."
+    }
+  },
+  "levelLock": {
+    "badge": "Locked",
+    "title": "Level {level} is still locked",
+    "text": "Reach {percent}% in level {previous} or pass its final test, and this level will open.",
+    "go": "Go to {previous}"
   }
 }
