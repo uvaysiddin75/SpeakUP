@@ -2,7 +2,8 @@ import { createHash } from "node:crypto";
 import type { PrismaClient } from "@prisma/client";
 import { A1_LISTENING, A1_READING } from "@/data/texts/a1";
 import { A2_LISTENING, A2_READING } from "@/data/texts/a2";
-import { A1_SPEAKING, A2_SPEAKING } from "@/data/texts/speaking";
+import { B1_LISTENING, B1_READING } from "@/data/texts/b1";
+import { A1_SPEAKING, A2_SPEAKING, B1_SPEAKING } from "@/data/texts/speaking";
 import type { PracticeText } from "@/data/texts/types";
 import { PASSING_SCORE } from "@/lib/curriculum";
 
@@ -17,7 +18,7 @@ export async function publishTexts(prisma: PrismaClient) {
 
   async function publish(
     kind: "reading" | "listening",
-    levelCode: "A1" | "A2",
+    levelCode: "A1" | "A2" | "B1",
     item: PracticeText,
     order: number,
   ) {
@@ -107,6 +108,8 @@ export async function publishTexts(prisma: PrismaClient) {
     ...A2_READING.map((item, i) => () => publish("reading", "A2", item, i + 1)),
     ...A1_LISTENING.map((item, i) => () => publish("listening", "A1", item, i + 1)),
     ...A2_LISTENING.map((item, i) => () => publish("listening", "A2", item, i + 1)),
+    ...B1_READING.map((item, i) => () => publish("reading", "B1", item, i + 1)),
+    ...B1_LISTENING.map((item, i) => () => publish("listening", "B1", item, i + 1)),
   ];
   for (let i = 0; i < jobs.length; i += 4) {
     await Promise.all(jobs.slice(i, i + 4).map((job) => job()));
@@ -127,6 +130,7 @@ export async function publishTexts(prisma: PrismaClient) {
   const speaking = [
     ...A1_SPEAKING.map((item, i) => ({ item, levelCode: "A1" as const, order: i + 1 })),
     ...A2_SPEAKING.map((item, i) => ({ item, levelCode: "A2" as const, order: i + 1 })),
+    ...B1_SPEAKING.map((item, i) => ({ item, levelCode: "B1" as const, order: i + 1 })),
   ];
   const tasks = await prisma.$transaction(
     speaking.map(({ item, levelCode, order }) => {

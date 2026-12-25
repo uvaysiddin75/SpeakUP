@@ -1,0 +1,272 @@
+import type { GrammarUnit } from "@/data/grammar/types";
+
+export const UNIT_1: GrammarUnit = {
+  slug: "life-so-far",
+  title: "1. Life so far",
+  description: "Talk about long actions, earlier events and new habits.",
+  lessons: [
+    {
+      slug: "have-been-doing",
+      title: "I've been waiting for an hour",
+      goal: { en: "Say how long an action has been going on.", ru: "Сказать, сколько уже длится действие.", uz: "Harakat qancha vaqtdan beri davom etayotganini aytish." },
+      rule: {
+        en: [
+          "have / has been + verb-ing.\nI've been waiting for an hour. (I'm still waiting.)",
+          "Use it also when the action has just stopped and we can see the result: You're wet! Have you been swimming?",
+          "With know, be, have (own), like and other state verbs use the simple form: I've known her for years.",
+        ],
+        ru: [
+          "have / has been + глагол с -ing: действие началось раньше и ещё идёт.\nI've been waiting for an hour. Я жду уже час.",
+          "Так же говорим, если действие только что закончилось и виден его след:\nYou're wet! Have you been swimming? Ты мокрый! Ты плавал?",
+          "С глаголами состояния (know, be, like, have в смысле «иметь») берём простую форму:\nI've known her for years, а не I've been knowing.",
+          "Вопрос о сроке: How long have you been learning English?",
+        ],
+        uz: [
+          "have / has been + fe’l-ing: harakat oldin boshlangan va hali davom etyapti.\nI've been waiting for an hour. Bir soatdan beri kutyapman.",
+          "Harakat hozirgina tugagan va izi ko‘rinib turgan bo‘lsa ham shunday deymiz:\nYou're wet! Have you been swimming? Hammayog‘ing ho‘l! Suzdingmi?",
+          "Holat fe’llari bilan (know, be, like, «ega bo‘lmoq» ma’nosidagi have) oddiy shakl olinadi:\nI've known her for years, I've been knowing emas.",
+          "Muddat haqida savol: How long have you been learning English?",
+        ],
+      },
+      forms: [
+        ["+", "–", "?"],
+        ["I've been working.", "I haven't been working.", "Have you been working?"],
+        ["She's been crying.", "She hasn't been crying.", "Has she been crying?"],
+      ],
+      examples: [
+        ["I've been waiting for an hour.", "Я жду уже час.", "Bir soatdan beri kutyapman."],
+        ["She's been learning Korean since May.", "Она учит корейский с мая.", "U may oyidan beri koreys tilini o‘rganyapti."],
+        ["It's been raining all day.", "Весь день идёт дождь.", "Kun bo‘yi yomg‘ir yog‘yapti."],
+        ["How long have you been living here?", "Давно ты здесь живёшь?", "Bu yerda qachondan beri yashaysan?"],
+        ["You look tired. Have you been working?", "Ты выглядишь уставшим. Ты работал?", "Charchagan ko‘rinasan. Ishladingmi?"],
+      ],
+      mistakes: [
+        ["I am learning English for two years.", "I've been learning English for two years.", "Со сроком нужна форма have been doing.", "Muddat bilan have been doing kerak."],
+        ["I've been knowing him since school.", "I've known him since school.", "Know обозначает состояние, -ing не нужен.", "know holatni bildiradi, -ing kerak emas."],
+      ],
+      gaps: [
+        ["I've ___ waiting for you since six!", "been", "being", "was"],
+        ["She has been ___ in Berlin for two years.", "living", "lived", "live"],
+        ["How long ___ they been playing?", "have", "are", "do"],
+        ["He ___ been sleeping well lately.", "hasn't", "isn't", "doesn't"],
+        ["I've ___ Omar for ten years.", "known", "been knowing", "knew"],
+        ["We've been driving ___ three hours.", "for", "since", "during"],
+        ["Her eyes are red. She's been ___.", "crying", "cried", "cry"],
+        ["It ___ been snowing since midnight.", "has", "have", "is"],
+      ],
+      picks: [
+        ["How long have you been learning English?", "How long are you learning English?", "How long do you been learning English?"],
+        ["I've been reading since breakfast.", "I'm reading since breakfast.", "I've been read since breakfast."],
+        ["They've had this car for years.", "They've been having this car for years.", "They have this car since years."],
+        ["He's been painting the kitchen.", "He's been paint the kitchen.", "He been painting the kitchen."],
+      ],
+      extra: {
+        text: "Dan's neighbours are worried. For three weeks he has been carrying strange boxes into his garage. Lights have been burning there until midnight, and somebody has been hammering. Yesterday Mrs Cole couldn't wait any longer. She knocked. Dan opened the door, covered in dust. \"I've been building something for the street,\" he said. Behind him stood a tiny library, painted yellow. \"You've all been talking about how quiet it is here. Now we have somewhere to meet.\"",
+        questions: [
+          ["How long has Dan been working in the garage?", "Three weeks", "Three days", "Until midnight"],
+          ["Why was Dan covered in dust?", "He had been building.", "He had been sleeping.", "He had fallen."],
+          ["What did he make?", "A small library", "A yellow car", "A new garage"],
+        ],
+        task: { en: "What have you been doing this month? Write 6 sentences with for and since.", ru: "Чем вы занимаетесь в последний месяц? Напишите 6 предложений с for и since.", uz: "So‘nggi bir oyda nima bilan bandsiz? for va since bilan 6 ta gap yozing." },
+        model: "I've been learning to play the guitar for three weeks. My brother has been complaining since the first day. I've been getting up at six since Monday. We've been preparing for an exam. My sister has been reading a long novel. I haven't been sleeping enough.",
+      },
+    },
+    {
+      slug: "done-or-doing",
+      title: "I've written it, I've been writing",
+      goal: { en: "Choose between the result and the process.", ru: "Выбрать: результат или процесс.", uz: "Natija yoki jarayonni tanlash." },
+      rule: {
+        en: [
+          "I've written the letter. = It is finished. The result is important.\nI've been writing letters. = The activity is important. Maybe it isn't finished.",
+          "With how many and how much use the simple form: I've written three letters.\nWith how long use the continuous form: I've been writing for two hours.",
+        ],
+        ru: [
+          "I've written the letter. Письмо готово, важен результат.\nI've been writing letters. Я занимаюсь письмами, важен сам процесс.",
+          "Сколько штук: простая форма. I've written three letters.\nСколько времени: длительная. I've been writing for two hours.",
+          "Это похоже на русское «написал» и «писал». Совершенный вид обычно I've done, несовершенный I've been doing.",
+        ],
+        uz: [
+          "I've written the letter. Xat tayyor, natija muhim.\nI've been writing letters. Xat yozish bilan bandman, jarayon muhim.",
+          "Nechta: oddiy shakl. I've written three letters.\nQancha vaqt: davomli shakl. I've been writing for two hours.",
+          "Buni o‘zbekcha «yozib bo‘ldim» va «yozyapman, yozib yuribman» farqi bilan solishtiring.",
+        ],
+      },
+      forms: [
+        ["Question", "Form", "Example"],
+        ["How many? How much?", "have done", "I've read fifty pages."],
+        ["How long?", "have been doing", "I've been reading for an hour."],
+        ["Finished?", "have done", "I've repaired the bike."],
+        ["Why are you dirty?", "have been doing", "I've been repairing the bike."],
+      ],
+      examples: [
+        ["I've read fifty pages today.", "Сегодня я прочитал пятьдесят страниц.", "Bugun ellik bet o‘qidim."],
+        ["I've been reading all morning.", "Я читаю всё утро.", "Ertalabdan beri o‘qiyapman."],
+        ["She's painted the door. It looks great.", "Она покрасила дверь. Выглядит отлично.", "U eshikni bo‘yadi. Zo‘r ko‘rinyapti."],
+        ["She's been painting. There's paint on her hands.", "Она красила. У неё руки в краске.", "U bo‘yoq bilan ishladi. Qo‘llari bo‘yoq."],
+        ["How many emails have you sent?", "Сколько писем ты отправил?", "Nechta xat yubording?"],
+      ],
+      mistakes: [
+        ["I've been writing three emails.", "I've written three emails.", "Считаем количество, нужен результат.", "Miqdor sanaladi, natija kerak."],
+        ["I've cooked for three hours. (ещё готовлю)", "I've been cooking for three hours.", "Важно время, а не итог.", "Vaqt muhim, natija emas."],
+      ],
+      gaps: [
+        ["I've ___ five cups of coffee today.", "drunk", "been drinking", "drank"],
+        ["We've ___ for hours. Can we stop?", "been walking", "walked it", "walk"],
+        ["She's ___ her homework. Now she can play.", "finished", "been finishing", "finish"],
+        ["How long have you ___ for a flat?", "been looking", "looked it", "look"],
+        ["He has ___ three books this year.", "written", "been writing", "wrote"],
+        ["Sorry about the mess. I've ___.", "been cooking", "cooked it all", "cook"],
+        ["How many countries have you ___?", "visited", "been visiting", "visit"],
+        ["They've ___ the bridge. It opened today.", "built", "been building", "build"],
+      ],
+      picks: [
+        ["I've read this book twice.", "I've been reading this book twice.", "I have been read this book twice."],
+        ["It's been raining since Tuesday.", "It's rained since Tuesday three days.", "It's raining since Tuesday."],
+        ["He's broken his arm.", "He's been breaking his arm.", "He's been broken his arm."],
+        ["How long have you been waiting?", "How long have you been waited?", "How long are you waiting?"],
+      ],
+      extra: {
+        text: "Every Sunday Grandpa calls. \"What have you done this week?\" he asks. I tell him that I've finished two projects, answered ninety emails and run twenty kilometres. \"And what have you been doing?\" he asks then. It is a different question. This week I've been worrying about work. I've been watching the birds from my window. I've been thinking about him. \"Good,\" says Grandpa. \"The first list is for your boss. The second one is for me.\"",
+        questions: [
+          ["What does Grandpa's first question ask about?", "Results", "Feelings", "Plans"],
+          ["How many emails has the writer answered?", "Ninety", "Twenty", "Two"],
+          ["Which list does Grandpa like more?", "The second one", "The first one", "Neither"],
+        ],
+        task: { en: "Make two lists about your week: 4 things you have done, 4 things you have been doing.", ru: "Составьте два списка о своей неделе: 4 дела, которые вы сделали, и 4 занятия, которые длились.", uz: "Haftangiz haqida ikki ro‘yxat tuzing: bajargan 4 ta ishingiz va davom etgan 4 ta mashg‘ulotingiz." },
+        model: "I've passed a test. I've read one book. I've cleaned the garage. I've called my aunt twice. I've been practising for a concert. I've been helping my father. I've been sleeping badly. I've been dreaming about the holidays.",
+      },
+    },
+    {
+      slug: "had-left",
+      title: "The train had left",
+      goal: { en: "Show which past event happened first.", ru: "Показать, какое событие в прошлом было раньше.", uz: "O‘tmishdagi qaysi voqea oldinroq bo‘lganini ko‘rsatish." },
+      rule: {
+        en: [
+          "had + third form, the same for every person.\nWhen we arrived, the train had left. (First the train left, then we arrived.)",
+          "You need it only when the order isn't clear. If you tell events in order, use the past simple: The train left, and we went home.",
+          "Useful words: already, just, before, after, by the time.\nBy the time I got home, everybody had eaten.",
+        ],
+        ru: [
+          "had + третья форма, одинаково для всех.\nWhen we arrived, the train had left. Когда мы приехали, поезд уже ушёл.",
+          "Это «прошлое в прошлом»: действие было раньше другого прошедшего действия.\n\nСравните:\nWhen I came, she left. Я пришёл, и она ушла.\nWhen I came, she had left. Я пришёл, а её уже не было.",
+          "Если рассказываем по порядку, хватит past simple: The train left, and we went home.",
+          "Помощники: already, just, before, after, by the time «к тому времени как».",
+        ],
+        uz: [
+          "had + uchinchi shakl, hamma uchun bir xil.\nWhen we arrived, the train had left. Yetib kelganimizda poyezd ketib bo‘lgan edi.",
+          "Bu «o‘tmishdan oldingi o‘tmish»: ish boshqa o‘tgan ishdan avval bo‘lgan.\n\nSolishtiring:\nWhen I came, she left. Men keldim, u ketdi.\nWhen I came, she had left. Men kelsam, u ketib bo‘lgan ekan.",
+          "Voqealarni tartib bilan aytsak, past simple yetarli: The train left, and we went home.",
+          "Yordamchi so‘zlar: already, just, before, after, by the time «...gan paytga kelib».",
+        ],
+      },
+      forms: [
+        ["First", "Then"],
+        ["The film had started", "when we sat down."],
+        ["She had never flown", "before that day."],
+        ["I had lost my key,", "so I couldn't get in."],
+      ],
+      examples: [
+        ["The train had left when we arrived.", "Когда мы приехали, поезд уже ушёл.", "Yetib kelganimizda poyezd ketib bo‘lgan edi."],
+        ["I was hungry because I hadn't eaten.", "Я был голоден, потому что не ел.", "Och edim, chunki ovqat yemagandim."],
+        ["She had never seen snow before.", "Раньше она никогда не видела снега.", "U avval hech qachon qor ko‘rmagan edi."],
+        ["After he had paid, he left.", "Расплатившись, он ушёл.", "To‘lab bo‘lgach, u ketdi."],
+        ["Had you met him before?", "Ты встречал его раньше?", "Uni avval uchratganmiding?"],
+      ],
+      mistakes: [
+        ["When I came, she already went.", "When I came, she had already gone.", "Она ушла раньше: had gone.", "U oldinroq ketgan: had gone."],
+        ["I had wrote to him.", "I had written to him.", "После had третья форма: written.", "had dan keyin uchinchi shakl: written."],
+      ],
+      gaps: [
+        ["When I got there, the shop ___ closed.", "had", "has", "have"],
+        ["She was sad because she had ___ her ring.", "lost", "lose", "losing"],
+        ["By the time we arrived, they had ___ dinner.", "finished", "finish", "been finish"],
+        ["I ___ never been abroad before 2020.", "had", "have", "was"],
+        ["He couldn't pay. He ___ forgotten his card.", "had", "has", "did"],
+        ["The grass was wet because it had ___.", "rained", "rain", "rains"],
+        ["___ you read the book before you saw the film?", "Had", "Have", "Has"],
+        ["We went home after we ___ the match.", "had watched", "have watched", "watch"],
+      ],
+      picks: [
+        ["When we came, he had gone.", "When we came, he has gone.", "When we had come, he go."],
+        ["I hadn't slept, so I was tired.", "I hadn't sleep, so I was tired.", "I haven't slept, so I was tired."],
+        ["She said she had seen it.", "She said she had saw it.", "She said she have seen it."],
+        ["They had already eaten.", "They already had ate.", "They had already ate."],
+      ],
+      extra: {
+        text: "The old key had been in our family for a century, but nobody knew what it opened. My grandmother had tried every door in the house. Then, last spring, workers came to repair the kitchen. When they had taken down the wall, they found a tiny cupboard. The key turned easily. Inside was a jar of cherry jam and a note: \"I had made too much. Don't tell the children. Clara, 1921.\" We put it back. We had waited a hundred years, but we weren't that hungry.",
+        questions: [
+          ["What had the grandmother done with the key?", "Tried it in every door", "Lost it", "Given it away"],
+          ["When did they find the cupboard?", "After the wall had come down", "Before the workers came", "In 1921"],
+          ["What had Clara hidden?", "Jam", "Money", "Letters"],
+        ],
+        task: { en: "Write about a day when something went wrong. What had happened before? Use had 5 times.", ru: "Напишите о дне, когда что-то пошло не так. Что случилось до этого? Используйте had 5 раз.", uz: "Biror narsa yomon ketgan kun haqida yozing. Undan oldin nima bo‘lgan edi? had ni 5 marta ishlating." },
+        model: "I arrived at school and saw that the gate was closed. I had forgotten that it was Sunday. I had got up at six, and I had run all the way. My mother had left a note on the table, but I hadn't read it.",
+      },
+    },
+    {
+      slug: "get-used-to",
+      title: "I'm used to it",
+      goal: { en: "Talk about things that are normal for you now.", ru: "Сказать, к чему вы привыкли.", uz: "Nimaga o‘rganib qolganingizni aytish." },
+      rule: {
+        en: [
+          "be used to + noun / -ing = it is normal for me.\nI'm used to cold weather. She's used to getting up early.",
+          "get used to = become used to: You'll get used to it.",
+          "Don't mix it with used to + verb (an old habit): I used to live in Moscow.",
+        ],
+        ru: [
+          "be used to + предмет или -ing: «привык».\nI'm used to cold weather. Я привык к холоду.\nShe's used to getting up early. Она привыкла рано вставать.",
+          "get used to: «привыкать».\nYou'll get used to it. Привыкнешь.",
+          "Не путайте с used to + глагол:\nI used to live in Moscow. Раньше я жил в Москве.\nI'm used to living in Moscow. Я привык жить в Москве.\n\nПодсказка: есть am, is, are, get, значит дальше -ing.",
+        ],
+        uz: [
+          "be used to + ot yoki -ing: «o‘rganib qolgan».\nI'm used to cold weather. Sovuqqa o‘rganib qolganman.\nShe's used to getting up early. U erta turishga o‘rgangan.",
+          "get used to: «o‘rganmoq, ko‘nikmoq».\nYou'll get used to it. Ko‘nikib ketasan.",
+          "used to + fe’l bilan adashtirmang:\nI used to live in Moscow. Ilgari Moskvada yashardim.\nI'm used to living in Moscow. Moskvada yashashga o‘rganib qolganman.\n\nBelgi: am, is, are, get bo‘lsa, keyin -ing keladi.",
+        ],
+      },
+      forms: [
+        ["Form", "Meaning", "Example"],
+        ["used to do", "it was true, now it isn't", "I used to drive."],
+        ["be used to doing", "it is normal for me", "I'm used to driving at night."],
+        ["get used to doing", "it is becoming normal", "I'm getting used to driving here."],
+      ],
+      examples: [
+        ["I'm used to the noise.", "Я привык к шуму.", "Shovqinga o‘rganib qolganman."],
+        ["She isn't used to living alone.", "Она не привыкла жить одна.", "U yolg‘iz yashashga o‘rganmagan."],
+        ["You'll get used to it.", "Ты привыкнешь.", "Ko‘nikib ketasan."],
+        ["He's getting used to his new job.", "Он привыкает к новой работе.", "U yangi ishiga ko‘nikyapti."],
+        ["I used to hate olives.", "Раньше я терпеть не мог оливки.", "Ilgari zaytunni yomon ko‘rardim."],
+      ],
+      mistakes: [
+        ["I'm used to get up early.", "I'm used to getting up early.", "После be used to нужно -ing.", "be used to dan keyin -ing kerak."],
+        ["I used to living here.", "I'm used to living here.", "Без am это значило бы «раньше».", "am bo‘lmasa, «ilgari» ma’nosi chiqadi."],
+      ],
+      gaps: [
+        ["I'm used to ___ up at five. It's easy for me.", "getting", "get", "got"],
+        ["We ___ to live in a village, but we moved.", "used", "are used", "get used"],
+        ["She ___ used to spicy food. She grew up in India.", "is", "was use", "does"],
+        ["It took me a year to ___ used to the cold.", "get", "be get", "got"],
+        ["He isn't used to ___ in front of people.", "speaking", "speak", "spoke"],
+        ["I used to ___ my nails when I was a child.", "bite", "biting", "bit"],
+        ["Are you ___ to your new glasses yet?", "used", "use", "using"],
+        ["Don't worry, you'll get used to ___ on the left.", "driving", "drive", "drove"],
+      ],
+      picks: [
+        ["I'm not used to this heat.", "I'm not use to this heat.", "I don't used to this heat."],
+        ["She got used to working at night.", "She got used to work at night.", "She get used to working at night."],
+        ["They used to be friends.", "They are used to be friends.", "They used to being friends."],
+        ["He's used to being alone.", "He's used to be alone.", "He used being alone."],
+      ],
+      extra: {
+        text: "When Aziza moved to Norway, nothing felt normal. She used to eat dinner at nine, but there people ate at five. She wasn't used to seeing the sun at midnight, and she couldn't sleep. \"You'll get used to it,\" everybody said. She bought dark curtains. She got used to skiing to work, and even to brown cheese. Last month she flew home to Tashkent. It was forty degrees, and the street was full of cars. \"I'm not used to this!\" she laughed.",
+        questions: [
+          ["What time did Aziza use to have dinner?", "At nine", "At five", "At midnight"],
+          ["Why couldn't she sleep in summer?", "It was light at night.", "It was noisy.", "It was cold."],
+          ["What happened when she went home?", "Home felt strange.", "She stopped skiing.", "She bought cheese."],
+        ],
+        task: { en: "Write about a change in your life: a new school, home, job or habit. What are you used to now? What used to be different?", ru: "Напишите о перемене в жизни: новая школа, дом, работа или привычка. К чему вы привыкли? Что было раньше иначе?", uz: "Hayotingizdagi o‘zgarish haqida yozing: yangi maktab, uy, ish yoki odat. Nimaga o‘rgandingiz? Ilgari nima boshqacha edi?" },
+        model: "Last year I changed schools. I used to walk to school, but now I take a bus. At first I wasn't used to getting up so early. It took me a month to get used to the new teachers. Now I'm used to everything except the food.",
+      },
+    },
+  ],
+};

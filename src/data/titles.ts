@@ -203,6 +203,55 @@ Join two verbs correctly.|Правильно соединить два глаг�
 Say why somebody does something.|Сказать, зачем человек что-то делает.|Odam biror ishni nima uchun qilishini aytish.
 Talk about actions when the person isn't important.|Говорить о действии, когда неважно, кто его делает.|Ishni kim qilgani muhim bo‘lmaganda gapirish.
 Tell somebody what another person said.|Передать чужие слова.|Boshqa odamning gapini yetkazish.
+The library of things|Библиотека вещей|Buyumlar kutubxonasi
+The boy who mapped the buses|Мальчик, который нарисовал карту автобусов|Avtobuslar xaritasini chizgan bola
+Why we forget names|Почему мы забываем имена|Nega ismlarni unutamiz
+A night in the lighthouse|Ночь на маяке|Mayoqdagi tun
+Should homework be banned?|Нужно ли запретить домашние задания?|Uy vazifasini taqiqlash kerakmi?
+The price of a free app|Цена бесплатного приложения|Bepul ilovaning narxi
+The village that moved|Деревня, которая переехала|Ko‘chgan qishloq
+Cooking for astronauts|Еда для космонавтов|Kosmonavtlar uchun taom
+A job interview|Собеседование|Ish suhbati
+A radio interview|Интервью на радио|Radiodagi intervyu
+Changing a booking|Перенос поездки|Safar sanasini o‘zgartirish
+The flatmates|Соседи по квартире|Kvartiradoshlar
+How I learned to listen|Как я научился слушать|Tinglashni qanday o‘rgandim
+A guided tour|Экскурсия|Ekskursiya
+The neighbours' meeting|Собрание соседей|Qo‘shnilar yig‘ilishi
+A wrong number|Не тот номер|Boshqa raqam
+Give your opinion|Выскажите мнение|Fikringizni ayting
+A problem you solved|Проблема, которую вы решили|Siz hal qilgan muammo
+If you could change one thing|Если бы вы могли изменить что-то одно|Bitta narsani o‘zgartira olsangiz
+Make a complaint|Пожалуйтесь вежливо|Muloyim shikoyat qiling
+Describe a photo|Опишите фото|Suratni tasvirlang
+A book or film to recommend|Посоветуйте книгу или фильм|Kitob yoki film tavsiya qiling
+Then and now|Тогда и сейчас|O‘shanda va hozir
+Plan an event|Спланируйте праздник|Tadbir rejalashtiring
+Talk about long actions, earlier events and new habits.|Долгие действия, более ранние события и новые привычки.|Davomli ishlar, oldinroq bo‘lgan voqealar va yangi odatlar.
+Say how long an action has been going on.|Сказать, сколько уже длится действие.|Harakat qancha vaqtdan beri davom etayotganini aytish.
+Choose between the result and the process.|Выбрать: результат или процесс.|Natija yoki jarayonni tanlash.
+Show which past event happened first.|Показать, какое событие в прошлом было раньше.|O‘tmishdagi qaysi voqea oldinroq bo‘lganini ko‘rsatish.
+Talk about things that are normal for you now.|Сказать, к чему вы привыкли.|Nimaga o‘rganib qolganingizni aytish.
+Imagine other presents, pasts and futures.|Представьте другое настоящее, прошлое и будущее.|Boshqa hozir, o‘tmish va kelajakni tasavvur qiling.
+Describe a moment in the future.|Описать момент в будущем.|Kelajakdagi bir paytni tasvirlash.
+Imagine something that isn't true now.|Представить то, чего сейчас нет.|Hozir yo‘q narsani tasavvur qilish.
+Imagine a different past.|Представить другое прошлое.|Boshqacha o‘tmishni tasavvur qilish.
+Say what you would like to be different.|Сказать, что вы хотели бы изменить.|Nima boshqacha bo‘lishini xohlashingizni aytish.
+Passive forms, services, other people's questions and polite questions.|Страдательный залог, услуги, чужие и вежливые вопросы.|Majhul nisbat, xizmatlar, boshqalarning savollari va muloyim savollar.
+Use the passive in every tense.|Использовать страдательный залог в любом времени.|Majhul nisbatni har bir zamonda ishlatish.
+Talk about services that others do for you.|Сказать, что вам что-то сделали мастера.|Boshqalar sizga qilib bergan xizmat haqida gapirish.
+Report questions, requests and orders.|Передать чужие вопросы, просьбы и приказы.|Boshqalarning savol, iltimos va buyruqlarini yetkazish.
+Ask questions politely.|Задавать вопросы вежливо.|Muloyim savol berish.
+Guess, regret and connect longer thoughts.|Догадки, сожаления и связь длинных мыслей.|Taxmin, afsus va uzun fikrlarni bog‘lash.
+Say how sure you are.|Показать, насколько вы уверены.|Qanchalik ishonchingiz komilligini ko‘rsatish.
+Talk about mistakes in the past.|Говорить об ошибках прошлого.|O‘tmishdagi xatolar haqida gapirish.
+Show a contrast in different ways.|Показать противоречие разными способами.|Ziddiyatni turli yo‘llar bilan ko‘rsatish.
+Make a feeling stronger and say what happened.|Усилить чувство и сказать, к чему оно привело.|Tuyg‘uni kuchaytirish va natijasini aytish.
+Extra details, short checks and the verbs people really use.|Дополнительные детали, короткие уточнения и живые глаголы.|Qo‘shimcha tafsilotlar, qisqa aniqlashtirish va jonli fe’llar.
+Add extra information to a sentence.|Добавить в предложение дополнительную информацию.|Gapga qo‘shimcha ma’lumot qo‘shish.
+Check information and keep a conversation going.|Уточнить и поддержать разговор.|Aniqlashtirish va suhbatni davom ettirish.
+Use common phrasal verbs.|Пользоваться частыми фразовыми глаголами.|Ko‘p ishlatiladigan iborali fe’llarni qo‘llash.
+See how to and -ing change the meaning.|Увидеть, как to и -ing меняют смысл.|to va -ing ma’noni qanday o‘zgartirishini ko‘rish.
 `;
 
 const TITLES = new Map(
