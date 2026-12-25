@@ -162,7 +162,12 @@ function resolveSubtopicStatus(args: {
 }
 
 /** Ensure first subtopic of a topic is unlocked; apply sequential lock rules. */
-export async function ensureTopicUnlockState(userId: string, topicId: string) {
+export async function ensureTopicUnlockState(
+  userId: string,
+  topicId: string,
+  /** Pass true right after saving progress, so the topic totals are always refreshed. */
+  progressSaved = false,
+) {
   const subtopics = await prisma.subtopic.findMany({
     where: { topicId, isPublished: true },
     orderBy: { order: "asc" },
@@ -179,6 +184,7 @@ export async function ensureTopicUnlockState(userId: string, topicId: string) {
   });
 
   let previousCompleted = true;
+  let changed = false;
 
   for (const sub of subtopics) {
     const existing = sub.progress[0];
@@ -212,13 +218,21 @@ export async function ensureTopicUnlockState(userId: string, topicId: string) {
       bestScore: existing?.bestScore ?? null,
     });
 
+    previousCompleted =
+      status === ProgressStatus.COMPLETED || status === ProgressStatus.MASTERED;
+
+    const progressPercent = unlocked ? percent : existing?.progressPercent ?? 0;
+    // Opening a lesson usually changes nothing, so do not write.
+    if (existing?.status === status && existing.progressPercent === progressPercent) continue;
+    changed = true;
+
     await prisma.subtopicProgress.upsert({
       where: { userId_subtopicId: { userId, subtopicId: sub.id } },
       create: {
         userId,
         subtopicId: sub.id,
         status,
-        progressPercent: unlocked ? percent : 0,
+        progressPercent,
         lessonDone,
         practiceDone,
         testPassed,
@@ -239,16 +253,12 @@ export async function ensureTopicUnlockState(userId: string, topicId: string) {
       },
       update: {
         status,
-        progressPercent: unlocked ? percent : existing?.progressPercent ?? 0,
+        progressPercent,
       },
     });
-
-    const done =
-      status === ProgressStatus.COMPLETED || status === ProgressStatus.MASTERED;
-    previousCompleted = done;
   }
 
-  await recalculateTopicProgress(userId, topicId);
+  if (changed || progressSaved) await recalculateTopicProgress(userId, topicId);
 }
 
 export async function recalculateTopicProgress(userId: string, topicId: string) {
@@ -580,7 +590,7 @@ export async function completeLesson(userId: string, subtopicId: string) {
     );
   });
 
-  await ensureTopicUnlockState(userId, subtopic.topicId);
+  await ensureTopicUnlockState(userId, subtopic.topicId, true);
   return getSubtopicProgressSnapshot(userId, subtopicId);
 }
 
@@ -720,7 +730,7 @@ export async function completePracticeAttempt(args: {
       );
     });
 
-    await ensureTopicUnlockState(args.userId, practice.subtopic.topicId);
+    await ensureTopicUnlockState(args.userId, practice.subtopic.topicId, true);
   }
 
   return { percentage, correctAnswers: correct, total, passed };

@@ -27,13 +27,34 @@ export type {
   SubtopicDetail,
 } from "@/types/curriculum";
 
-function assignSubtopicStatuses(
-  subtopics: Omit<CurriculumSubtopic, "status">[],
-): CurriculumSubtopic[] {
-  return subtopics.map((subtopic, index) => ({
-    ...subtopic,
-    status: index === 0 ? "AVAILABLE" : "LOCKED",
-  }));
+type SubtopicRow = {
+  slug: string;
+  title: string;
+  description: string;
+  order: number;
+  quizzes: { id: string }[];
+  progress?: { status: string }[];
+};
+
+function isDone(status: string | undefined) {
+  return status === "COMPLETED" || status === "MASTERED";
+}
+
+/** A lesson opens when the one before it is done. Worked out here, without writing to the database. */
+function withStatuses(rows: SubtopicRow[]): CurriculumSubtopic[] {
+  return rows.map((row, index) => {
+    const saved = row.progress?.[0]?.status;
+    const open = index === 0 || isDone(rows[index - 1].progress?.[0]?.status);
+    const status = saved && saved !== "LOCKED" ? saved : open ? "AVAILABLE" : "LOCKED";
+    return {
+      slug: row.slug,
+      title: row.title,
+      description: row.description,
+      order: row.order,
+      quizId: row.quizzes[0]?.id ?? null,
+      status: status as ProgressStatus,
+    };
+  });
 }
 
 function countSubtopics(categories: CurriculumCategory[]): number {
@@ -91,102 +112,6 @@ async function buildLevelTreeFromDb(
 
   if (!level) return null;
 
-  // Ensure unlock state for authenticated users (first visit seeds AVAILABLE)
-  if (userId) {
-    const { ensureTopicUnlockState } = await import("@/services/progress-service");
-    for (const category of level.categories) {
-      for (const topic of category.topics) {
-        await ensureTopicUnlockState(userId, topic.id);
-      }
-    }
-    // Reload progress after unlock
-    return buildLevelTreeFromDb(levelSlug, undefined).then(async (tree) => {
-      // Re-fetch with user progress (avoid infinite loop by not calling ensure again)
-      const refreshed = await prisma.level.findUnique({
-        where: { id: level.id },
-        include: {
-          progress: { where: { userId }, take: 1 },
-          categories: {
-            where: { isPublished: true },
-            orderBy: { order: "asc" },
-            include: {
-              topics: {
-                where: { isPublished: true },
-                orderBy: { order: "asc" },
-                include: {
-                  progress: { where: { userId }, take: 1 },
-                  subtopics: {
-                    where: { isPublished: true },
-                    orderBy: { order: "asc" },
-                    include: {
-                      progress: { where: { userId }, take: 1 },
-                      quizzes: {
-                        where: { type: QuizType.SUBTOPIC, isPublished: true },
-                        take: 1,
-                        select: { id: true },
-                      },
-                    },
-                  },
-                  quizzes: {
-                    where: { type: QuizType.TOPIC_FINAL, isPublished: true },
-                    take: 1,
-                    select: { id: true },
-                  },
-                },
-              },
-            },
-          },
-        },
-      });
-      if (!refreshed) return tree;
-
-      let completedSubtopics = 0;
-      const categories: CurriculumCategory[] = refreshed.categories.map((category) => ({
-        type: category.type as CategoryType,
-        slug: category.slug,
-        name: category.name,
-        description: category.description,
-        order: category.order,
-        topics: category.topics.map((topic) => {
-          const subtopics: CurriculumSubtopic[] = topic.subtopics.map((subtopic) => {
-            const st = subtopic.progress[0]?.status;
-            if (st === "COMPLETED" || st === "MASTERED") completedSubtopics += 1;
-            return {
-              slug: subtopic.slug,
-              title: subtopic.title,
-              description: subtopic.description,
-              order: subtopic.order,
-              quizId: subtopic.quizzes[0]?.id ?? null,
-              status: (st ?? "LOCKED") as ProgressStatus,
-            };
-          });
-          return {
-            slug: topic.slug,
-            title: topic.title,
-            description: topic.description,
-            order: topic.order,
-            difficulty: topic.difficulty as Difficulty,
-            subtopics,
-            topicFinalQuizId: topic.quizzes[0]?.id ?? null,
-          };
-        }),
-      }));
-
-      const totalSubtopics = countSubtopics(categories);
-      return {
-        code: refreshed.code as CefrLevelCode,
-        slug: refreshed.slug,
-        name: refreshed.name,
-        description: refreshed.description,
-        order: refreshed.order,
-        categories,
-        progressPercent: refreshed.progress[0]?.percent ?? 0,
-        totalSubtopics,
-        completedSubtopics,
-      };
-    });
-  }
-
   const categories: CurriculumCategory[] = level.categories.map((category) => ({
     type: category.type as CategoryType,
     slug: category.slug,
@@ -199,20 +124,16 @@ async function buildLevelTreeFromDb(
       description: topic.description,
       order: topic.order,
       difficulty: topic.difficulty as Difficulty,
-      subtopics: assignSubtopicStatuses(
-        topic.subtopics.map((subtopic) => ({
-          slug: subtopic.slug,
-          title: subtopic.title,
-          description: subtopic.description,
-          order: subtopic.order,
-          quizId: subtopic.quizzes[0]?.id ?? null,
-        })),
-      ),
+      subtopics: withStatuses(topic.subtopics),
       topicFinalQuizId: topic.quizzes[0]?.id ?? null,
     })),
   }));
 
   const totalSubtopics = countSubtopics(categories);
+  const completedSubtopics = categories
+    .flatMap((category) => category.topics)
+    .flatMap((topic) => topic.subtopics)
+    .filter((subtopic) => isDone(subtopic.status)).length;
 
   return {
     code: level.code as CefrLevelCode,
@@ -221,9 +142,9 @@ async function buildLevelTreeFromDb(
     description: level.description,
     order: level.order,
     categories,
-    progressPercent: 0,
+    progressPercent: level.progress?.[0]?.percent ?? 0,
     totalSubtopics,
-    completedSubtopics: 0,
+    completedSubtopics,
   };
 }
 
