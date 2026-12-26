@@ -54,10 +54,21 @@ export const FEATURES = [
 
 export const MARKETING_NAV = [
   { href: "/study", key: "subjects" },
-  { href: "/courses", key: "courses" },
+  { href: "/courses", key: "english" },
+  { href: "/library", key: "library" },
+  { href: "/news", key: "news" },
+  { href: "/placement", key: "placement" },
+] as const;
+
+/** Behind "More" in the top menu */
+export const MORE_NAV = [
+  { href: "/why", key: "why" },
+  { href: "/about", key: "about" },
+  { href: "/faq", key: "faq" },
   { href: "/grammar", key: "grammar" },
   { href: "/writing", key: "writing" },
-  { href: "/placement", key: "placement" },
+  { href: "/terms", key: "terms" },
+  { href: "/privacy", key: "privacy" },
 ] as const;
 
 export const APP_NAV = [

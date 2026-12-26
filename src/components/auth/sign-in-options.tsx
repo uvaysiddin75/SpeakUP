@@ -1,7 +1,10 @@
+import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
+import { ChannelStep } from "@/components/auth/channel-step";
 import { EmailAuthForm } from "@/components/auth/email-auth-form";
 import { GitHubSignInButton } from "@/components/auth/github-sign-in-button";
 import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
+import { CHANNEL_COOKIE } from "@/data/site/links";
 import { configuredProviders } from "@/lib/auth-providers";
 import { isEmailConfigured } from "@/lib/mailer";
 
@@ -24,8 +27,10 @@ export async function SignInOptions({
     );
   }
 
+  const seen = (await cookies()).has(CHANNEL_COOKIE);
+
   return (
-    <div className="space-y-3">
+    <ChannelStep seen={seen}>
       <p className="text-sm text-muted-foreground">{t("hint")}</p>
       {google ? <GoogleSignInButton label={t("google")} callbackUrl={callbackUrl} /> : null}
       {github ? <GitHubSignInButton label={t("github")} callbackUrl={callbackUrl} /> : null}
@@ -37,6 +42,6 @@ export async function SignInOptions({
           <EmailAuthForm initialMode={mode} />
         </>
       ) : null}
-    </div>
+    </ChannelStep>
   );
 }

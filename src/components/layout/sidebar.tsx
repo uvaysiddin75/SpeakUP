@@ -9,10 +9,13 @@ import {
   ClipboardCheck,
   Gamepad2,
   Headphones,
+  Info,
   Languages,
   LayoutDashboard,
+  Library,
   Lock,
   Mic,
+  Newspaper,
   PencilRuler,
   PenLine,
   Settings,
@@ -53,6 +56,12 @@ const SUBJECTS = [
   { slug: "git", title: ["Git", "Git", "Git"] },
   { slug: "math", title: ["Mathematics", "Математика", "Matematika"] },
   { slug: "security", title: ["Cybersecurity", "Кибербезопасность", "Kiberxavfsizlik"] },
+] as const;
+
+const SITE_LINKS = [
+  { href: "/library", key: "library", icon: Library },
+  { href: "/news", key: "news", icon: Newspaper },
+  { href: "/about", key: "about", icon: Info },
 ] as const;
 
 const LEARN_LINKS = [
@@ -122,6 +131,20 @@ export function Sidebar({ className, onNavigate }: SidebarProps) {
               </Link>
             );
           })}
+        </div>
+
+        <div className="space-y-1">
+          {SITE_LINKS.map(({ href, key, icon: Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              onClick={onNavigate}
+              className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-sidebar-foreground/70 transition-all hover:bg-white/8 hover:text-white"
+            >
+              <Icon className="h-4 w-4 shrink-0" aria-hidden />
+              {t(key)}
+            </Link>
+          ))}
         </div>
 
         <div className="space-y-1">

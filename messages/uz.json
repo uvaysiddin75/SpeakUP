@@ -38,8 +38,17 @@
     "search": "Qidiruv",
     "searchPlaceholder": "Darslar, lug‘at, testlarni qidirish…",
     "subjects": "Fanlar",
-    "placement": "Daraja testi",
-    "english": "Ingliz tili"
+    "placement": "Darajam",
+    "english": "Ingliz tili",
+    "library": "Kutubxona",
+    "news": "Yangiliklar",
+    "why": "Nega biz",
+    "about": "Men haqimda",
+    "faq": "Savollar",
+    "terms": "Qoidalar va huquqlar",
+    "privacy": "Maxfiylik",
+    "more": "Yana",
+    "contacts": "Aloqa"
   },
   "home": {
     "heroTitle": "Ingliz tili, kod va matematika tushunarli tilda",
@@ -112,16 +121,26 @@
     "demoTitle": "Shu yerda sinab ko‘ring",
     "demoMath": "Surgichlarni suring va egri chiziqqa qarang.",
     "subjectsTitle": "Yettita fan, bitta akkaunt",
-    "subjectsSubtitle": "Istaganingizdan boshlang. Darslar qisqa, har birining oxirida darhol tekshiriladigan topshiriqlar bor."
+    "subjectsSubtitle": "Istaganingizdan boshlang. Darslar qisqa, har birining oxirida darhol tekshiriladigan topshiriqlar bor.",
+    "moreTitle": "Saytda yana",
+    "more": {
+      "library": "Shu yerda o‘qiladigan darsliklar va boshqa mualliflarning bepul kitoblari.",
+      "news": "Asosiy voqealar, har kuni yangilari.",
+      "why": "Nimaga ega bo‘lasiz va umuman nega o‘qish kerak.",
+      "about": "Saytni kim yaratgan va unga qanday yozish mumkin."
+    }
   },
   "footer": {
     "privacy": "Maxfiylik siyosati",
     "tagline": "Ingliz tili, dasturlash va matematika.",
-    "product": "Mahsulot",
-    "learn": "O‘rganish",
-    "account": "Hisob",
     "rights": "© {year} SpeakUp. Barcha huquqlar himoyalangan.",
-    "note": "Darslar sayt uchun tanlagan tilingizda tushuntiriladi."
+    "note": "Darslar sayt uchun tanlagan tilingizda tushuntiriladi.",
+    "subjects": "Fanlar",
+    "quick": "Tezkor havolalar",
+    "about": "Sayt haqida",
+    "support": "Qo‘llab-quvvatlash",
+    "write": "Telegramda yozish",
+    "channel": "Telegram kanal"
   },
   "pages": {
     "courses": {
@@ -472,5 +491,61 @@
     "failed": "Javoblar yetib bormadi. Internetni tekshirib, qayta urinib ko‘ring.",
     "again": "Qayta urinish",
     "banner": "Ingliz tilini bilasizmi? Test topshiring, kerakli daraja ochiladi."
+  },
+  "channel": {
+    "title": "Kirishdan oldin bitta qadam",
+    "text": "Telegram kanalimizga obuna bo‘ling. U yangi oynada ochiladi, keyin shu yerga qayting.",
+    "open": "Kanalni ochish",
+    "next": "Tayyor, davom etish"
+  },
+  "library": {
+    "title": "Kutubxona",
+    "lead": "O‘zimizning {own} ta darslik va boshqa mualliflarning {free} ta bepul kitobi.",
+    "own": "Bizning darsliklar",
+    "ownText": "Shu yerda o‘qing yoki bobni chop eting. Qoidalar sayt uchun tanlagan tilingizda tushuntiriladi.",
+    "shelves": {
+      "grammar": "Ingliz tili grammatikasi",
+      "readers": "O‘qish kitoblari",
+      "words": "Lug‘atlar",
+      "writing": "Yozish",
+      "code": "Dasturlash, matematika, xavfsizlik"
+    },
+    "freeTitle": "Boshqa mualliflarning bepul kitoblari",
+    "freeText": "Kitobning rasmiy saytida ochiladi, u yerda bepul va qonuniy o‘qish mumkin. Har birida litsenziya ko‘rsatilgan.",
+    "filter": "Mavzu",
+    "search": "Nomi, muallifi yoki mavzusi",
+    "found": "Kitoblar: {count}",
+    "nothing": "Hech narsa topilmadi. Boshqa so‘z bilan urinib ko‘ring.",
+    "topics": {
+      "all": "Hammasi",
+      "code": "Dasturlash",
+      "math": "Matematika",
+      "science": "Fan va tarix",
+      "life": "O‘qish, ish, odamlar",
+      "fiction": "Ingliz tilidagi badiiy"
+    },
+    "languages": {
+      "en": "ingliz tilida",
+      "ru": "rus tilida"
+    },
+    "level": "taxminan {level}",
+    "publicDomain": "jamoat mulki",
+    "free": "o‘qish bepul",
+    "read": "O‘qishni boshlash",
+    "contents": "Mundarija",
+    "print": "Chop etish yoki PDF",
+    "chapterOf": "{total} bobdan {number}-bob",
+    "previous": "Oldingi bob",
+    "rule": "Qoida",
+    "examples": "Misollar",
+    "mistakes": "Ko‘p uchraydigan xatolar",
+    "exercise": "Mashq",
+    "answers": "Javoblar",
+    "dictionary": "So‘zlar",
+    "questions": "Savollar",
+    "listen": "Matnni tinglash",
+    "sample": "Namunaviy matn",
+    "write": "Saytda yozish va tekshirish",
+    "solve": "Dars topshiriqlarini bajarish: {count}"
   }
 }
