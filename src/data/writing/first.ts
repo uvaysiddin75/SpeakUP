@@ -1,25 +1,10 @@
 import type { Text } from "@/data/grammar/types";
-
-/** Writing types; each has its own tab. "sentences" are the tasks of the grammar lessons. */
-export const WRITING_TYPES = ["messages", "descriptions", "stories", "opinions", "sentences"] as const;
-export type WritingType = (typeof WRITING_TYPES)[number];
-
-export interface WritingTaskItem {
-  slug: string;
-  level: "a1" | "a2" | "b1";
-  type: Exclude<WritingType, "sentences">;
-  minWords: number;
-  title: Text;
-  task: Text;
-  /** Three steps to follow */
-  plan: Text[];
-  phrases: string[];
-  model: string;
-}
+import type { WritingTaskItem } from "./types";
 
 const T = (en: string, ru: string, uz: string): Text => ({ en, ru, uz });
 
-export const WRITING_TASKS: WritingTaskItem[] = [
+/** The first tasks. Their addresses are fixed because learners have saved texts there. */
+export const FIRST_TASKS: WritingTaskItem[] = [
   { slug: "w-invite-a-friend", level: "a1", type: "messages", minWords: 25,
     title: T("Invite a friend", "Пригласите друга", "Do‘stingizni taklif qiling"),
     task: T("Write a message to a friend. Invite him or her to your birthday.", "Напишите сообщение другу. Пригласите его на день рождения.", "Do‘stingizga xabar yozing. Uni tug‘ilgan kuningizga taklif qiling."),
@@ -168,9 +153,3 @@ export const WRITING_TASKS: WritingTaskItem[] = [
     phrases: ["I partly agree with …", "It is true that …", "although", "Take … as an example.", "To sum up, …"],
     model: "I partly agree with this idea. It is true that money can't make people love you, and some rich people are very lonely. However, it is easy to say that money isn't important when you have enough of it. Take my neighbour as an example. For years she worried every month about the rent, and she was always ill. When she finally found a better job, she didn't buy anything special. She simply slept well, and she started singing in the kitchen again. Money hadn't given her happiness, but it had removed something that was standing in the way. To sum up, money is like good shoes. They won't take you anywhere by themselves, although it is hard to walk far without them." },
 ];
-
-const BY_SLUG = new Map(WRITING_TASKS.map((task) => [task.slug, task]));
-
-export function findWritingTask(slug: string) {
-  return BY_SLUG.get(slug);
-}

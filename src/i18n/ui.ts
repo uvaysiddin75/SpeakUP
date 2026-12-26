@@ -5,7 +5,7 @@ const UI: Record<string, [ru: string, uz: string]> = {
   "⭐ Mastered": ["⭐ Освоено", "⭐ Puxta o‘zlashtirildi"],
   "✓ Completed": ["✓ Пройдено", "✓ Tugallandi"],
   "Subtopic progress": ["Прогресс подтемы", "Kichik mavzu natijasi"],
-  Locked: ["Закрыто", "Yopiq"], LOCKED: ["Закрыто", "Yopiq"],
+  Level: ["Уровень", "Daraja"], Locked: ["Закрыто", "Yopiq"], LOCKED: ["Закрыто", "Yopiq"],
   Available: ["Доступно", "Ochiq"], AVAILABLE: ["Доступно", "Ochiq"],
   "In progress": ["В процессе", "Jarayonda"], IN_PROGRESS: ["В процессе", "Jarayonda"],
   Completed: ["Пройдено", "Tugallandi"], COMPLETED: ["Пройдено", "Tugallandi"],
