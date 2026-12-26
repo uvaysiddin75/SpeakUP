@@ -5,6 +5,7 @@ import { A2_LISTENING, A2_READING } from "@/data/texts/a2";
 import { B1_LISTENING, B1_READING } from "@/data/texts/b1";
 import { B2_LISTENING, B2_READING, B2_SPEAKING } from "@/data/texts/b2";
 import { C1_LISTENING, C1_READING, C1_SPEAKING } from "@/data/texts/c1";
+import { C2_LISTENING, C2_READING, C2_SPEAKING } from "@/data/texts/c2";
 import { A1_SPEAKING, A2_SPEAKING, B1_SPEAKING, type SpeakingItem } from "@/data/texts/speaking";
 import type { PracticeText } from "@/data/texts/types";
 import { PASSING_SCORE } from "@/lib/curriculum";
@@ -24,6 +25,7 @@ const LEVELS: {
   { code: "B1", reading: B1_READING, listening: B1_LISTENING, speaking: B1_SPEAKING },
   { code: "B2", reading: B2_READING, listening: B2_LISTENING, speaking: B2_SPEAKING },
   { code: "C1", reading: C1_READING, listening: C1_LISTENING, speaking: C1_SPEAKING },
+  { code: "C2", reading: C2_READING, listening: C2_LISTENING, speaking: C2_SPEAKING },
 ];
 
 function difficultyOf(level: CefrCode) {

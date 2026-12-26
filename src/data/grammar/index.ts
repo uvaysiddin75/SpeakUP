@@ -30,6 +30,11 @@ import { UNIT_2 as C1_2 } from "./c1/unit-2";
 import { UNIT_3 as C1_3 } from "./c1/unit-3";
 import { UNIT_4 as C1_4 } from "./c1/unit-4";
 import { UNIT_5 as C1_5 } from "./c1/unit-5";
+import { UNIT_1 as C2_1 } from "./c2/unit-1";
+import { UNIT_2 as C2_2 } from "./c2/unit-2";
+import { UNIT_3 as C2_3 } from "./c2/unit-3";
+import { UNIT_4 as C2_4 } from "./c2/unit-4";
+import { UNIT_5 as C2_5 } from "./c2/unit-5";
 import type { FullLesson, GrammarUnit } from "./types";
 
 function complete(units: GrammarUnit[]): GrammarUnit<FullLesson>[] {
@@ -55,6 +60,7 @@ export const GRAMMAR: Record<string, GrammarUnit<FullLesson>[]> = {
   b1: complete([B1_1, B1_2, B1_3, B1_4, B1_5]),
   b2: complete([B2_1, B2_2, B2_3, B2_4, B2_5]),
   c1: complete([C1_1, C1_2, C1_3, C1_4, C1_5]),
+  c2: complete([C2_1, C2_2, C2_3, C2_4, C2_5]),
 };
 
 const LESSONS = new Map(
