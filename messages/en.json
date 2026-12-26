@@ -47,7 +47,7 @@
     "whySubtitle": "You train each skill on its own, and the same words and rules come back in all of them.",
     "levelsTitle": "Start at your level",
     "levelsSubtitle": "Each level opens when 60% of the one before is done.",
-    "topics": "{count} topics",
+    "lessons": "{count} grammar lessons",
     "ctaTitle": "The first lesson takes twenty minutes",
     "ctaSubtitle": "A rule, exercises, a short text and a test.",
     "features": {

@@ -8,13 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import type { DashboardProgress } from "@/services/progress-service";
 import { useUi } from "@/i18n/ui";
-
-function formatLearningTime(sec: number) {
-  const h = Math.floor(sec / 3600);
-  const m = Math.floor((sec % 3600) / 60);
-  if (h <= 0) return `${m}m`;
-  return `${h}h ${m}m`;
-}
+import { formatLearningTime } from "@/lib/format";
 
 export function ProfileClient({
   data,
@@ -95,7 +89,7 @@ export function ProfileClient({
           { label: u("Words learned"), value: String(data.wordsLearned) },
           { label: u("Tests passed"), value: String(data.testsPassed) },
           { label: u("Average score"), value: `${data.averageScore}%` },
-          { label: u("Learning time"), value: formatLearningTime(data.learningTimeSec) },
+          { label: u("Learning time"), value: formatLearningTime(data.learningTimeSec, u) },
           {
             label: u("Longest streak"),
             value: `${data.longestStreak} ${u("days")}`,

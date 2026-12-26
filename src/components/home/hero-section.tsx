@@ -1,12 +1,8 @@
 import { useTranslations } from "next-intl";
 import { PenDemo } from "@/components/home/pen-demo";
 import { Button } from "@/components/ui/button";
-import { GRAMMAR } from "@/data/grammar";
+import { LESSON_COUNT } from "@/data/grammar";
 import { Link } from "@/i18n/navigation";
-
-const LESSON_COUNT = Object.values(GRAMMAR)
-  .flat()
-  .reduce((sum, unit) => sum + unit.lessons.length, 0);
 
 export function HeroSection() {
   const t = useTranslations("home");

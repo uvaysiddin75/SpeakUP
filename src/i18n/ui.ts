@@ -143,7 +143,7 @@ const UI: Record<string, [ru: string, uz: string]> = {
   Words: ["Слова", "So‘zlar"], Streak: ["Серия", "Ketma-ketlik"], Time: ["Время", "Vaqt"],
   "Recent tests": ["Последние тесты", "So‘nggi testlar"], "No tests yet.": ["Тестов пока нет.", "Hozircha testlar yo‘q."],
   "Start learning to see activity here.": ["Начните учиться, и здесь появятся ваши действия.", "O‘qishni boshlang, faolligingiz shu yerda ko‘rinadi."],
-  "attempt(s)": ["попыт.", "urinish"], "correct ·": ["верно ·", "to‘g‘ri ·"], "wrong ·": ["с ошибкой ·", "xato ·"], correct: ["верно", "to‘g‘ri"],
+  "attempt(s)": ["поп.", "urinish"], "correct ·": ["верно ·", "to‘g‘ri ·"], "wrong ·": ["с ошибкой ·", "xato ·"], correct: ["верно", "to‘g‘ri"],
   "🎉 Excellent score!": ["🎉 Отличный результат!", "🎉 A’lo natija!"], "🎉 Test Completed": ["🎉 Тест сдан", "🎉 Test topshirildi"], "Test Completed 🎉": ["Тест сдан 🎉", "Test topshirildi 🎉"],
   "No questions available for this test yet.": ["В этом тесте пока нет вопросов.", "Bu testda hozircha savollar yo‘q."],
   Retry: ["Ещё раз", "Yana bir bor"], Correct: ["Верно", "To‘g‘ri"], Wrong: ["Ошибки", "Xatolar"], Score: ["Баллы", "Ball"],
@@ -200,7 +200,7 @@ const UI: Record<string, [ru: string, uz: string]> = {
   Search: ["Поиск", "Qidiruv"], Lesson: ["Урок", "Dars"], "New today": ["Новое сегодня", "Bugungi yangilik"],
   "Type at least two letters.": ["Введите хотя бы две буквы.", "Kamida ikkita harf yozing."],
   "Nothing found. Try another word.": ["Ничего не найдено. Попробуйте другое слово.", "Hech narsa topilmadi. Boshqa so‘z yozib ko‘ring."],
-  min: ["мин", "daq"], words: ["слов", "so‘z"],
+  min: ["мин", "daq"], h: ["ч", "soat"], words: ["слов", "so‘z"],
 };
 
 export function translateUi(locale: string, text: string) {
@@ -211,7 +211,7 @@ export function translateUi(locale: string, text: string) {
 
 /** Activity titles are stored as "Completed lesson — name"; only the first part is translated. */
 export function translateActivity(locale: string, title: string) {
-  const [action, ...rest] = title.split(" — ");
+  const [action, ...rest] = title.replace(/^Writing: /, "Writing — ").split(" — ");
   return [translateUi(locale, action), ...rest].join(" — ");
 }
 

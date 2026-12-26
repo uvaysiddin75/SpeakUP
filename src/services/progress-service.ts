@@ -4,12 +4,14 @@
  */
 
 import {
-  CategoryType,
   ProgressStatus,
   Prisma,
   QuizType,
   TopicStatus,
 } from "@prisma/client";
+import { LESSON_COUNT } from "@/data/grammar";
+import { findWritingTask, WRITING_TASKS } from "@/data/writing";
+import { cachedContent } from "@/lib/content-cache";
 import { prisma } from "@/lib/prisma";
 
 const MASTERED_SCORE = 90;
@@ -1141,6 +1143,17 @@ export type DashboardProgress = {
   continueLabel: string;
 };
 
+const countContent = cachedContent("contentTotals", async () => {
+  const [vocabulary, words, reading, listening, speaking] = await Promise.all([
+    prisma.vocabularyTopic.count({ where: { isPublished: true } }),
+    prisma.vocabularyWord.count({ where: { isPublished: true } }),
+    prisma.readingText.count({ where: { isPublished: true } }),
+    prisma.listeningTask.count({ where: { isPublished: true } }),
+    prisma.speakingTask.count({ where: { isPublished: true } }),
+  ]);
+  return { vocabulary, words, reading, listening, speaking };
+});
+
 export async function getDashboardProgress(
   userId: string,
 ): Promise<DashboardProgress> {
@@ -1159,6 +1172,8 @@ export async function getDashboardProgress(
     reading,
     listening,
     speaking,
+    checkedTexts,
+    totals,
   ] = await Promise.all([
     prisma.user.findUnique({ where: { id: userId } }),
     prisma.level.findMany({
@@ -1200,7 +1215,14 @@ export async function getDashboardProgress(
     prisma.readingProgress.findMany({ where: { userId } }),
     prisma.listeningProgress.findMany({ where: { userId } }),
     prisma.speakingProgress.findMany({ where: { userId } }),
+    prisma.writingSubmission.findMany({
+      where: { userId, aiFeedback: { not: null } },
+      select: { task: { select: { slug: true } } },
+    }),
+    countContent(),
   ]);
+  // Sentences written inside grammar lessons are not tasks of the Writing section.
+  const writtenTasks = checkedTexts.filter(({ task }) => findWritingTask(task.slug)).length;
 
   const levelPercents = levelRows.map((l) => l.progress[0]?.percent ?? 0);
   const overallPercent =
@@ -1234,103 +1256,27 @@ export async function getDashboardProgress(
     return daySet.has(startOfUtcDay(d).toISOString());
   });
 
-  const skillDefs = [
-    { key: "grammar", title: "Grammar", type: CategoryType.GRAMMAR },
-    { key: "vocabulary", title: "Vocabulary", type: CategoryType.VOCABULARY },
-    { key: "reading", title: "Reading", type: CategoryType.READING },
-    { key: "listening", title: "Listening", type: CategoryType.LISTENING },
-    { key: "writing", title: "Writing", type: CategoryType.WRITING },
-    { key: "speaking", title: "Speaking", type: CategoryType.SPEAKING },
-  ] as const;
-
-  const skills = skillDefs.map((def) => {
-    const rows = categoryRows.filter((c) => c.category.type === def.type);
-    if (rows.length === 0) {
-      // Fall back to skill-content progress for vocab/reading/listening/speaking
-      if (def.key === "vocabulary") {
-        const done = vocabTopics.filter(
-          (v) => v.status === ProgressStatus.COMPLETED,
-        ).length;
-        const total = Math.max(vocabTopics.length, 1);
-        const percent =
-          vocabTopics.length === 0
-            ? 0
-            : Math.round(
-                (vocabTopics.reduce(
-                  (s, v) =>
-                    s +
-                    (v.wordsTotal > 0
-                      ? (v.wordsLearned / v.wordsTotal) * 100
-                      : 0),
-                  0,
-                ) /
-                  vocabTopics.length) *
-                  10,
-              ) / 10;
-        return {
-          key: def.key,
-          title: def.title,
-          percent,
-          done,
-          total: vocabTopics.length,
-        };
-      }
-      if (def.key === "reading") {
-        const done = reading.filter(
-          (r) => r.status === ProgressStatus.COMPLETED,
-        ).length;
-        return {
-          key: def.key,
-          title: def.title,
-          percent: reading.length
-            ? Math.round((done / reading.length) * 1000) / 10
-            : 0,
-          done,
-          total: reading.length,
-        };
-      }
-      if (def.key === "listening") {
-        const done = listening.filter(
-          (r) => r.status === ProgressStatus.COMPLETED,
-        ).length;
-        return {
-          key: def.key,
-          title: def.title,
-          percent: listening.length
-            ? Math.round((done / listening.length) * 1000) / 10
-            : 0,
-          done,
-          total: listening.length,
-        };
-      }
-      if (def.key === "speaking") {
-        const done = speaking.filter(
-          (r) => r.status === ProgressStatus.COMPLETED,
-        ).length;
-        return {
-          key: def.key,
-          title: def.title,
-          percent: speaking.length
-            ? Math.round((done / speaking.length) * 1000) / 10
-            : 0,
-          done,
-          total: speaking.length,
-        };
-      }
-      return { key: def.key, title: def.title, percent: 0, done: 0, total: 0 };
-    }
-    const percent =
-      Math.round(
-        (rows.reduce((s, r) => s + r.percent, 0) / rows.length) * 10,
-      ) / 10;
-    return {
-      key: def.key,
-      title: def.title,
-      percent,
-      done: rows.reduce((s, r) => s + r.topicsDone, 0),
-      total: rows.reduce((s, r) => s + r.topicsTotal, 0),
-    };
+  const completed = (rows: { status: ProgressStatus }[]) =>
+    rows.filter((row) => row.status === ProgressStatus.COMPLETED).length;
+  const share = (done: number, total: number) =>
+    total > 0 ? Math.min(100, Math.round((done / total) * 1000) / 10) : 0;
+  const skill = (key: string, title: string, done: number, total: number, percent = share(done, total)) => ({
+    key,
+    title,
+    percent,
+    done,
+    total,
   });
+
+  // Out of everything published, not only what the learner has opened.
+  const skills = [
+    skill("grammar", "Grammar", subtopicDone, LESSON_COUNT),
+    skill("vocabulary", "Vocabulary", completed(vocabTopics), totals.vocabulary, share(wordsLearned, totals.words)),
+    skill("reading", "Reading", completed(reading), totals.reading),
+    skill("listening", "Listening", completed(listening), totals.listening),
+    skill("writing", "Writing", writtenTasks, WRITING_TASKS.length),
+    skill("speaking", "Speaking", completed(speaking), totals.speaking),
+  ];
 
   const continueSkill =
     skills.find((s) => s.percent < 100 && s.percent > 0) ?? skills[0]!;

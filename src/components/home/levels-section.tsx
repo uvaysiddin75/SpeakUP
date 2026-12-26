@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { GRAMMAR } from "@/data/grammar";
+import { countLessons } from "@/data/grammar";
 import { CEFR_LEVELS } from "@/lib/constants";
 import { READY_LEVELS } from "@/lib/curriculum";
 import { Reveal, Stagger } from "@/components/motion/reveal";
@@ -25,7 +25,7 @@ export function LevelsSection() {
               code={level.code}
               name={t(`levels.${level.code}.name`)}
               description={t(`levels.${level.code}.description`)}
-              topicsLabel={t("topics", { count: GRAMMAR[level.slug].length })}
+              topicsLabel={t("lessons", { count: countLessons(level.slug) })}
               href={`/courses/${level.slug}`}
             />
           ))}

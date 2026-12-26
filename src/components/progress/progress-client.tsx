@@ -9,13 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import type { DashboardProgress } from "@/services/progress-service";
 import { useLocale } from "next-intl";
 import { translateActivity, useUi } from "@/i18n/ui";
-
-function formatLearningTime(sec: number) {
-  const h = Math.floor(sec / 3600);
-  const m = Math.floor((sec % 3600) / 60);
-  if (h <= 0) return `${m}m`;
-  return `${h}h ${m}m`;
-}
+import { formatDate, formatDateTime, formatLearningTime } from "@/lib/format";
 
 export function ProgressClient({
   data,
@@ -83,7 +77,7 @@ export function ProgressClient({
               <Stat label={u("Avg score")} value={`${data.averageScore}%`} />
               <Stat label={u("Words")} value={String(data.wordsLearned)} />
               <Stat label={u("Streak")} value={`${data.currentStreak} ${u("days")}`} />
-              <Stat label={u("Time")} value={formatLearningTime(data.learningTimeSec)} />
+              <Stat label={u("Time")} value={formatLearningTime(data.learningTimeSec, u)} />
             </div>
           </CardContent>
         </Card>
@@ -150,7 +144,7 @@ export function ProgressClient({
                     <p className="font-medium">{test.title}</p>
                     <p className="text-xs text-muted-foreground">
                       {test.correctAnswers}/{test.totalQuestions} ·{" "}
-                      {new Date(test.completedAt).toLocaleDateString()} ·{" "}
+                      {formatDate(test.completedAt, locale)} ·{" "}
                       {test.attempts}{" "}{u("attempt(s)")}
                     </p>
                   </div>
@@ -175,7 +169,7 @@ export function ProgressClient({
                 <div key={item.id} className="rounded-xl bg-muted/40 px-3 py-2">
                   <p className="font-medium">{translateActivity(locale, item.title)}</p>
                   <p className="text-xs text-muted-foreground">
-                    {new Date(item.createdAt).toLocaleString()}
+                    {formatDateTime(item.createdAt, locale)}
                   </p>
                 </div>
               ))

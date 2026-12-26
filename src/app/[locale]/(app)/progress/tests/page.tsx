@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { getTestHistory } from "@/services/progress-service";
 import { translateUi } from "@/i18n/ui";
+import { formatDateTime } from "@/lib/format";
 
 export default async function ProgressTestsPage({
   params,
@@ -63,7 +64,7 @@ export default async function ProgressTestsPage({
                     {test.wrongAnswers}{" "}{u("wrong ·")}{" "}{test.attempts}{" "}{u("attempt(s)")}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {new Date(test.completedAt).toLocaleString()}
+                    {formatDateTime(test.completedAt, locale)}
                   </p>
                 </div>
                 <Badge variant={test.passed ? "success" : "danger"}>
