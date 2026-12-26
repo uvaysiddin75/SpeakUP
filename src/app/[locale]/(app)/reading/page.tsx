@@ -37,7 +37,6 @@ export default async function ReadingPage({
       subtitle={u("Short texts with word help and questions.")}
       skill="reading"
       items={items}
-      accent="#0369a1"
     />
   );
 }

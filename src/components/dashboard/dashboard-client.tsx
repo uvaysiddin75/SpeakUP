@@ -81,19 +81,13 @@ export function DashboardClient({
 
   return (
     <div className="relative space-y-6">
-      <div className="dashboard-blobs" aria-hidden>
-        <span className="animate-float-soft left-[-8%] top-8 h-48 w-48 bg-primary/30" />
-        <span className="animate-float-delayed right-[-5%] top-40 h-56 w-56 bg-accent/25" />
-        <span className="animate-float-soft bottom-20 left-1/3 h-40 w-40 bg-secondary/20" />
-      </div>
-
       <div className="relative z-[1] space-y-6">
         <Reveal className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-sm font-medium text-muted-foreground">
               {u(greeting())}, {name}
             </p>
-            <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+            <h1 className="mt-1.5 font-display text-3xl font-bold tracking-tight sm:text-4xl">
               {u("Your English App")}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -121,7 +115,7 @@ export function DashboardClient({
         ) : null}
 
         <Reveal animation="scale-in">
-          <Card className="overflow-hidden border-primary/20 bg-gradient-to-br from-primary/10 via-card to-secondary/10">
+          <Card className="overflow-hidden border-2 border-primary/40">
             <CardContent className="grid gap-5 p-6 sm:grid-cols-[1fr_auto] sm:items-center">
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-2">

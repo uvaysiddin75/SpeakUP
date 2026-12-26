@@ -14,7 +14,7 @@ import { LessonBook } from "@/components/lesson/lesson-book";
 import { findLesson } from "@/data/grammar";
 import { buildBook } from "@/data/grammar/book";
 import { getLessonWords } from "@/services/lesson-words";
-import { getSavedWriting } from "@/services/writing-service";
+import { getSavedWriting, type SavedWriting } from "@/services/writing-service";
 import { getQuizHref } from "@/lib/curriculum";
 import {
   buildCourseBreadcrumbs,
@@ -60,7 +60,7 @@ export default async function CourseSubtopicPage({
         getLessonWords(written.extra.text),
       ])
     : [{}, []];
-  const savedText = written ? (saved as Record<string, string>)[written.slug] : undefined;
+  const work = written ? (saved as Record<string, SavedWriting>)[written.slug] : undefined;
   const language = locale === "ru" || locale === "uz" ? locale : "en";
 
   const tHome = await getTranslations("home");
@@ -137,7 +137,7 @@ export default async function CourseSubtopicPage({
       </div>
 
       {written ? (
-        <LessonBook {...buildBook(written, language)} words={words} savedText={savedText} />
+        <LessonBook {...buildBook(written, language)} words={words} saved={work} />
       ) : (
         <>
       <Card>

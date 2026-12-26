@@ -38,7 +38,7 @@ export function LevelCard({
     >
       <Card
         interactive
-        className="h-full transition-all duration-200 hover:-translate-y-1.5 hover:border-primary/40"
+        className="h-full transition-all duration-200 hover:border-primary/40"
       >
         <CardHeader>
           <div className="flex items-center justify-between gap-2">

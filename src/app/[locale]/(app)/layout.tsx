@@ -21,7 +21,7 @@ export default async function AppLayout({
   if (!session?.user?.id) redirect({ href: "/login", locale });
 
   return (
-    <div className="app-shell-bg flex min-h-screen bg-background">
+    <div className="flex min-h-screen bg-background">
       <div className="hidden lg:block">
         <div className="sticky top-0 h-screen">
           <Sidebar />

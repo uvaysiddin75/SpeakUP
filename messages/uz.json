@@ -39,58 +39,17 @@
     "searchPlaceholder": "Darslar, lug‘at, testlarni qidirish…"
   },
   "home": {
-    "heroTitle": "Ingliz tilini o‘rganing. Ishonch bilan gapiring.",
-    "heroSubtitle": "To‘liq ingliz tili ilovasi: darslar, testlar, lug‘at, gapirish va A1 dan C2 gacha shaxsiy progress.",
-    "startLearning": "Ilovani ochish",
-    "exploreCourses": "Kurslarni ko‘rish",
-    "openApp": "SpeakUp’ga kirish",
-    "whyTitle": "Barcha ingliz tili o‘qishi bir ilovada",
-    "whySubtitle": "Olti ko‘nikma, olti CEFR darajasi va birinchi so‘zlardan erkin gapirishgacha aniq yo‘l.",
-    "levelsTitle": "Darajangizni tanlang",
-    "levelsSubtitle": "CEFR bo‘yicha tuzilgan kurslar.",
+    "heroTitle": "Ingliz tilida xatodan qo‘rqmay yozing va gapiring",
+    "heroSubtitle": "SpeakUp ingliz tilini o‘zbek va rus tillarida tushuntiradi: 80 ta grammatika darsi, matnlar, tinglash, gapirish va xatolari tekshiriladigan yozish.",
+    "startLearning": "O‘qishni boshlash",
+    "exploreCourses": "Darslarni ko‘rish",
+    "whyTitle": "Oltita ko‘nikma bir joyda",
+    "whySubtitle": "Har bir ko‘nikma alohida mashq qilinadi, so‘z va qoidalar esa hammasida takrorlanadi.",
+    "levelsTitle": "O‘z darajangizdan boshlang",
+    "levelsSubtitle": "Keyingi daraja oldingisi 60% bajarilganda ochiladi.",
     "topics": "{count} mavzu",
-    "ctaTitle": "Ishonch bilan gapirishga tayyormisiz?",
-    "ctaSubtitle": "SpeakUp’ni oching va shaxsiy ingliz tili yo‘lingizni bugun davom ettiring.",
-    "heroAppLabel": "Sizning o‘qish yo‘lingiz",
-    "heroAppTitle": "A1 dan erkin gapirishgacha",
-    "heroProgressLabel": "Umumiy progress",
-    "heroBadgeLessons": "Interaktiv darslar",
-    "heroBadgeSpeaking": "Gapirish amaliyoti",
-    "heroBadgeProgress": "Jonli progress",
-    "heroFloatingStreak": "Joriy seriya",
-    "heroFloatingWords": "O‘rganilgan so‘zlar",
-    "days": "kun",
-    "pathGrammar": "Grammatika va lug‘at",
-    "pathGrammarValue": "Tuzilgan darslar",
-    "pathSkills": "O‘qish va tinglash",
-    "pathSkillsValue": "Haqiqiy tushunish",
-    "pathSpeaking": "Yozish va gapirish",
-    "pathSpeakingValue": "Faol mashq",
-    "statLevelsShort": "Darajalar",
-    "statSkillsShort": "Ko‘nikmalar",
-    "statRangeShort": "Diapazon",
-    "stats": {
-      "lessons": "tarjimasi bor so‘z",
-      "levels": "CEFR darajalari",
-      "skills": "Asosiy ko‘nikmalar",
-      "path": "To‘liq yo‘l"
-    },
-    "howTitle": "SpeakUp qanday ishlaydi",
-    "howSubtitle": "Oddiy sikl: kunlik mashq haqiqiy ingliz tili ko‘nikmalariga aylanadi.",
-    "how": {
-      "choose": {
-        "title": "Darajani tanlang",
-        "description": "A1–C2 dan boshlang va bosqichingizga mos tuzilgan yo‘lni kuzating."
-      },
-      "practice": {
-        "title": "Barcha ko‘nikmalarni mashq qiling",
-        "description": "Grammatika, lug‘at, o‘qish, tinglash, yozish va gapirish — barchasi bir joyda."
-      },
-      "grow": {
-        "title": "O‘sib boring",
-        "description": "Seriyalar, yakunlangan darslar va progress keyingi qadamni ko‘rsatadi."
-      }
-    },
+    "ctaTitle": "Birinchi dars yigirma daqiqa oladi",
+    "ctaSubtitle": "Qoida, mashqlar, qisqa matn va test.",
     "features": {
       "grammar": {
         "title": "Grammatika",
@@ -110,7 +69,7 @@
       },
       "writing": {
         "title": "Yozish",
-        "description": "Saqlanadigan yo‘naltirilgan yozuv mashqlari."
+        "description": "Xatlar, hikoyalar va fikrlar. Qizil ruchka xatolarni ko‘rsatadi."
       },
       "speaking": {
         "title": "Gapirish",
@@ -142,7 +101,10 @@
         "name": "Mukammal",
         "description": "Aniq va tabiiy nutq, deyarli ona tilidek."
       }
-    }
+    },
+    "demoHint": "Xatoni toping va ustiga bosing",
+    "demoNext": "Keyingi gap",
+    "demoWrong": "Bu so‘z to‘g‘ri. Yana qidiring."
   },
   "footer": {
     "privacy": "Maxfiylik siyosati",
@@ -262,7 +224,9 @@
     "password": "Parol (kamida 8 ta belgi)",
     "newPassword": "Yangi parol (kamida 8 ta belgi)",
     "code": "Xatdagi kod",
-    "codeSent": "Manzil to‘g‘ri bo‘lsa, kod {email} manziliga yuborildi. «Spam» papkasini ham tekshiring.",
+    "codeSent": "Kod {email} manziliga yuborildi. Xat «Kirish» papkasida bo‘lmasa, «Spam» papkasini ko‘ring. Manzilda xato yo‘qligini tekshiring.",
+    "codeSentReset": "{email} bilan akkaunt bo‘lsa, kod yuborildi. «Spam» papkasini ham ko‘ring va manzilda xato yo‘qligini tekshiring.",
+    "changeEmail": "Pochtani o‘zgartirish",
     "login": "Kirish",
     "register": "Akkaunt yaratish",
     "sendCode": "Kod olish",

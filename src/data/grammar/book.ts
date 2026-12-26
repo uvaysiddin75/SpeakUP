@@ -23,7 +23,7 @@ function shuffled(sentence: string) {
 export function buildBook(
   lesson: FullLesson,
   language: "en" | "ru" | "uz",
-): Omit<LessonBookProps, "savedText" | "words"> {
+): Omit<LessonBookProps, "saved" | "words"> {
   const { extra } = lesson;
   const sentences = lesson.examples.map(([en]) => en);
   return {

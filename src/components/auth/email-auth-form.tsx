@@ -93,10 +93,14 @@ export function EmailAuthForm({ initialMode }: { initialMode: "login" | "registe
         onChange={(event) => setEmail(event.target.value)}
       />
       {codeSent ? (
+        <p role="status" className="rounded-xl bg-accent/25 p-3 text-sm leading-relaxed [overflow-wrap:anywhere]">
+          {t(mode === "reset" ? "codeSentReset" : "codeSent", { email })}
+        </p>
+      ) : null}
+      {codeSent ? (
         <Input
           name="code"
           label={t("code")}
-          hint={t("codeSent", { email })}
           inputMode="numeric"
           autoComplete="one-time-code"
           pattern="[0-9]{6}"
@@ -143,6 +147,20 @@ export function EmailAuthForm({ initialMode }: { initialMode: "login" | "registe
         {codeSent ? (
           <Button variant="ghost" size="sm" disabled={busy} onClick={sendCode}>
             {t("resend")}
+          </Button>
+        ) : null}
+        {codeSent ? (
+          <Button
+            variant="ghost"
+            size="sm"
+            disabled={busy}
+            onClick={() => {
+              setCodeSent(false);
+              setCode("");
+              setError("");
+            }}
+          >
+            {t("changeEmail")}
           </Button>
         ) : null}
         {mode === "login" ? (

@@ -17,10 +17,10 @@ export function Logo({ className, showText = true, inverted = false }: LogoProps
     >
       <span
         className={cn(
-          "relative flex h-9 w-9 items-center justify-center rounded-xl shadow-[var(--shadow)]",
+          "relative flex h-9 w-9 items-center justify-center rounded-xl rounded-bl-sm",
           inverted
-            ? "bg-white/15 text-white"
-            : "bg-gradient-to-br from-primary to-secondary text-primary-foreground",
+            ? "bg-accent text-accent-foreground"
+            : "bg-primary text-primary-foreground",
         )}
       >
         <MessageCircle className="h-4 w-4" aria-hidden />
@@ -29,12 +29,11 @@ export function Logo({ className, showText = true, inverted = false }: LogoProps
       {showText ? (
         <span
           className={cn(
-            "font-display text-lg font-extrabold tracking-tight",
+            "font-loud text-base font-bold tracking-tight",
             inverted ? "text-white" : "text-foreground",
           )}
         >
-          Speak
-          <span className={inverted ? "text-indigo-200" : "text-primary"}>Up</span>
+          SpeakUp
         </span>
       ) : null}
     </Link>

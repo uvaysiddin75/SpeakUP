@@ -16,7 +16,7 @@ interface ProgressBarProps {
 }
 
 const tones = {
-  primary: "bg-primary",
+  primary: "bg-secondary",
   success: "bg-success",
   warning: "bg-warning",
   danger: "bg-danger",
@@ -74,7 +74,7 @@ export function ProgressBar({
         </div>
       )}
       <div
-        className="h-2.5 w-full overflow-hidden rounded-full bg-muted"
+        className="h-3 w-full overflow-hidden rounded-full bg-muted"
         role="progressbar"
         aria-valuenow={clamped}
         aria-valuemin={0}

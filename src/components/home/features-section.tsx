@@ -1,54 +1,44 @@
-"use client";
-
-import {
-  BookMarked,
-  BookOpenCheck,
-  Headphones,
-  Mic,
-  PenLine,
-  SpellCheck2,
-} from "lucide-react";
+import { BookMarked, BookOpenCheck, Headphones, Mic, PenLine, SpellCheck2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { Reveal, Stagger } from "@/components/motion/reveal";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
-const featureMeta = [
-  { key: "grammar", href: "/grammar", icon: SpellCheck2 },
-  { key: "vocabulary", href: "/vocabulary", icon: BookOpenCheck },
-  { key: "reading", href: "/reading", icon: BookMarked },
-  { key: "listening", href: "/listening", icon: Headphones },
-  { key: "writing", href: "/writing", icon: PenLine },
-  { key: "speaking", href: "/speaking", icon: Mic },
+const features = [
+  { key: "grammar", href: "/grammar", icon: SpellCheck2, wide: true },
+  { key: "writing", href: "/writing", icon: PenLine, wide: true },
+  { key: "vocabulary", href: "/vocabulary", icon: BookOpenCheck, wide: false },
+  { key: "reading", href: "/reading", icon: BookMarked, wide: false },
+  { key: "listening", href: "/listening", icon: Headphones, wide: false },
+  { key: "speaking", href: "/speaking", icon: Mic, wide: false },
 ] as const;
 
 export function FeaturesSection() {
   const t = useTranslations("home");
-
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <Reveal className="mx-auto max-w-2xl text-center">
-        <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-          {t("whyTitle")}
-        </h2>
-        <p className="mt-3 text-muted-foreground">{t("whySubtitle")}</p>
-      </Reveal>
-
-      <Stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" stepMs={70}>
-        {featureMeta.map(({ key, href, icon: Icon }) => (
-          <Link key={key} href={href} className="group block h-full">
-            <Card className="h-full transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-[var(--shadow-hover)]">
-              <CardHeader>
-                <div className="mb-2 inline-flex rounded-xl bg-primary/10 p-2.5 text-primary transition-all duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground">
-                  <Icon className="h-5 w-5" aria-hidden />
-                </div>
-                <CardTitle>{t(`features.${key}.title`)}</CardTitle>
-                <CardDescription>{t(`features.${key}.description`)}</CardDescription>
-              </CardHeader>
-            </Card>
-          </Link>
+      <h2 className="font-display text-3xl font-bold tracking-tight">{t("whyTitle")}</h2>
+      <p className="mt-2 max-w-2xl text-lg text-muted-foreground">{t("whySubtitle")}</p>
+      <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {features.map(({ key, href, icon: Icon, wide }) => (
+          <li key={key} className={wide ? "sm:col-span-1 lg:col-span-2" : undefined}>
+            <Link
+              href={href}
+              className={`flex h-full gap-4 rounded-lg p-5 transition-colors ${
+                wide
+                  ? "bg-secondary text-secondary-foreground hover:bg-[var(--secondary-edge)]"
+                  : "border-2 border-border bg-card hover:border-primary"
+              }`}
+            >
+              <Icon className={`mt-0.5 h-6 w-6 shrink-0 ${wide ? "" : "text-primary"}`} aria-hidden />
+              <span>
+                <span className="block text-lg font-bold">{t(`features.${key}.title`)}</span>
+                <span className={`mt-1 block text-sm ${wide ? "" : "text-muted-foreground"}`}>
+                  {t(`features.${key}.description`)}
+                </span>
+              </span>
+            </Link>
+          </li>
         ))}
-      </Stagger>
+      </ul>
     </section>
   );
 }

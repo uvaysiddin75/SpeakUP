@@ -51,6 +51,7 @@ const LEARN_LINKS = [
   { href: "/vocabulary", key: "vocabulary", icon: Languages },
   { href: "/reading", key: "reading", icon: BookMarked },
   { href: "/listening", key: "listening", icon: Headphones },
+  { href: "/writing", key: "writing", icon: PenLine },
   { href: "/speaking", key: "speaking", icon: Mic },
 ] as const;
 
@@ -80,7 +81,7 @@ export function Sidebar({ className, onNavigate }: SidebarProps) {
 
       <nav className="flex-1 space-y-5 overflow-y-auto p-3">
         <div className="space-y-1">
-          <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-white/40">
+          <p className="px-3 pb-1 text-xs font-semibold text-white/55">
             {u("Overview")}
           </p>
           {APP_NAV.filter((item) =>
@@ -113,7 +114,7 @@ export function Sidebar({ className, onNavigate }: SidebarProps) {
         </div>
 
         <div className="space-y-1">
-          <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-white/40">
+          <p className="px-3 pb-1 text-xs font-semibold text-white/55">
             {u("Learn")}
           </p>
           {/* Static page in public/play, so a plain anchor instead of the localized Link */}
@@ -148,7 +149,7 @@ export function Sidebar({ className, onNavigate }: SidebarProps) {
         </div>
 
         <div className="space-y-1">
-          <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-white/40">
+          <p className="px-3 pb-1 text-xs font-semibold text-white/55">
             {u("Levels")}
           </p>
           {LEVEL_META.map((level, index) => {

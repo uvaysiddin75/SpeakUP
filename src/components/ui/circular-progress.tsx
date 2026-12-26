@@ -43,7 +43,7 @@ export function CircularProgress({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke={light ? "#ffffff" : "var(--primary)"}
+          stroke={light ? "var(--accent)" : "var(--primary)"}
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={circumference}

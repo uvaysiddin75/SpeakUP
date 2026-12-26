@@ -39,58 +39,17 @@
     "searchPlaceholder": "Search lessons, vocabulary, tests…"
   },
   "home": {
-    "heroTitle": "Learn English. Speak with Confidence.",
-    "heroSubtitle": "A full English learning app: interactive lessons, quizzes, vocabulary, speaking practice and personalized progress from A1 to C2.",
-    "startLearning": "Open the app",
-    "exploreCourses": "Explore Courses",
-    "openApp": "Enter SpeakUp",
-    "whyTitle": "Everything in one English app",
-    "whySubtitle": "Six skills, six CEFR levels, and a clear path from first words to fluent speech.",
-    "levelsTitle": "Choose your level",
-    "levelsSubtitle": "Structured courses mapped to the CEFR framework.",
+    "heroTitle": "Write and speak English without fear of mistakes",
+    "heroSubtitle": "SpeakUp explains English in Russian and Uzbek: 80 grammar lessons, reading, listening, speaking, and writing with your mistakes checked.",
+    "startLearning": "Start learning",
+    "exploreCourses": "See the lessons",
+    "whyTitle": "Six skills in one place",
+    "whySubtitle": "You train each skill on its own, and the same words and rules come back in all of them.",
+    "levelsTitle": "Start at your level",
+    "levelsSubtitle": "Each level opens when 60% of the one before is done.",
     "topics": "{count} topics",
-    "ctaTitle": "Ready to speak with confidence?",
-    "ctaSubtitle": "Open SpeakUp and continue your personalized English journey today.",
-    "heroAppLabel": "Your learning path",
-    "heroAppTitle": "From A1 to fluent speech",
-    "heroProgressLabel": "Overall progress",
-    "heroBadgeLessons": "Interactive lessons",
-    "heroBadgeSpeaking": "Speaking practice",
-    "heroBadgeProgress": "Live progress",
-    "heroFloatingStreak": "Current streak",
-    "heroFloatingWords": "Words learned",
-    "days": "days",
-    "pathGrammar": "Grammar & Vocabulary",
-    "pathGrammarValue": "Structured lessons",
-    "pathSkills": "Reading & Listening",
-    "pathSkillsValue": "Real comprehension",
-    "pathSpeaking": "Writing & Speaking",
-    "pathSpeakingValue": "Active practice",
-    "statLevelsShort": "Levels",
-    "statSkillsShort": "Skills",
-    "statRangeShort": "Range",
-    "stats": {
-      "lessons": "words with translation",
-      "levels": "CEFR levels",
-      "skills": "Core skills",
-      "path": "Full learning path"
-    },
-    "howTitle": "How SpeakUp works",
-    "howSubtitle": "A simple loop that turns daily practice into real English skills.",
-    "how": {
-      "choose": {
-        "title": "Pick your level",
-        "description": "Start at A1–C2 and follow a structured course path built for your stage."
-      },
-      "practice": {
-        "title": "Train all skills",
-        "description": "Practice grammar, vocabulary, reading, listening, writing and speaking in one place."
-      },
-      "grow": {
-        "title": "Track and grow",
-        "description": "See streaks, completed lessons and progress so you always know what to do next."
-      }
-    },
+    "ctaTitle": "The first lesson takes twenty minutes",
+    "ctaSubtitle": "A rule, exercises, a short text and a test.",
     "features": {
       "grammar": {
         "title": "Grammar",
@@ -110,7 +69,7 @@
       },
       "writing": {
         "title": "Writing",
-        "description": "Guided writing tasks you can save and revisit."
+        "description": "Emails, stories and opinions. The red pen shows your mistakes."
       },
       "speaking": {
         "title": "Speaking",
@@ -142,7 +101,10 @@
         "name": "Proficiency",
         "description": "Near-native mastery with precision, nuance, and stylistic control."
       }
-    }
+    },
+    "demoHint": "Find the mistake and tap it",
+    "demoNext": "Next sentence",
+    "demoWrong": "This word is correct. Look again."
   },
   "footer": {
     "privacy": "Privacy policy",
@@ -262,7 +224,9 @@
     "password": "Password (8 characters or more)",
     "newPassword": "New password (8 characters or more)",
     "code": "Code from the email",
-    "codeSent": "If the address is correct, a code was sent to {email}. Check spam too.",
+    "codeSent": "Code sent to {email}. If it is not in your inbox, look in Spam. Check that the address has no mistakes.",
+    "codeSentReset": "If {email} has an account, a code is on its way. Look in Spam too and check that the address has no mistakes.",
+    "changeEmail": "Change email",
     "login": "Sign in",
     "register": "Create account",
     "sendCode": "Send code",

@@ -33,10 +33,9 @@ type SkillHubProps = {
   title: string;
   subtitle: string;
   items: SkillHubItem[];
-  accent?: string;
 };
 
-export function SkillHub({ title, subtitle, items, accent }: SkillHubProps) {
+export function SkillHub({ title, subtitle, items }: SkillHubProps) {
   const u = useUi();
   const ux = useUxOptional();
   const [query, setQuery] = useState("");
@@ -140,10 +139,7 @@ export function SkillHub({ title, subtitle, items, accent }: SkillHubProps) {
         levelCode={levelComplete ?? ""}
       />
       <div
-        className="overflow-hidden rounded-3xl border border-border p-6 sm:p-8"
-        style={{
-          background: `linear-gradient(135deg, var(--hero-from), ${accent ?? "var(--hero-to)"})`,
-        }}
+        className="speakup-hero-panel overflow-hidden rounded-3xl p-6 sm:p-8"
       >
         <p className="text-sm font-medium text-white/80">{u("SpeakUp Skills")}</p>
         <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">

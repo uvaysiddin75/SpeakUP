@@ -28,7 +28,7 @@ export default async function TodayPage({
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-wrap items-end justify-between gap-4 rounded-3xl bg-gradient-to-br from-[var(--hero-from)] to-[var(--hero-to)] p-6 text-white md:p-8">
+      <header className="flex flex-wrap items-end justify-between gap-4 rounded-3xl speakup-hero-panel p-6 text-white md:p-8">
         <div>
           <p className="text-sm text-white/80">{t("day", { day: today.day })}</p>
           <h1 className="font-display text-3xl font-bold tracking-tight">
@@ -36,7 +36,7 @@ export default async function TodayPage({
           </h1>
         </div>
         <p className="flex items-center gap-2 text-lg font-semibold">
-          <Flame className="h-6 w-6 text-orange-300" aria-hidden />
+          <Flame className="h-6 w-6 text-accent" aria-hidden />
           {t("streak", { count: today.streak })}
         </p>
       </header>
