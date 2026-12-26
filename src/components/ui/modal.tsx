@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -49,7 +50,8 @@ export function Modal({ open, onClose, title, children, className }: ModalProps)
 
   if (!visible) return null;
 
-  return (
+  // In the body, because an animated parent would hold a fixed window inside itself.
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center"
       role="dialog"
@@ -82,6 +84,7 @@ export function Modal({ open, onClose, title, children, className }: ModalProps)
         </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

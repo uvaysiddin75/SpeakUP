@@ -1,67 +1,32 @@
+import type { Metadata } from "next";
+import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import { auth } from "@/auth";
-import { setRequestLocale } from "next-intl/server";
 import { ProfileClient } from "@/components/profile/profile-client";
-import {
-  getDashboardProgress,
-  type DashboardProgress,
-} from "@/services/progress-service";
+import { ProfileStats } from "@/components/profile/profile-stats";
+import { redirect } from "@/i18n/navigation";
+import { getProfile, getStudyStats } from "@/services/profile-service";
+import { getDashboardProgress } from "@/services/progress-service";
 
-function empty(): DashboardProgress {
-  return {
-    overallPercent: 0,
-    currentLevel: "A1",
-    lessonsCompleted: 0,
-    topicsCompleted: 0,
-    subtopicsCompleted: 0,
-    testsCompleted: 0,
-    testsPassed: 0,
-    averageScore: 0,
-    wordsLearned: 0,
-    learningTimeSec: 0,
-    currentStreak: 0,
-    longestStreak: 0,
-    skills: [
-      { key: "grammar", title: "Grammar", percent: 0, done: 0, total: 0 },
-      { key: "vocabulary", title: "Vocabulary", percent: 0, done: 0, total: 0 },
-      { key: "reading", title: "Reading", percent: 0, done: 0, total: 0 },
-      { key: "listening", title: "Listening", percent: 0, done: 0, total: 0 },
-      { key: "writing", title: "Writing", percent: 0, done: 0, total: 0 },
-      { key: "speaking", title: "Speaking", percent: 0, done: 0, total: 0 },
-    ],
-    levels: [],
-    categories: [],
-    recentActivity: [],
-    streakDays: [false, false, false, false, false, false, false],
-    continueHref: "/courses",
-    continueLabel: "Courses",
-  };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations({ locale: await getLocale(), namespace: "nav" });
+  return { title: t("profile") };
 }
 
-export default async function ProfilePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function ProfilePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-
   const session = await auth();
-  const userId = session?.user?.id;
-  let data = empty();
-  if (userId) {
-    try {
-      data = await getDashboardProgress(userId);
-    } catch {
-      data = empty();
-    }
-  }
+  if (!session?.user?.id) return redirect({ href: "/login", locale });
+  const userId = session.user.id;
 
+  const [profile, stats, data] = await Promise.all([
+    getProfile(userId),
+    getStudyStats(userId),
+    getDashboardProgress(userId),
+  ]);
   return (
-    <ProfileClient
-      data={data}
-      authenticated={!!userId}
-      userName={session?.user?.name ?? null}
-      email={session?.user?.email ?? null}
-    />
+    <ProfileClient profile={profile} email={session.user.email ?? null} level={data.currentLevel} streak={data.currentStreak}>
+      <ProfileStats data={data} stats={stats} />
+    </ProfileClient>
   );
 }

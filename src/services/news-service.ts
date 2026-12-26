@@ -38,6 +38,9 @@ const feedSchema = z.object({
 
 const ENTITIES: Record<string, string> = { apos: "'", amp: "&", lt: "<", gt: ">", quot: '"', nbsp: " ", ndash: "–", mdash: "—" };
 
+/** Children read this page too, so days of remembrance skip crimes against people. */
+const HARSH = /murder|killing of|strangl|\brape|sexual|massacre|suicide|execut|behead|tortur|serial killer|lynch|убийств|убил[аи]?\b|убит|изнасил|сексуал|резн[яёи]|самоубий|казн|пытк|массов\S+ расстрел/i;
+
 /** The feed sends small pieces of HTML; only their text is kept. */
 export function plainText(html: string) {
   return html
@@ -90,6 +93,7 @@ async function getFeed(language: FeedLanguage, day: Date): Promise<DailyNews | n
             ? []
             : [{ year: item.year, text: sentence(item.text), url: item.pages.map(toLink).find(isLink)?.url ?? null }],
         )
+        .filter((event) => !HARSH.test(event.text) && !HARSH.test(decodeURIComponent(event.url ?? "").replaceAll("_", " ")))
         .sort((a, b) => b.year - a.year)
         .slice(0, 6),
     };
