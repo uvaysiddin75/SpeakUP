@@ -7,6 +7,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { MARKETING_NAV, MORE_NAV } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import { Avatar } from "@/components/profile/avatar";
 import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { Logo } from "@/components/ui/logo";
@@ -53,7 +54,8 @@ export function Navbar() {
           {status === "authenticated" && session?.user ? (
             <>
               <Button asChild variant="ghost" size="sm">
-                <Link href="/dashboard" className="max-w-36">
+                <Link href="/dashboard" className="max-w-44">
+                  <Avatar src={session.user.image} name={session.user.name} className="h-7 w-7 text-[0.65rem]" />
                   <span className="truncate">{session.user.name || session.user.email}</span>
                 </Link>
               </Button>

@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import { Bell, Menu, Search, UserRound } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
+import { Avatar } from "@/components/profile/avatar";
 import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { Logo } from "@/components/ui/logo";
@@ -16,6 +18,7 @@ import { useUi } from "@/i18n/ui";
 export function AppTopBar() {
   const u = useUi();
   const router = useRouter();
+  const { data: session } = useSession();
   const search = (query: string) => {
     router.push(`/search?q=${encodeURIComponent(query.trim())}`);
     setSearchOpen(false);
@@ -76,7 +79,11 @@ export function AppTopBar() {
           <ThemeSwitcher className="hidden sm:inline-flex" />
           <Button asChild variant="outline" size="icon" className="rounded-full">
             <Link href="/profile" aria-label={t("profile")}>
-              <UserRound className="h-4 w-4" />
+              {session?.user ? (
+                <Avatar src={session.user.image} name={session.user.name} className="h-full w-full text-xs" />
+              ) : (
+                <UserRound className="h-4 w-4" />
+              )}
             </Link>
           </Button>
         </div>

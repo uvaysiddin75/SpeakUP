@@ -130,7 +130,8 @@ function skyline(ctx: CanvasRenderingContext2D, w: number, h: number, colour: st
   }
 }
 
-let skylineCache: { key: string; canvas: HTMLCanvasElement } | null = null;
+/** The city never moves, so it is drawn once for each size. */
+const skylines = new Map<string, HTMLCanvasElement>();
 
 /** A starry night over domes and minarets. */
 const night: Draw = (ctx, w, h, t) => {
@@ -183,18 +184,20 @@ const night: Draw = (ctx, w, h, t) => {
   }
   const scale = ctx.getTransform().a;
   const key = `${w}x${h}x${scale}`;
-  if (skylineCache?.key !== key) {
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.ceil(w * scale);
-    canvas.height = Math.ceil(h * scale);
-    const layer = canvas.getContext("2d");
+  let city = skylines.get(key);
+  if (!city) {
+    city = document.createElement("canvas");
+    city.width = Math.ceil(w * scale);
+    city.height = Math.ceil(h * scale);
+    const layer = city.getContext("2d");
     if (layer) {
       layer.scale(scale, scale);
       skyline(layer, w, h, "#0b0a1f");
     }
-    skylineCache = { key, canvas };
+    if (skylines.size > 4) skylines.clear();
+    skylines.set(key, city);
   }
-  ctx.drawImage(skylineCache.canvas, 0, 0, w, h);
+  ctx.drawImage(city, 0, 0, w, h);
 };
 
 const ATLAS = ["#7b2a7f", "#ff9c55", "#f7efe2", "#0f766e", "#cf2744", "#f2c14e"];
