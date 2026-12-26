@@ -930,15 +930,35 @@ a:hover > .card-hover,
   --primary-hover: #b1d8fa;
   --ring: #8cc4f5;
 }
-[data-subject="web"] {
+[data-subject="html"] {
   --primary: #a8480c;
   --primary-hover: #873808;
   --ring: #a8480c;
 }
-.dark [data-subject="web"] {
+.dark [data-subject="html"] {
   --primary: #ffb27a;
   --primary-hover: #ffc89f;
   --ring: #ffb27a;
+}
+[data-subject="css"] {
+  --primary: #5b3fb0;
+  --primary-hover: #48308f;
+  --ring: #5b3fb0;
+}
+.dark [data-subject="css"] {
+  --primary: #c0adff;
+  --primary-hover: #d5c8ff;
+  --ring: #c0adff;
+}
+[data-subject="js"] {
+  --primary: #7a5c00;
+  --primary-hover: #5f4700;
+  --ring: #7a5c00;
+}
+.dark [data-subject="js"] {
+  --primary: #f2d15c;
+  --primary-hover: #f8e08c;
+  --ring: #f2d15c;
 }
 [data-subject="math"] {
   --primary: #3f6f22;

@@ -4,7 +4,7 @@ import { GitTerminal } from "@/components/study/git-terminal";
 import { ShopTables } from "@/components/study/shop-tables";
 import { SqlExample } from "@/components/study/sql";
 import { PythonExample } from "@/components/study/python-example";
-import { PagePreview } from "@/components/study/page-preview";
+import { PageExample } from "@/components/study/page-example";
 import { Widget } from "@/components/study/widgets";
 
 /** The teaching part of a lesson. `code` in backticks inside a text is shown as code. */
@@ -32,11 +32,13 @@ export function Blocks({ blocks, locale, language }: { blocks: readonly Block[];
         if ("terminal" in block) return <GitTerminal key={index} setup={block.terminal} />;
         if (language === "sql") return <SqlExample key={index} code={block.code} />;
         if (language === "python") return <PythonExample key={index} code={block.code} />;
+        if (language === "page" || language === "js") {
+          return <PageExample key={index} code={block.code} language={language} />;
+        }
         return (
-          <div key={index} className="space-y-3">
-            <pre className="code-surface overflow-x-auto rounded-xl p-4">{highlight(block.code, language ?? "page")}</pre>
-            {language === "page" ? <PagePreview html={block.code} /> : null}
-          </div>
+          <pre key={index} className="code-surface overflow-x-auto rounded-xl p-4">
+            {highlight(block.code, language ?? "page")}
+          </pre>
         );
       })}
     </div>

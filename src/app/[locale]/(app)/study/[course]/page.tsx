@@ -6,7 +6,7 @@ import { SubjectMark } from "@/components/study/subject-mark";
 import { Button } from "@/components/ui/button";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { findCourse, lessonsOf, say } from "@/data/study";
-import { Link } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { countDone, getStudyDone } from "@/services/study-service";
 
 type Props = { params: Promise<{ locale: string; course: string }> };
@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function CoursePage({ params }: Props) {
   const { locale, course: slug } = await params;
   setRequestLocale(locale);
+  if (slug === "web") redirect({ href: "/study/html", locale });
   const course = findCourse(slug);
   if (!course) notFound();
 

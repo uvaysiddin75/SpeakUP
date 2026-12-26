@@ -20,7 +20,6 @@ export type DailyNews = {
   day: string;
   stories: Story[];
   events: DayEvent[];
-  popular: NewsLink[];
 };
 
 const pageSchema = z.object({
@@ -35,7 +34,6 @@ const feedSchema = z.object({
   onthisday: z
     .array(z.object({ text: z.string(), year: z.number().optional(), pages: z.array(pageSchema).default([]) }))
     .default([]),
-  mostread: z.object({ articles: z.array(pageSchema).default([]) }).optional(),
 });
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', nbsp: " ", ndash: "–", mdash: "—" };
@@ -50,6 +48,14 @@ export function plainText(html: string) {
     .replace(/\s+/g, " ")
     .replace(/ ([.,;:!?])/g, "$1")
     .trim();
+}
+
+/** "(pictured)" points at a photo that we don't show. */
+function sentence(html: string) {
+  const text = plainText(html)
+    .replace(/\s*\((?:[^()]*\b)?(?:pictured|shown)\b[^()]*\)/gi, "")
+    .replace(/\s*\(на илл[^()]*\)/gi, "");
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 function toLink(page: z.infer<typeof pageSchema>): NewsLink | null {
@@ -76,17 +82,16 @@ async function getFeed(language: FeedLanguage, day: Date): Promise<DailyNews | n
       language,
       day: date,
       stories: feed.news
-        .map((item) => ({ text: plainText(item.story), links: item.links.map(toLink).filter(isLink).slice(0, 3) }))
+        .map((item) => ({ text: sentence(item.story), links: item.links.map(toLink).filter(isLink).slice(0, 3) }))
         .filter((item) => item.text),
       events: feed.onthisday
         .flatMap((item) =>
           item.year === undefined
             ? []
-            : [{ year: item.year, text: plainText(item.text), url: item.pages.map(toLink).find(isLink)?.url ?? null }],
+            : [{ year: item.year, text: sentence(item.text), url: item.pages.map(toLink).find(isLink)?.url ?? null }],
         )
         .sort((a, b) => b.year - a.year)
         .slice(0, 6),
-      popular: (feed.mostread?.articles ?? []).map(toLink).filter(isLink).slice(0, 8),
     };
   } catch (error) {
     console.error(`news ${language} ${date}:`, error instanceof Error ? error.message : "failed");

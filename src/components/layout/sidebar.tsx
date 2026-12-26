@@ -50,8 +50,10 @@ const icons: Record<string, LucideIcon> = {
 
 /** Titles are repeated here so that the lessons themselves don't end up in the browser bundle. */
 const SUBJECTS = [
+  { slug: "html", title: ["HTML", "HTML", "HTML"] },
+  { slug: "css", title: ["CSS", "CSS", "CSS"] },
+  { slug: "js", title: ["JavaScript", "JavaScript", "JavaScript"] },
   { slug: "python", title: ["Python", "Python", "Python"] },
-  { slug: "web", title: ["Websites", "Сайты", "Saytlar"] },
   { slug: "sql", title: ["Databases", "Базы данных", "Ma’lumotlar bazasi"] },
   { slug: "git", title: ["Git", "Git", "Git"] },
   { slug: "math", title: ["Mathematics", "Математика", "Matematika"] },

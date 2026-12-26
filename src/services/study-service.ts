@@ -1,5 +1,5 @@
 import type { Course, Lesson } from "@/data/study";
-import { lessonsOf } from "@/data/study";
+import { lessonsOf, movedLesson } from "@/data/study";
 import { prisma } from "@/lib/prisma";
 import { recordMeaningfulActivity } from "@/services/progress-service";
 
@@ -14,7 +14,7 @@ export async function getStudyDone(userId: string): Promise<Set<string>> {
   return new Set(
     rows.flatMap(({ meta }) => {
       const key = meta && typeof meta === "object" && !Array.isArray(meta) ? meta.lesson : null;
-      return typeof key === "string" ? [key] : [];
+      return typeof key === "string" ? [movedLesson(key) ?? key] : [];
     }),
   );
 }

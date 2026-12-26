@@ -26,7 +26,6 @@ const T = {
     "Yangilikni o‘qing, tinglang va ovoz chiqarib takrorlang.",
   ],
   events: ["On this day", "В этот день", "Shu kunda"],
-  popular: ["What people read about today", "О чём читают сегодня", "Bugun nimalar o‘qilmoqda"],
   russian: [
     "",
     "",
@@ -137,22 +136,6 @@ export default async function NewsPage({ params }: { params: Promise<{ locale: s
                     </div>
                   ))}
                 </dl>
-              </section>
-            ) : null}
-
-            {news.popular.length ? (
-              <section>
-                <h2 className="font-display text-2xl font-bold">{t(T.popular)}</h2>
-                <ul className="mt-6 grid gap-x-12 gap-y-4 sm:grid-cols-2" lang={news.language}>
-                  {news.popular.map((page) => (
-                    <li key={page.url}>
-                      <a href={page.url} target="_blank" rel="noreferrer" className="font-semibold text-primary hover:underline">
-                        {page.title}
-                      </a>
-                      {page.about ? <p className="text-sm text-muted-foreground">{page.about}</p> : null}
-                    </li>
-                  ))}
-                </ul>
               </section>
             ) : null}
 

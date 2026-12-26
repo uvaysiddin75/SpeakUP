@@ -23,6 +23,8 @@ export type Check =
   | { kind: "python"; q: Text; start: string; tests: readonly (readonly [string, string])[]; hint: Text; solution: string }
   /** HTML page: each test is a JavaScript expression that must be true inside the page. */
   | { kind: "page"; q: Text; start: string; tests: readonly (readonly [test: string, says: Text])[]; hint: Text; solution: string }
+  /** JavaScript: the tests are expressions that see the learner's names, `logs` (printed lines) and `source`. */
+  | { kind: "js"; q: Text; start: string; tests: readonly (readonly [test: string, says: Text])[]; hint: Text; solution: string }
   /** SQL: the result is compared with the solution's. `after` looks at the tables after a change. */
   | { kind: "sql"; q: Text; start: string; solution: string; hint: Text; ordered?: boolean; after?: string }
   /** A terminal with git. `setup` has already been typed. */
@@ -51,5 +53,5 @@ export type GitGoal =
 
 export type Lesson = { slug: string; title: Text; goal: Text; blocks: readonly Block[]; checks: readonly Check[] };
 export type Unit = { title: Text; lessons: readonly Lesson[] };
-export type CourseLanguage = "python" | "page" | "sql" | "shell";
+export type CourseLanguage = "python" | "page" | "js" | "sql" | "shell";
 export type Course = { slug: string; language?: CourseLanguage; title: Text; description: Text; units: readonly Unit[] };
