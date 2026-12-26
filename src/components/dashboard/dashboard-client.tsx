@@ -21,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { CircularProgress } from "@/components/ui/circular-progress";
 import type { DashboardProgress } from "@/services/progress-service";
 import { cn } from "@/lib/utils";
+import type { ReactNode } from "react";
 import { useLocale } from "next-intl";
 import { translateActivity, useUi } from "@/i18n/ui";
 import { formatDateTime, formatLearningTime } from "@/lib/format";
@@ -54,10 +55,16 @@ export function DashboardClient({
   data,
   authenticated,
   userName,
+  subjects,
+  placement,
 }: {
   data: DashboardProgress;
   authenticated: boolean;
   userName: string | null;
+  /** The list of subjects, rendered on the server. */
+  subjects?: ReactNode;
+  /** An invitation to the placement test, until it has been taken. */
+  placement?: ReactNode;
 }) {
   const u = useUi();
   const locale = useLocale();
@@ -74,7 +81,7 @@ export function DashboardClient({
               {u(greeting())}, {name}
             </p>
             <h1 className="mt-1.5 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-              {u("Your English App")}
+              {u("Your learning")}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
               {authenticated
@@ -99,6 +106,8 @@ export function DashboardClient({
             </CardContent>
           </Card>
         ) : null}
+
+        {placement}
 
         <Reveal animation="scale-in">
           <Card className="overflow-hidden border-2 border-primary/40">
@@ -145,6 +154,8 @@ export function DashboardClient({
             </Card>
           ))}
         </div>
+
+        {subjects}
 
         <Reveal>
           <div>

@@ -8,7 +8,7 @@ import { WRITING_TASKS, WRITING_TYPES, type WritingType } from "@/data/writing";
 import { Link } from "@/i18n/navigation";
 import { translateUi } from "@/i18n/ui";
 import { cn } from "@/lib/utils";
-import { getLevelAccess, LEVEL_UNLOCK_PERCENT } from "@/services/level-access";
+import { getLevelAccess, getOwnLevel, LEVEL_UNLOCK_PERCENT } from "@/services/level-access";
 import { getSavedWriting, type SavedWriting } from "@/services/writing-service";
 
 type Item = { slug: string; title: string; note: string };
@@ -55,9 +55,10 @@ export default async function WritingTypePage({
     }),
   ) as Record<WritingType, [number, number]>;
 
-  const open = levels.filter((level) => access[level]?.open);
+  const own = await getOwnLevel(session?.user?.id, access);
+  const open = [own, ...levels.filter((level) => level !== own && access[level]?.open)];
   const { level: wanted } = await searchParams;
-  // Without a choice: the first open level that still has something to write.
+  // Without a choice: the learner's level, then the first open one that still has something to write.
   const level =
     levels.find((item) => item === wanted) ??
     open.find((item) => itemsOf(type, item).some((task) => !(task.slug in saved))) ??

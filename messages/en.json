@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "SpeakUp — Learn English. Speak with Confidence.",
-    "description": "Improve your English with interactive lessons, quizzes, vocabulary practice and personalized progress."
+    "title": "SpeakUp: English, programming and maths",
+    "description": "Short lessons in Uzbek, Russian and English: English from A1 to C2, Python, websites, maths and cybersecurity."
   },
   "common": {
     "appName": "SpeakUp",
@@ -36,20 +36,22 @@
     "logout": "Logout",
     "admin": "Admin",
     "search": "Search",
-    "searchPlaceholder": "Search lessons, vocabulary, tests…"
+    "searchPlaceholder": "Search lessons, vocabulary, tests…",
+    "subjects": "Subjects",
+    "placement": "Level test",
+    "english": "English"
   },
   "home": {
-    "heroTitle": "Write and speak English without fear of mistakes",
-    "heroSubtitle": "SpeakUp explains English in Russian and Uzbek: {count} grammar lessons, reading, listening, speaking, and writing with your mistakes checked.",
+    "heroTitle": "English, code and maths, explained in your language",
+    "heroSubtitle": "Short lessons in Uzbek, Russian and English. You answer, write or run your code, and see at once what is right.",
     "startLearning": "Start learning",
-    "exploreCourses": "See the lessons",
-    "whyTitle": "Six skills in one place",
+    "whyTitle": "English: six skills",
     "whySubtitle": "You train each skill on its own, and the same words and rules come back in all of them.",
-    "levelsTitle": "Start at your level",
-    "levelsSubtitle": "Each level opens when 60% of the one before is done.",
+    "levelsTitle": "Start from your own step",
+    "levelsSubtitle": "The placement test takes about ten minutes and opens the levels that you already know.",
     "lessons": "{count} grammar lessons",
     "ctaTitle": "The first lesson takes twenty minutes",
-    "ctaSubtitle": "A rule, exercises, a short text and a test.",
+    "ctaSubtitle": "An explanation, examples and tasks. No card, no ads.",
     "features": {
       "grammar": {
         "title": "Grammar",
@@ -104,16 +106,22 @@
     },
     "demoHint": "Find the mistake and tap it",
     "demoNext": "Next sentence",
-    "demoWrong": "This word is correct. Look again."
+    "demoWrong": "This word is correct. Look again.",
+    "findLevel": "Find my level",
+    "seeSubjects": "All subjects",
+    "demoTitle": "Try it here",
+    "demoMath": "Move the sliders and watch the curve.",
+    "subjectsTitle": "Five subjects, one account",
+    "subjectsSubtitle": "Start anywhere. Lessons are short, and each one ends with tasks that are checked at once."
   },
   "footer": {
     "privacy": "Privacy policy",
-    "tagline": "Learn English. Speak with Confidence.",
+    "tagline": "English, programming and maths.",
     "product": "Product",
     "learn": "Learn",
     "account": "Account",
     "rights": "© {year} SpeakUp. All rights reserved.",
-    "note": "Interface language does not change lesson content — you always study English."
+    "note": "The lessons are explained in the language that you choose for the site."
   },
   "pages": {
     "courses": {
@@ -330,5 +338,111 @@
     "wordList": "Words from the text",
     "wrongLabel": "Wrong",
     "rightLabel": "Right"
+  },
+  "study": {
+    "title": "Subjects",
+    "subtitle": "Choose what to learn today. Every subject is open from the first lesson, and your progress is saved.",
+    "english": "English",
+    "englishText": "Grammar, words, reading, listening, writing and speaking from A1 to C2.",
+    "lessonCount": "{count, plural, one {# lesson} other {# lessons}}",
+    "doneOf": "{done} of {total} lessons done",
+    "lessonOf": "Lesson {number} of {total}",
+    "done": "Done",
+    "begin": "Start the first lesson",
+    "continue": "Continue",
+    "code": "Code",
+    "run": "Run",
+    "running": "Running…",
+    "reset": "Back to the original",
+    "stdin": "What the user types (one answer per line)",
+    "loadingPython": "Python is loading. The first time takes a few seconds.",
+    "pythonFailed": "Python didn't load. Check the internet and press the button again.",
+    "timeout": "The program ran longer than 8 seconds, so it was stopped. Is there an endless loop?",
+    "output": "Result",
+    "noOutput": "(the program printed nothing)",
+    "line": "Line {line}",
+    "checks": "Check yourself",
+    "solved": "{done} of {total} right",
+    "check": "Check",
+    "checkCode": "Check the code",
+    "yourAnswer": "Your answer",
+    "tryAgain": "Not yet. Think again and try another answer.",
+    "notNumber": "Write a number: 12, 0.5 or 3/4.",
+    "showWhy": "Show the solution",
+    "hint": "Hint",
+    "solution": "Insert the solution",
+    "codeRight": "The program is right: it passed all the checks ({count}).",
+    "given": "The program was given",
+    "expected": "It should print",
+    "got": "It printed",
+    "passed": "Done",
+    "notYet": "Not yet",
+    "preview": "Your page",
+    "lessonDone": "The lesson is done!",
+    "lessonSaved": "Your progress is saved.",
+    "saving": "Saving…",
+    "saveFailed": "The progress wasn't saved. Check the internet.",
+    "saveAgain": "Save again",
+    "nextLesson": "Next: {title}",
+    "toCourse": "To the list of lessons",
+    "graph": "Graph",
+    "errors": {
+      "SyntaxError": "Python can't read this line. Look for a missing bracket, quote or colon.",
+      "IndentationError": "The spaces at the beginning of the line are wrong. Inside if, for and def there must be four.",
+      "NameError": "Python doesn't know this name. Is there a typo, or are the quotes missing?",
+      "TypeError": "These things don't go together, for example a text and a number. Try int() or str().",
+      "ValueError": "The value doesn't fit: a text that isn't a number can't become one.",
+      "ZeroDivisionError": "You can't divide by zero.",
+      "IndexError": "There is no element with this number. Counting starts from 0.",
+      "KeyError": "There is no such key in the dictionary.",
+      "AttributeError": "This thing has no such command. Check the name after the dot.",
+      "EOFError": "The program asked for one more line, but there was nothing left. Write the answers in the box under the code.",
+      "RecursionError": "The function calls itself without end. It needs a case where it stops."
+    },
+    "password": {
+      "label": "Try a password (not your real one!)",
+      "private": "Nothing is sent anywhere: the calculation is made in your browser.",
+      "time": "A program would guess it in: {time}",
+      "units": {
+        "instant": "less than a second",
+        "seconds": "{count, plural, one {# second} other {# seconds}}",
+        "minutes": "{count, plural, one {# minute} other {# minutes}}",
+        "hours": "{count, plural, one {# hour} other {# hours}}",
+        "days": "{count, plural, one {# day} other {# days}}",
+        "years": "{count, plural, one {# year} other {# years}}",
+        "forever": "more than a million years"
+      },
+      "problems": {
+        "common": "There is a word in it that programs try first.",
+        "short": "It is short: take at least 12 characters.",
+        "digits": "Only digits are guessed very quickly.",
+        "repeat": "The same character is repeated.",
+        "year": "Years and birthdays are tried early on."
+      }
+    },
+    "caesar": {
+      "text": "Your message (Latin letters)",
+      "shift": "key"
+    }
+  },
+  "placement": {
+    "title": "Find your level",
+    "intro": "Up to 36 questions, about ten minutes. The test goes up step by step and stops where it becomes difficult. The levels up to yours will open at once.",
+    "rule1": "Don't guess: if you don't know, press \"I don't know\".",
+    "rule2": "No dictionary and no translator: the result is only for you.",
+    "rule3": "You can take the test again at any time. The best result counts.",
+    "start": "Start the test",
+    "loading": "One moment…",
+    "part": "Step {level}",
+    "question": "Question {number} of {total}",
+    "dontKnow": "I don't know",
+    "resultTitle": "Your level is {level}",
+    "resultText": "You answered {right} questions of {asked}. Begin with {level}: you know what comes before it, and this is where new things begin.",
+    "go": "Open {level}",
+    "retake": "Take it again",
+    "honest": "The test checks grammar, words and short texts. It doesn't replace an official exam, and it doesn't check speaking.",
+    "failed": "The answers didn't get through. Check the internet and try again.",
+    "again": "Try again",
+    "banner": "Already know some English? Take the test, and the right level will open."
   }
 }

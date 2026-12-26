@@ -21,7 +21,7 @@ export function PenDemo() {
   const solved = picked === item.wrong;
 
   return (
-    <div className="paper w-full rounded-lg border-2 border-border shadow-[0_6px_0_0_var(--hero-from)]" style={{ "--line": "3.5rem" } as CSSProperties}>
+    <div className="paper w-full rounded-2xl border border-border" style={{ "--line": "3.5rem" } as CSSProperties}>
       <p className="text-base font-medium leading-[var(--line)] text-muted-foreground">{t("demoHint")}</p>
       <p lang="en" className="flex min-h-28 flex-wrap items-end gap-x-2.5 text-2xl font-medium text-foreground sm:text-3xl">
         {item.words.map((word, i) =>

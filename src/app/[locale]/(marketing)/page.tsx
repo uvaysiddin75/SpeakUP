@@ -3,6 +3,7 @@ import { CtaSection } from "@/components/home/cta-section";
 import { FeaturesSection } from "@/components/home/features-section";
 import { HeroSection } from "@/components/home/hero-section";
 import { LevelsSection } from "@/components/home/levels-section";
+import { SubjectsSection } from "@/components/home/subjects-section";
 
 export default async function HomePage({
   params,
@@ -15,8 +16,9 @@ export default async function HomePage({
   return (
     <>
       <HeroSection />
-      <FeaturesSection />
+      <SubjectsSection />
       <LevelsSection />
+      <FeaturesSection />
       <CtaSection />
     </>
   );

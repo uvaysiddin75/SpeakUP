@@ -70,7 +70,7 @@ export function ThemeSwitcher({
           key={id}
           type="button"
           size="icon"
-          variant={theme === id ? "secondary" : "ghost"}
+          variant={theme === id ? "primary" : "ghost"}
           className="h-8 w-8"
           aria-label={t(id)}
           aria-pressed={theme === id}
