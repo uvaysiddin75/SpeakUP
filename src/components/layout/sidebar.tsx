@@ -49,6 +49,8 @@ const icons: Record<string, LucideIcon> = {
 const SUBJECTS = [
   { slug: "python", title: ["Python", "Python", "Python"] },
   { slug: "web", title: ["Websites", "Сайты", "Saytlar"] },
+  { slug: "sql", title: ["Databases", "Базы данных", "Ma’lumotlar bazasi"] },
+  { slug: "git", title: ["Git", "Git", "Git"] },
   { slug: "math", title: ["Mathematics", "Математика", "Matematika"] },
   { slug: "security", title: ["Cybersecurity", "Кибербезопасность", "Kiberxavfsizlik"] },
 ] as const;

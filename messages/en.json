@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "SpeakUp: English, programming and maths",
-    "description": "Short lessons in Uzbek, Russian and English: English from A1 to C2, Python, websites, maths and cybersecurity."
+    "description": "Short lessons in Uzbek, Russian and English: English from A1 to C2, Python, websites, databases, Git, maths and cybersecurity."
   },
   "common": {
     "appName": "SpeakUp",
@@ -111,7 +111,7 @@
     "seeSubjects": "All subjects",
     "demoTitle": "Try it here",
     "demoMath": "Move the sliders and watch the curve.",
-    "subjectsTitle": "Five subjects, one account",
+    "subjectsTitle": "Seven subjects, one account",
     "subjectsSubtitle": "Start anywhere. Lessons are short, and each one ends with tasks that are checked at once."
   },
   "footer": {
@@ -423,6 +423,34 @@
     "caesar": {
       "text": "Your message (Latin letters)",
       "shift": "key"
+    },
+    "sql": {
+      "tables": "The tables of the bookshop",
+      "loading": "The database is loading. The first time takes a few seconds.",
+      "failed": "The database didn't load. Check the internet and press the button again.",
+      "check": "Check the query",
+      "rows": "{count, plural, one {# row} other {# rows}}",
+      "changed": "Done. Rows changed: {count}",
+      "nothing": "Done. There is nothing to show.",
+      "right": "Right! The query also worked on other data.",
+      "wrong": "Not yet: the result is different.",
+      "chance": "It fits these tables, but not other ones. The query must work for any data, so don't write the answer in by hand.",
+      "errors": {
+        "noTable": "There is no such table. The tables are books, customers and orders.",
+        "noColumn": "There is no such column. Check the name, and put a text in single quotes.",
+        "syntax": "The database can't read the query. Look for a missing comma, bracket or word near the place that is named.",
+        "ambiguous": "Two tables have a column with this name. Say which one you mean: books.id",
+        "aggregate": "COUNT, SUM and AVG can't stand in WHERE. Use HAVING after GROUP BY.",
+        "unique": "Such a value is already there, and it may not be repeated.",
+        "foreign": "This row points to one that doesn't exist, or others still point to it.",
+        "notNull": "This column may not be empty."
+      }
+    },
+    "git": {
+      "empty": "Type a command and press Enter. ↑ brings the last one back.",
+      "command": "Command",
+      "goals": "What must be done",
+      "restart": "Start again"
     }
   },
   "placement": {

@@ -2,6 +2,7 @@ import type { Course } from "./types";
 
 export const PYTHON: Course = {
   slug: "python",
+  language: "python",
   title: ["Python", "Python", "Python"],
   description: [
     "From the first line to your own small programs. The code runs right on the page.",

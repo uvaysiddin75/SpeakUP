@@ -36,8 +36,39 @@ def __run(code, stdin, show):
     return [out.getvalue(), error, kind, line]
 `;
 
+// Every script gets a new database in memory (SQLite is a part of Python).
+// The answer is the table of the last query.
+const SQL_RUNNER = `
+import json, sqlite3
+def __sql(setup, code):
+    db = sqlite3.connect(":memory:", isolation_level=None)
+    result = {"columns": None, "rows": [], "changed": 0, "error": None}
+    try:
+        db.executescript(setup)
+        db.execute("PRAGMA foreign_keys = ON")
+        before = db.total_changes
+        part = ""
+        pieces = code.split(";")
+        for i, piece in enumerate(pieces):
+            part += piece + ";"
+            # An unfinished last piece is run too, so that the learner sees the error.
+            if not sqlite3.complete_statement(part) and i < len(pieces) - 1: continue
+            cursor = db.execute(part)
+            part = ""
+            if cursor.description:
+                result["columns"] = [c[0] for c in cursor.description]
+                result["rows"] = [[v if v is None or isinstance(v, (int, float, str)) else str(v) for v in r] for r in cursor.fetchmany(300)]
+        result["changed"] = db.total_changes - before
+    except sqlite3.Error as e:
+        result.update(columns=None, rows=[], error=str(e))
+    finally:
+        db.close()
+    return json.dumps(result)
+`;
+
 const ready = loadPyodide({ indexURL: "/pyodide/" }).then((py) => {
   py.runPython(RUNNER);
+  py.runPython(SQL_RUNNER);
   self.postMessage({ type: "ready" });
   return py;
 });
@@ -45,8 +76,15 @@ ready.catch((error) => self.postMessage({ type: "failed", message: String(error)
 
 self.onmessage = async ({ data }) => {
   const py = await ready;
-  const run = py.globals.get("__run");
   self.postMessage({ type: "started", id: data.id });
+  if (data.scripts) {
+    const sql = py.globals.get("__sql");
+    const results = data.scripts.map(([setup, code]) => JSON.parse(sql(setup, code)));
+    sql.destroy();
+    self.postMessage({ type: "done", id: data.id, results });
+    return;
+  }
+  const run = py.globals.get("__run");
   const results = data.inputs.map((stdin) => {
     const proxy = run(data.code, stdin, data.show);
     const [output, error, kind, line] = proxy.toJs();

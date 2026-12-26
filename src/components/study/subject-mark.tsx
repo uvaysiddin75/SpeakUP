@@ -20,6 +20,20 @@ const DRAWINGS: Record<string, React.ReactNode> = {
       <path d="M20 24l-4 4 4 4M28 24l4 4-4 4" />
     </>
   ),
+  sql: (
+    <>
+      <path d="M10 13c0-3 6-5 14-5s14 2 14 5-6 5-14 5-14-2-14-5z" />
+      <path d="M10 13v22c0 3 6 5 14 5s14-2 14-5V13M10 24c0 3 6 5 14 5s14-2 14-5" />
+    </>
+  ),
+  git: (
+    <>
+      <path d="M15 14v20M15 28c0-8 18-4 18-10" />
+      <circle cx="15" cy="10.5" r="3.5" />
+      <circle cx="15" cy="37.5" r="3.5" />
+      <circle cx="33" cy="14.5" r="3.5" />
+    </>
+  ),
   math: (
     <>
       <path d="M10 8v30h30" />

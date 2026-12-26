@@ -6,11 +6,14 @@ import { useTranslations } from "next-intl";
 import { useUxOptional } from "@/components/providers/ux-provider";
 import { CodeEditor } from "@/components/study/code-editor";
 import { ProgramError, ProgramOutput, usePython } from "@/components/study/python-output";
+import { GitTerminal, type PageGoal } from "@/components/study/git-terminal";
+import { sameTable, SqlAnswer, SqlStatus, useSql } from "@/components/study/sql";
 import { PagePreview, type PageTest } from "@/components/study/page-preview";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { readNumber } from "@/lib/read-number";
-import { sameOutput, type PythonResult } from "@/lib/python-runtime";
+import { OTHER_SHOP_SQL, SHOP_SQL } from "@/data/study/shop";
+import { sameOutput, type PythonResult, type SqlResult } from "@/lib/python-runtime";
 import { cn } from "@/lib/utils";
 
 /** The lesson's questions in the learner's language, prepared on the server. */
@@ -18,7 +21,9 @@ export type PageCheck =
   | { kind: "choice"; q: string; options: { text: string; right: boolean }[]; why: string }
   | { kind: "number"; q: string; answer: number; why: string }
   | { kind: "python"; q: string; start: string; tests: [string, string][]; hint: string; solution: string }
-  | { kind: "page"; q: string; start: string; tests: PageTest[]; hint: string; solution: string };
+  | { kind: "page"; q: string; start: string; tests: PageTest[]; hint: string; solution: string }
+  | { kind: "sql"; q: string; start: string; solution: string; hint: string; ordered?: boolean; after?: string }
+  | { kind: "git"; q: string; setup: readonly string[]; goals: PageGoal[]; hint: string; solution: readonly string[] };
 
 type CheckProps<K extends PageCheck["kind"]> = {
   check: Extract<PageCheck, { kind: K }>;
@@ -99,6 +104,8 @@ export function StudyChecks({
               {check.kind === "number" ? <NumberAnswer check={check} {...props} /> : null}
               {check.kind === "python" ? <PythonTask check={check} {...props} /> : null}
               {check.kind === "page" ? <PageTask check={check} {...props} /> : null}
+              {check.kind === "sql" ? <SqlTask check={check} {...props} /> : null}
+              {check.kind === "git" ? <GitTerminal {...check} onSolved={props.onSolved} /> : null}
             </li>
           );
         })}
@@ -390,6 +397,57 @@ function PageTask({ check, storageKey, onSolved }: CheckProps<"page">) {
             </li>
           ))}
         </ul>
+      ) : null}
+    </div>
+  );
+}
+
+function SqlTask({ check, storageKey, onSolved }: CheckProps<"sql">) {
+  const t = useTranslations("study");
+  const [code, setCode] = useDraft(storageKey, check.start);
+  const [tries, setTries] = useState(0);
+  const [answer, setAnswer] = useState<{ right: boolean; result: SqlResult; wanted: SqlResult; chance: boolean } | null>(null);
+  const sql = useSql();
+
+  const submit = async () => {
+    setAnswer(null);
+    // For a change in the tables we look at what is in them afterwards.
+    const tail = check.after ? `;\n${check.after}` : "";
+    const databases = [SHOP_SQL, OTHER_SHOP_SQL];
+    const results = await sql.run(databases.flatMap((setup) => [[setup, code + tail] as const, [setup, check.solution + tail] as const]));
+    if (!results) return;
+    const [result, wanted, other, otherWanted] = results as [SqlResult, SqlResult, SqlResult, SqlResult];
+    const here = sameTable(result, wanted, Boolean(check.ordered));
+    const right = here && sameTable(other, otherWanted, Boolean(check.ordered));
+    setAnswer({ right, result, wanted, chance: here && !right });
+    if (right) onSolved();
+    else setTries((n) => n + 1);
+  };
+
+  return (
+    <div className="space-y-3">
+      <CodeEditor value={code} onChange={setCode} language="sql" label={t("code")} onRun={submit} />
+      <div className="flex flex-wrap items-center gap-2">
+        <Button size="sm" onClick={submit} disabled={sql.busy || !code.trim()}>
+          <Play className="h-4 w-4" aria-hidden />
+          {sql.busy ? t("running") : t("sql.check")}
+        </Button>
+        <Help hint={check.hint} solution={check.solution} tries={tries} onSolution={setCode} />
+      </div>
+      <SqlStatus state={sql} />
+      {answer ? (
+        <div className="space-y-3">
+          <Verdict right={answer.right}>
+            {t(answer.right ? "sql.right" : answer.chance ? "sql.chance" : "sql.wrong")}
+          </Verdict>
+          <SqlAnswer result={answer.result} />
+          {!answer.right && !answer.chance && !answer.result.error ? (
+            <div>
+              <p className="mb-1.5 text-sm font-medium">{t("expected")}</p>
+              <SqlAnswer result={answer.wanted} />
+            </div>
+          ) : null}
+        </div>
       ) : null}
     </div>
   );
