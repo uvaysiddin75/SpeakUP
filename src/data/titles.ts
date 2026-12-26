@@ -276,6 +276,30 @@ Teach us something|Научите нас чему-нибудь|Bizga biror narsa
 React to a news story|Прокомментируйте новость|Yangilikka munosabat bildiring
 How is it made?|Как это делают?|Bu qanday tayyorlanadi?
 The story behind it|История за этим|Buning ortidagi hikoya
+The forger who wanted to be caught|Фальсификатор, который хотел попасться|Qo‘lga tushishni istagan soxtakor
+Too many jams|Слишком много варенья|Haddan ortiq murabbo
+The sea that went away|Море, которое ушло|Ketib qolgan dengiz
+In defence of gossip|В защиту сплетен|G‘iybat himoyasida
+A memory without a door|Память без двери|Eshiksiz xotira
+Who invented Saturday?|Кто придумал субботу?|Shanbani kim o‘ylab topgan?
+How to translate a joke|Как перевести шутку|Hazilni qanday tarjima qilish mumkin
+The last speaker|Последняя носительница языка|Tilning oxirgi egasi
+A debate: will robots take our jobs?|Дебаты: отнимут ли роботы работу?|Bahs: robotlar ishimizni oladimi?
+The chef who closed at the top|Шеф, который закрылся на вершине|Cho‘qqida yopgan oshpaz
+Letters in the archive|Письма в архиве|Arxivdagi xatlar
+The mediator|Посредник|Vositachi
+A short talk: every map lies|Мини-лекция: все карты лгут|Qisqa ma’ruza: har bir xarita yolg‘on
+The night nurse|Ночная медсестра|Tungi hamshira
+Why we failed|Почему мы провалились|Nega muvaffaqiyatsizlikka uchradik
+A lesson in acting|Урок актёрского мастерства|Aktyorlik darsi
+Argue both sides|Защитите обе стороны|Ikkala tomonni himoya qiling
+Say it diplomatically|Скажите дипломатично|Diplomatik ayting
+A moral dilemma|Моральная дилемма|Axloqiy ikkilanish
+Explain it to a child|Объясните ребёнку|Bolaga tushuntiring
+Defend a lost cause|Защитите безнадёжное дело|Umidsiz ishni himoya qiling
+Propose a toast|Скажите тост|Tabrik so‘zi ayting
+Summarise and react|Перескажите и оцените|Qisqacha aytib, munosabat bildiring
+Buy time and answer|Выиграйте время и ответьте|Vaqt yutib javob bering
 `;
 
 const TITLES = new Map(
