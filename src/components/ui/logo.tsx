@@ -1,5 +1,5 @@
-import { MessageCircle } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { LogoMark } from "@/components/ui/logo-mark";
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
@@ -12,20 +12,10 @@ export function Logo({ className, showText = true, inverted = false }: LogoProps
   return (
     <Link
       href="/"
-      className={cn("inline-flex items-center gap-2.5", className)}
+      className={cn("group/logo inline-flex items-center gap-2.5", className)}
       aria-label="SpeakUp home"
     >
-      <span
-        className={cn(
-          "relative flex h-9 w-9 items-center justify-center rounded-xl rounded-bl-sm",
-          inverted
-            ? "bg-accent text-accent-foreground"
-            : "bg-primary text-primary-foreground",
-        )}
-      >
-        <MessageCircle className="h-4 w-4" aria-hidden />
-        <span className="sr-only">SpeakUp</span>
-      </span>
+      <LogoMark className="h-9 w-9" inverted={inverted} />
       {showText ? (
         <span
           className={cn(

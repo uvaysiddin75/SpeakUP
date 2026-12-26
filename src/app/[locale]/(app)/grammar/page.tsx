@@ -1,3 +1,4 @@
+import { Scene } from "@/components/scene/scene";
 import { BookOpen, CheckCircle2, Lock } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { auth } from "@/auth";
@@ -40,7 +41,8 @@ export default async function GrammarPage({
 
   return (
     <div className="space-y-8">
-      <header className="space-y-4 rounded-3xl speakup-hero-panel p-6 text-white md:p-8">
+      <header className="speakup-hero-panel relative space-y-4 overflow-hidden rounded-3xl p-6 text-white md:p-8 [&>:not(canvas)]:relative">
+        <Scene name="suzani" />
         <h1 className="font-display text-3xl font-bold tracking-tight">{t("title", { level: level.toUpperCase() })}</h1>
         <p className="max-w-2xl text-white/85">{t("intro")}</p>
         {next ? (

@@ -8,7 +8,7 @@ import { say } from "@/data/study";
 import type { Text } from "@/data/study/types";
 import { Link } from "@/i18n/navigation";
 import { formatDate } from "@/lib/format";
-import { getDailyNews, translateToUzbek, type Story } from "@/services/news-service";
+import { getDailyNews, getUzbekNews, type Story } from "@/services/news-service";
 
 const T = {
   title: ["World news", "Новости мира", "Dunyo yangiliklari"],
@@ -29,9 +29,9 @@ const T = {
   russian: [
     "",
     "",
-    "Vikipediyada o‘zbekcha yangiliklar bo‘limi yo‘q, shuning uchun ular hozircha rus tilida.",
+    "Tarjimon hozir javob bermayapti, shuning uchun yangiliklar rus tilida. Birozdan keyin qayta oching.",
   ],
-  translated: ["", "", "O‘zbekchaga sun’iy intellekt tarjima qilgan, xatolar bo‘lishi mumkin."],
+  translated: ["", "", "Ingliz tilidan o‘zbekchaga dastur tarjima qilgan, shuning uchun xatolar bo‘lishi mumkin."],
   source: [
     "Source: Wikipedia, licence CC BY-SA 4.0. Volunteers write these texts; we only remove the formatting.",
     "Источник: Википедия, лицензия CC BY-SA 4.0. Тексты пишут волонтёры, мы только убираем оформление.",
@@ -58,16 +58,14 @@ export default async function NewsPage({ params }: { params: Promise<{ locale: s
   // Built on each visit, so a feed that failed once is not kept. The feed itself is cached for an hour.
   await connection();
   const [english, russian] = await Promise.all([getDailyNews("en"), locale === "en" ? null : getDailyNews("ru")]);
-  const news = russian ?? english;
-  const stories = news?.stories ?? [];
-  const uzbek = locale === "uz" ? await translateToUzbek(stories.map((story) => story.text)) : null;
-  const shown = uzbek ? stories.map((story, index) => ({ ...story, text: uzbek[index]! })) : stories;
+  const uzbek = locale === "uz" && english ? await getUzbekNews(english) : null;
+  const news = uzbek && english ? { ...english, ...uzbek } : (russian ?? english);
   const textLanguage = uzbek ? "uz" : news?.language;
-  const [first, ...rest] = shown;
+  const [first, ...rest] = news?.stories ?? [];
 
   return (
     <>
-      <PageHead title={t(T.title)} lead={t(T.lead)}>
+      <PageHead title={t(T.title)} lead={t(T.lead)} scene="aurora">
         {news ? (
           <p className="mt-5 text-sm text-white/70">
             {t(T.updated)} {formatDate(`${news.day}T12:00:00Z`, locale)}
@@ -120,7 +118,7 @@ export default async function NewsPage({ params }: { params: Promise<{ locale: s
             {news.events.length ? (
               <section>
                 <h2 className="font-display text-2xl font-bold">{t(T.events)}</h2>
-                <dl className="mt-6 space-y-5" lang={news.language}>
+                <dl className="mt-6 space-y-5" lang={textLanguage}>
                   {news.events.map((event) => (
                     <div key={`${event.year}${event.text}`} className="grid gap-1 sm:grid-cols-[5rem_1fr] sm:gap-6">
                       <dt className="font-display text-xl font-bold text-primary">{event.year}</dt>

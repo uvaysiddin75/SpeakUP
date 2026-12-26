@@ -3,6 +3,7 @@
  * All percentages are derived server-side from DB state — never trust client %.
  */
 
+import { PROFILE_TYPES } from "@/lib/profile";
 import {
   ProgressStatus,
   Prisma,
@@ -1207,7 +1208,7 @@ export async function getDashboardProgress(
     }),
     prisma.userVocabulary.count({ where: { userId, known: true } }),
     prisma.userActivity.findMany({
-      where: { userId },
+      where: { userId, type: { notIn: PROFILE_TYPES } },
       orderBy: { createdAt: "desc" },
       take: 12,
     }),

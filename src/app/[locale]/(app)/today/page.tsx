@@ -1,3 +1,4 @@
+import { Scene } from "@/components/scene/scene";
 import { Award, Flame, Gamepad2, MessageCircle, Quote, Target } from "lucide-react";
 import { translateTitle } from "@/data/titles";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -28,14 +29,15 @@ export default async function TodayPage({
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-wrap items-end justify-between gap-4 rounded-3xl speakup-hero-panel p-6 text-white md:p-8">
-        <div>
+      <header className="speakup-hero-panel relative flex min-h-44 flex-wrap items-end justify-between gap-4 overflow-hidden rounded-3xl p-6 text-white md:min-h-52 md:p-8">
+        <Scene name="aurora" />
+        <div className="relative">
           <p className="text-sm text-white/80">{t("day", { day: today.day })}</p>
           <h1 className="font-display text-3xl font-bold tracking-tight">
             {t("hello", { name: today.name })}
           </h1>
         </div>
-        <p className="flex items-center gap-2 text-lg font-semibold">
+        <p className="relative flex items-center gap-2 text-lg font-semibold">
           <Flame className="h-6 w-6 text-accent" aria-hidden />
           {t("streak", { count: today.streak })}
         </p>
