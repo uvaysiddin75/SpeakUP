@@ -300,6 +300,30 @@ Defend a lost cause|Защитите безнадёжное дело|Umidsiz ish
 Propose a toast|Скажите тост|Tabrik so‘zi ayting
 Summarise and react|Перескажите и оцените|Qisqacha aytib, munosabat bildiring
 Buy time and answer|Выиграйте время и ответьте|Vaqt yutib javob bering
+A language for one|Язык на одного|Bir kishilik til
+The ship that was replaced|Корабль, который заменили|Almashtirilgan kema
+Against advice|Против советов|Maslahatlarga qarshi
+The museum of small things|Музей мелочей|Mayda narsalar muzeyi
+What it feels like to be wrong|Каково это: ошибаться|Xato qilish qanday his
+Who speaks for the river?|Кто говорит за реку?|Daryo nomidan kim gapiradi?
+The understudy|Дублёрша|Zaxiradagi aktrisa
+The room with no sound|Комната без звука|Tovushsiz xona
+The ghostwriter speaks|Говорит писатель-призрак|Soya yozuvchi gapiradi
+The bench: a planning meeting|Скамейка: заседание совета|O‘rindiq: kengash yig‘ilishi
+A voice message from Dad|Сообщение от папы|Otadan xabar
+A lecture: every map lies|Лекция: каждая карта лжёт|Ma’ruza: har xarita aldaydi
+The move nobody understood|Ход, которого никто не понял|Hech kim tushunmagan yurish
+Two sisters and a house|Две сестры и дом|Ikki opa-singil va uy
+The doctor who says "I don't know"|Врач, который говорит «не знаю»|«Bilmayman» deydigan shifokor
+The tour guide's last tour|Последняя экскурсия|So‘nggi ekskursiya
+Speak as your opponent|Говорите за оппонента|Raqibingiz nomidan gapiring
+Tell it three times|Расскажите трижды|Uch marta aytib bering
+The graceful refusal|Красивый отказ|Chiroyli rad javobi
+Describe it without naming it|Опишите, не называя|Nomini aytmay tasvirlang
+A lecture on nothing much|Лекция о пустяке|Arzimas narsa haqida ma’ruza
+Mediate a quarrel|Помирите спорщиков|Urishganlarni yarashtiring
+The unanswerable question|Вопрос без ответа|Javobsiz savol
+Your last word|Ваше последнее слово|So‘nggi so‘zingiz
 `;
 
 const TITLES = new Map(
