@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Eye, Lightbulb, Play, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useUxOptional } from "@/components/providers/ux-provider";
+import { AiExplanation } from "@/components/quiz/ai-explanation";
 import { CodeEditor } from "@/components/study/code-editor";
 import { ProgramError, ProgramOutput, usePython } from "@/components/study/python-output";
 import { GitTerminal, type PageGoal } from "@/components/study/git-terminal";
@@ -29,6 +30,8 @@ type CheckProps<K extends PageCheck["kind"]> = {
   check: Extract<PageCheck, { kind: K }>;
   storageKey: string;
   onSolved: () => void;
+  /** Where the question is, for the AI. Null: no AI is set up. */
+  place: { source: "study"; course: string; lesson: string; index: number } | null;
 };
 
 export function StudyChecks({
@@ -37,12 +40,14 @@ export function StudyChecks({
   checks,
   wasDone,
   next,
+  ai,
 }: {
   course: string;
   lesson: string;
   checks: PageCheck[];
   wasDone: boolean;
   next: { href: string; title: string } | null;
+  ai: boolean;
 }) {
   const t = useTranslations("study");
   const ux = useUxOptional();
@@ -85,6 +90,7 @@ export function StudyChecks({
           const props = {
             storageKey: `speakup_code_${course}_${lesson}_${index}`,
             onSolved: () => markSolved(index),
+            place: ai ? ({ source: "study", course, lesson, index } as const) : null,
           };
           return (
             <li key={index} className="rounded-2xl border border-border bg-card p-5 sm:p-6">
@@ -153,7 +159,7 @@ function Verdict({ right, children }: { right: boolean; children: React.ReactNod
   );
 }
 
-function Choice({ check, onSolved }: CheckProps<"choice">) {
+function Choice({ check, onSolved, place }: CheckProps<"choice">) {
   const t = useTranslations("study");
   const [picked, setPicked] = useState<number | null>(null);
   const right = picked !== null && check.options[picked]!.right;
@@ -180,16 +186,23 @@ function Choice({ check, onSolved }: CheckProps<"choice">) {
         ))}
       </div>
       {picked !== null ? <Verdict right={right}>{right ? check.why : t("tryAgain")}</Verdict> : null}
+      {picked !== null && !right ? (
+        <>
+          {place ? (
+            <AiExplanation key={picked} auto request={{ ...place, answer: check.options[picked]!.text }} />
+          ) : null}
+          <Why text={check.why} />
+        </>
+      ) : null}
     </div>
   );
 }
 
-function NumberAnswer({ check, onSolved }: CheckProps<"number">) {
+function NumberAnswer({ check, onSolved, place }: CheckProps<"number">) {
   const t = useTranslations("study");
   const [text, setText] = useState("");
   const [state, setState] = useState<"idle" | "right" | "wrong" | "unreadable">("idle");
   const [tries, setTries] = useState(0);
-  const [shown, setShown] = useState(false);
 
   const submit = () => {
     const value = readNumber(text);
@@ -229,17 +242,23 @@ function NumberAnswer({ check, onSolved }: CheckProps<"number">) {
       {state === "unreadable" ? <Verdict right={false}>{t("notNumber")}</Verdict> : null}
       {state === "right" ? <Verdict right>{check.why}</Verdict> : null}
       {state === "wrong" ? <Verdict right={false}>{t("tryAgain")}</Verdict> : null}
-      {tries >= 2 && state !== "right" ? (
-        shown ? (
-          <p className="mt-3 whitespace-pre-line rounded-xl bg-muted px-4 py-3 text-sm">{check.why}</p>
-        ) : (
-          <Button variant="ghost" size="sm" className="mt-3" onClick={() => setShown(true)}>
-            <Eye className="h-4 w-4" aria-hidden />
-            {t("showWhy")}
-          </Button>
-        )
-      ) : null}
+      {state === "wrong" && place ? <AiExplanation key={text} auto request={{ ...place, answer: text }} /> : null}
+      {tries >= 2 && state !== "right" ? <Why text={check.why} /> : null}
     </div>
+  );
+}
+
+/** The explanation of the lesson, opened when the learner wants it. */
+function Why({ text }: { text: string }) {
+  const t = useTranslations("study");
+  const [shown, setShown] = useState(false);
+  return shown ? (
+    <p className="mt-3 whitespace-pre-line rounded-xl bg-muted px-4 py-3 text-sm">{text}</p>
+  ) : (
+    <Button variant="ghost" size="sm" className="mt-2" onClick={() => setShown(true)}>
+      <Eye className="h-4 w-4" aria-hidden />
+      {t("explainWhy")}
+    </Button>
   );
 }
 
@@ -291,7 +310,7 @@ function Help({ hint, solution, tries, onSolution }: { hint: string; solution: s
   );
 }
 
-function PythonTask({ check, storageKey, onSolved }: CheckProps<"python">) {
+function PythonTask({ check, storageKey, onSolved, place }: CheckProps<"python">) {
   const t = useTranslations("study");
   const [code, setCode] = useDraft(storageKey, check.start);
   const [tries, setTries] = useState(0);
@@ -336,6 +355,16 @@ function PythonTask({ check, storageKey, onSolved }: CheckProps<"python">) {
           <ProgramError result={wrong.result} />
         </div>
       ) : null}
+      {wrong && place ? (
+        <AiExplanation
+          key={tries}
+          request={{
+            ...place,
+            answer: code,
+            result: `input: ${check.tests[wrong.test]![0]}\nexpected: ${check.tests[wrong.test]![1]}\ngot: ${wrong.result.output}\nerror: ${JSON.stringify(wrong.result.error)}`.slice(0, 1000),
+          }}
+        />
+      ) : null}
     </div>
   );
 }
@@ -349,7 +378,7 @@ function Sample({ label, text }: { label: string; text: string }) {
   );
 }
 
-function PageTask({ check, storageKey, onSolved }: CheckProps<"page" | "js">) {
+function PageTask({ check, storageKey, onSolved, place }: CheckProps<"page" | "js">) {
   const t = useTranslations("study");
   const [code, setCode] = useDraft(storageKey, check.start);
   const [run, setRun] = useState<{ id: number; code: string } | null>(null);
@@ -398,11 +427,25 @@ function PageTask({ check, storageKey, onSolved }: CheckProps<"page" | "js">) {
           ))}
         </ul>
       ) : null}
+      {passed && !passed.every(Boolean) && place ? (
+        <AiExplanation
+          key={tries}
+          request={{
+            ...place,
+            answer: run!.code || "-",
+            result: check.tests
+              .filter((_, index) => !passed[index])
+              .map((test) => `not done: ${test.says}`)
+              .join("\n")
+              .slice(0, 1000),
+          }}
+        />
+      ) : null}
     </div>
   );
 }
 
-function SqlTask({ check, storageKey, onSolved }: CheckProps<"sql">) {
+function SqlTask({ check, storageKey, onSolved, place }: CheckProps<"sql">) {
   const t = useTranslations("study");
   const [code, setCode] = useDraft(storageKey, check.start);
   const [tries, setTries] = useState(0);
@@ -446,6 +489,16 @@ function SqlTask({ check, storageKey, onSolved }: CheckProps<"sql">) {
               <p className="mb-1.5 text-sm font-medium">{t("expected")}</p>
               <SqlAnswer result={answer.wanted} />
             </div>
+          ) : null}
+          {!answer.right && place ? (
+            <AiExplanation
+              key={tries}
+              request={{
+                ...place,
+                answer: code,
+                result: `got: ${JSON.stringify(answer.result)}`.slice(0, 480) + `\nwanted: ${JSON.stringify(answer.wanted)}`.slice(0, 480),
+              }}
+            />
           ) : null}
         </div>
       ) : null}

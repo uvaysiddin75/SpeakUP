@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { Check, X } from "lucide-react";
+import { useLocale } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
+import { AiExplanation } from "@/components/quiz/ai-explanation";
 import { useUxOptional } from "@/components/providers/ux-provider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -53,6 +55,7 @@ export function QuizPlayer({
 }: QuizPlayerProps) {
   const u = useUi();
   const router = useRouter();
+  const locale = useLocale();
   const ux = useUxOptional();
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, unknown>>({});
@@ -67,7 +70,9 @@ export function QuizPlayer({
     isCorrect: boolean;
     correctAnswer: unknown;
     explanation: string | null;
+    ai: boolean;
   } | null>(null);
+  const [whys, setWhys] = useState<Record<string, string | null>>({});
 
   const question = questions[index];
   const progress = Math.round(((index + (revealed ? 1 : 0)) / questions.length) * 100);
@@ -196,8 +201,10 @@ export function QuizPlayer({
                       {u("Correct:")}{" "}{formatAnswer(item.correctAnswer)}
                     </p>
                   ) : null}
-                  {item.explanation ? (
-                    <p className="text-sm text-muted-foreground">{item.explanation}</p>
+                  {whys[item.questionId] ?? item.explanation ? (
+                    <p className="whitespace-pre-line text-sm text-muted-foreground">
+                      {whys[item.questionId] ?? item.explanation}
+                    </p>
                   ) : null}
                 </CardContent>
               </Card>
@@ -302,16 +309,15 @@ export function QuizPlayer({
                 <p className="font-semibold">
                   {feedback.isCorrect ? u("Correct ✓") : u("Incorrect ✕")}
                 </p>
-                {!feedback.isCorrect ? (
-                  <p className="mt-1">
-                    {u("Correct answer:")}{" "}{formatAnswer(feedback.correctAnswer)}
-                  </p>
-                ) : null}
-                {feedback.explanation ? (
-                  <p className="mt-1 opacity-90">{feedback.explanation}</p>
-                ) : null}
+                <p className="mt-1 whitespace-pre-line text-foreground">
+                  {feedback.explanation ||
+                    (feedback.isCorrect ? null : `${u("Correct answer:")} ${formatAnswer(feedback.correctAnswer)}`)}
+                </p>
               </div>
             </div>
+          ) : null}
+          {feedback?.ai && typeof selected === "string" ? (
+            <AiExplanation key={question!.id} auto request={{ source: "quiz", id: question!.id, answer: selected }} />
           ) : null}
 
           <div className="flex flex-wrap gap-2">
@@ -327,6 +333,7 @@ export function QuizPlayer({
                       body: JSON.stringify({
                         questionId: question!.id,
                         userAnswer: currentAnswer,
+                        language: locale,
                       }),
                     });
                     if (!response.ok) {
@@ -344,7 +351,9 @@ export function QuizPlayer({
                       isCorrect: boolean;
                       correctAnswer: unknown;
                       explanation: string | null;
+                      ai: boolean;
                     };
+                    setWhys((prev) => ({ ...prev, [question!.id]: data.explanation }));
                     setAnswers((prev) => ({
                       ...prev,
                       [question!.id]: currentAnswer,

@@ -13,7 +13,9 @@ import { LESSON_COUNT } from "@/data/grammar";
 import { findWritingTask, WRITING_TASKS } from "@/data/writing";
 import { cachedContent } from "@/lib/content-cache";
 import { prisma } from "@/lib/prisma";
+import { explainFromLesson, practiceFacts, type ExplainLanguage } from "@/services/lesson-explanation";
 import { getPlacedLevel } from "@/services/placed-level";
+import { isAnswerCorrect } from "@/services/quiz-service";
 
 const MASTERED_SCORE = 90;
 const DEFAULT_PASS = 70;
@@ -602,6 +604,7 @@ export async function completePracticeAttempt(args: {
   userId: string;
   practiceId: string;
   answers: Array<{ itemId: string; userAnswer: unknown }>;
+  language: ExplainLanguage;
 }) {
   const practice = await prisma.practice.findUnique({
     where: { id: args.practiceId },
@@ -629,21 +632,19 @@ export async function completePracticeAttempt(args: {
   }
 
   const byId = new Map(practice.items.map((i) => [i.id, i]));
-  let correct = 0;
-  for (const answer of args.answers) {
-    const item = byId.get(answer.itemId);
-    if (!item) continue;
-    const a = JSON.stringify(item.correctAnswer).toLowerCase();
-    const b = JSON.stringify(answer.userAnswer).toLowerCase();
-    // soft compare via string normalization
-    const norm = (v: unknown) =>
-      typeof v === "string"
-        ? v.trim().toLowerCase()
-        : JSON.stringify(v).toLowerCase();
-    if (norm(item.correctAnswer) === norm(answer.userAnswer) || a === b) {
-      correct += 1;
-    }
-  }
+  // All items belong to one lesson, so its rule is shown once, under the first mistake.
+  let ruleShown = false;
+  const details = args.answers.flatMap(({ itemId, userAnswer }) => {
+    const item = byId.get(itemId);
+    if (!item) return [];
+    const isCorrect = isAnswerCorrect(item.correctAnswer, userAnswer);
+    const picked = typeof userAnswer === "string" ? userAnswer : "";
+    const withRule = !isCorrect && !ruleShown;
+    ruleShown ||= withRule;
+    const facts = practiceFacts(item, practice.subtopic.slug);
+    return [{ itemId, isCorrect, why: explainFromLesson(facts, picked, isCorrect, args.language, withRule) }];
+  });
+  const correct = details.filter((item) => item.isCorrect).length;
 
   const total = Math.max(practice.items.length, 1);
   const percentage = Math.round((correct / total) * 1000) / 10;
@@ -737,7 +738,8 @@ export async function completePracticeAttempt(args: {
     await ensureTopicUnlockState(args.userId, practice.subtopic.topicId, true);
   }
 
-  return { percentage, correctAnswers: correct, total, passed };
+  return {
+    details, percentage, correctAnswers: correct, total, passed };
 }
 
 /** Called after a QuizAttempt is persisted. */

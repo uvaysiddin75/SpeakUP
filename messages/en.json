@@ -481,7 +481,8 @@
       "twice": "A variable with this name already exists. Remove the second let or const.",
       "await": "await works only inside an async function.",
       "syntax": "JavaScript cannot read the code. Look for a missing bracket, quote or comma."
-    }
+    },
+    "explainWhy": "Explain why"
   },
   "placement": {
     "title": "Find your level",
@@ -558,5 +559,12 @@
     "sample": "Sample text",
     "write": "Write and check on the site",
     "solve": "Solve the tasks of this lesson: {count}"
+  },
+  "explain": {
+    "ask": "Explain with AI",
+    "loading": "The AI is thinking…",
+    "title": "AI explanation",
+    "careful": "The AI can make mistakes. Compare with the rule in the lesson.",
+    "none": "The AI is not answering now. Look at the rule in the lesson."
   }
 }

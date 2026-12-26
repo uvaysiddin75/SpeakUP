@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { prisma } from "@/lib/prisma";
+import { isAiConfigured } from "@/lib/ai";
+import { explainFromLesson, getQuestionFacts } from "@/services/lesson-explanation";
 import { isAnswerCorrect } from "@/services/quiz-service";
 
 const bodySchema = z.object({
   questionId: z.string().min(1),
   userAnswer: z.unknown(),
+  language: z.enum(["en", "ru", "uz"]).default("en"),
 });
 
 export async function POST(request: Request) {
@@ -15,19 +17,17 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
   }
 
-  const question = await prisma.question.findUnique({
-    where: { id: parsed.data.questionId },
-  });
-
-  if (!question) {
+  const { questionId, userAnswer, language } = parsed.data;
+  const facts = await getQuestionFacts(questionId);
+  if (!facts) {
     return NextResponse.json({ error: "Question not found" }, { status: 404 });
   }
 
-  const correct = isAnswerCorrect(question.correctAnswer, parsed.data.userAnswer);
-
+  const isCorrect = isAnswerCorrect(facts.right, userAnswer);
   return NextResponse.json({
-    isCorrect: correct,
-    correctAnswer: question.correctAnswer,
-    explanation: question.explanation,
+    isCorrect,
+    correctAnswer: facts.right,
+    explanation: explainFromLesson(facts, typeof userAnswer === "string" ? userAnswer : "", isCorrect, language),
+    ai: isAiConfigured(),
   });
 }

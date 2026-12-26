@@ -1,10 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Check, X } from "lucide-react";
+import { useLocale } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProgressBar } from "@/components/ui/progress-bar";
+import { AiExplanation } from "@/components/quiz/ai-explanation";
 import { useUxOptional } from "@/components/providers/ux-provider";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
@@ -36,6 +39,7 @@ export function PracticePlayer({
 }: Props) {
   const u = useUi();
   const router = useRouter();
+  const locale = useLocale();
   const ux = useUxOptional();
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [result, setResult] = useState<{
@@ -43,6 +47,8 @@ export function PracticePlayer({
     correctAnswers: number;
     total: number;
     passed: boolean;
+    details: { itemId: string; isCorrect: boolean; why: string }[];
+    ai: boolean;
   } | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -64,41 +70,70 @@ export function PracticePlayer({
 
   if (result) {
     return (
-      <Card className="animate-scale-in">
-        <CardContent className="space-y-4 p-6 text-center">
-          <p className="font-display text-3xl font-bold">{result.percentage}%</p>
-          <p
-            className={cn(
-              "font-semibold",
-              result.passed ? "text-success" : "text-danger",
-            )}
-          >
-            {result.passed ? u("Practice completed ✓") : u("Keep practicing")}
-          </p>
-          <p className="text-sm text-muted-foreground">
-            {result.correctAnswers}/{result.total}{" "}{u("correct")}
-          </p>
-          <div className="flex flex-wrap justify-center gap-2">
-            {!result.passed ? (
-              <Button
-                variant="secondary"
-                onClick={() => {
-                  setResult(null);
-                  setAnswers({});
-                }}
-              >
-                {u("Try again")}
+      <div className="space-y-4">
+        <Card className="animate-scale-in">
+          <CardContent className="space-y-4 p-6 text-center">
+            <p className="font-display text-3xl font-bold">{result.percentage}%</p>
+            <p
+              className={cn(
+                "font-semibold",
+                result.passed ? "text-success" : "text-danger",
+              )}
+            >
+              {result.passed ? u("Practice completed ✓") : u("Keep practicing")}
+            </p>
+            <p className="text-sm text-muted-foreground">
+              {result.correctAnswers}/{result.total}{" "}{u("correct")}
+            </p>
+            <div className="flex flex-wrap justify-center gap-2">
+              {!result.passed ? (
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    setResult(null);
+                    setAnswers({});
+                  }}
+                >
+                  {u("Try again")}
+                </Button>
+              ) : null}
+              <Button asChild variant="outline">
+                <Link href={lessonHref}>{u("Back to lesson")}</Link>
               </Button>
-            ) : null}
-            <Button asChild variant="outline">
-              <Link href={lessonHref}>{u("Back to lesson")}</Link>
-            </Button>
-            <Button asChild>
-              <Link href={testHref}>{u("Start test")}</Link>
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+              <Button asChild>
+                <Link href={testHref}>{u("Start test")}</Link>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+        <ol className="space-y-3">
+          {result.details.map((detail) => {
+            const item = items.find(({ id }) => id === detail.itemId);
+            if (!item) return null;
+            return (
+              <li key={item.id} className="flex gap-3 rounded-2xl border border-border bg-card p-5">
+                {detail.isCorrect ? (
+                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-success" aria-label={u("Correct")} />
+                ) : (
+                  <X className="mt-0.5 h-5 w-5 shrink-0 text-danger" aria-label={u("Wrong")} />
+                )}
+                <div className="min-w-0 flex-1">
+                  <p className="font-medium">{item.prompt}</p>
+                  <p className="text-sm">
+                    {u("Your answer:")} {answers[item.id]}
+                  </p>
+                  {detail.why ? (
+                    <p className="mt-2 whitespace-pre-line text-sm text-muted-foreground">{detail.why}</p>
+                  ) : null}
+                  {result.ai ? (
+                    <AiExplanation request={{ source: "practice", id: item.id, answer: answers[item.id] ?? "" }} />
+                  ) : null}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
     );
   }
 
@@ -177,6 +212,7 @@ export function PracticePlayer({
                 body: JSON.stringify({
                   action: "complete_practice",
                   practiceId,
+                  language: locale,
                   answers: items.map((item) => ({
                     itemId: item.id,
                     userAnswer: answers[item.id] ?? "",
@@ -189,6 +225,8 @@ export function PracticePlayer({
                 correctAnswers?: number;
                 total?: number;
                 passed?: boolean;
+                details?: { itemId: string; isCorrect: boolean; why: string }[];
+                ai?: boolean;
               };
               if (!res.ok) {
                 setError(data.error ?? u("Failed"));
@@ -199,6 +237,8 @@ export function PracticePlayer({
                 correctAnswers: data.correctAnswers ?? 0,
                 total: data.total ?? items.length,
                 passed: !!data.passed,
+                details: data.details ?? [],
+                ai: !!data.ai,
               });
               if (data.passed) {
                 ux?.play("correct");

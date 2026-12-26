@@ -481,7 +481,8 @@
       "twice": "Bunday nomli o‘zgaruvchi allaqachon bor. Ikkinchi let yoki const ni olib tashlang.",
       "await": "await faqat async funksiya ichida ishlaydi.",
       "syntax": "JavaScript kodni o‘qiy olmayapti. Tushib qolgan qavs, qo‘shtirnoq yoki vergulni qidiring."
-    }
+    },
+    "explainWhy": "Nega shundayligini tushuntirish"
   },
   "placement": {
     "title": "Darajangizni bilib oling",
@@ -558,5 +559,12 @@
     "sample": "Namunaviy matn",
     "write": "Saytda yozish va tekshirish",
     "solve": "Dars topshiriqlarini bajarish: {count}"
+  },
+  "explain": {
+    "ask": "Sun’iy intellekt bilan tushuntirish",
+    "loading": "Sun’iy intellekt o‘ylamoqda…",
+    "title": "Sun’iy intellekt tushuntirishi",
+    "careful": "Sun’iy intellekt xato qilishi mumkin. Darsdagi qoida bilan solishtiring.",
+    "none": "Sun’iy intellekt hozir javob bermayapti. Darsdagi qoidaga qarang."
   }
 }
