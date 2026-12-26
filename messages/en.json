@@ -39,7 +39,16 @@
     "searchPlaceholder": "Search lessons, vocabulary, tests…",
     "subjects": "Subjects",
     "placement": "Level test",
-    "english": "English"
+    "english": "English",
+    "library": "Library",
+    "news": "News",
+    "why": "Why SpeakUp",
+    "about": "About me",
+    "faq": "Questions",
+    "terms": "Rules and copyright",
+    "privacy": "Privacy",
+    "more": "More",
+    "contacts": "Contacts"
   },
   "home": {
     "heroTitle": "English, code and maths, explained in your language",
@@ -112,16 +121,26 @@
     "demoTitle": "Try it here",
     "demoMath": "Move the sliders and watch the curve.",
     "subjectsTitle": "Seven subjects, one account",
-    "subjectsSubtitle": "Start anywhere. Lessons are short, and each one ends with tasks that are checked at once."
+    "subjectsSubtitle": "Start anywhere. Lessons are short, and each one ends with tasks that are checked at once.",
+    "moreTitle": "More on the site",
+    "more": {
+      "library": "Textbooks to read here and free books by other authors.",
+      "news": "The main events, new every day.",
+      "why": "What you get and why it is worth learning.",
+      "about": "Who made the site and how to write to him."
+    }
   },
   "footer": {
     "privacy": "Privacy policy",
     "tagline": "English, programming and maths.",
-    "product": "Product",
-    "learn": "Learn",
-    "account": "Account",
     "rights": "© {year} SpeakUp. All rights reserved.",
-    "note": "The lessons are explained in the language that you choose for the site."
+    "note": "The lessons are explained in the language that you choose for the site.",
+    "subjects": "Subjects",
+    "quick": "Quick links",
+    "about": "About the site",
+    "support": "Support",
+    "write": "Write in Telegram",
+    "channel": "Telegram channel"
   },
   "pages": {
     "courses": {
@@ -472,5 +491,61 @@
     "failed": "The answers didn't get through. Check the internet and try again.",
     "again": "Try again",
     "banner": "Already know some English? Take the test, and the right level will open."
+  },
+  "channel": {
+    "title": "One step before you sign in",
+    "text": "Subscribe to our Telegram channel. It opens in a new tab, then come back here.",
+    "open": "Open the channel",
+    "next": "Done, continue"
+  },
+  "library": {
+    "title": "Library",
+    "lead": "{own} textbooks of our own and {free} free books by other authors.",
+    "own": "Our textbooks",
+    "ownText": "Read them here or print a chapter. The rules are explained in the language you chose for the site.",
+    "shelves": {
+      "grammar": "English grammar",
+      "readers": "Books for reading",
+      "words": "Dictionaries",
+      "writing": "Writing",
+      "code": "Programming, mathematics, security"
+    },
+    "freeTitle": "Free books by other authors",
+    "freeText": "They open on the official site of the book and are free to read there. The licence is shown for each one.",
+    "filter": "Topic",
+    "search": "Title, author or topic",
+    "found": "Books: {count}",
+    "nothing": "Nothing found. Try another word.",
+    "topics": {
+      "all": "All",
+      "code": "Programming",
+      "math": "Mathematics",
+      "science": "Science and history",
+      "life": "Study, work, people",
+      "fiction": "Fiction in English"
+    },
+    "languages": {
+      "en": "in English",
+      "ru": "in Russian"
+    },
+    "level": "about {level}",
+    "publicDomain": "public domain",
+    "free": "free to read",
+    "read": "Start reading",
+    "contents": "Contents",
+    "print": "Print or save as PDF",
+    "chapterOf": "Chapter {number} of {total}",
+    "previous": "Previous chapter",
+    "rule": "Rule",
+    "examples": "Examples",
+    "mistakes": "Common mistakes",
+    "exercise": "Exercise",
+    "answers": "Answers",
+    "dictionary": "Words",
+    "questions": "Questions",
+    "listen": "Listen to the text",
+    "sample": "Sample text",
+    "write": "Write and check on the site",
+    "solve": "Solve the tasks of this lesson: {count}"
   }
 }

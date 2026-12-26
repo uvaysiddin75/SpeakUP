@@ -17,6 +17,7 @@ const UI: Record<string, [ru: string, uz: string]> = {
   Advanced: ["Продвинутый", "Yuqori"], Proficiency: ["Профессиональный", "Mukammal"],
   Grammar: ["Грамматика", "Grammatika"], Vocabulary: ["Словарь", "Lug‘at"], Reading: ["Чтение", "O‘qish"],
   Listening: ["Аудирование", "Tinglash"], Writing: ["Письмо", "Yozish"], Speaking: ["Говорение", "Gapirish"],
+  Listen: ["Послушать", "Tinglash"],
   Courses: ["Курсы", "Kurslar"], Tests: ["Тесты", "Testlar"],
   "Listening player": ["Слушайте", "Tinglang"],
   "Key vocabulary": ["Слова из текста", "Matndagi so‘zlar"],

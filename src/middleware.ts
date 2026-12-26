@@ -5,7 +5,21 @@ import { locales, routing } from "./i18n/routing";
 const handleI18n = createMiddleware(routing);
 
 /** Pages that open without an account. Everything else asks the visitor to sign in. */
-const PUBLIC_PATHS = ["", "/login", "/register", "/privacy"];
+const PUBLIC_PATHS = [
+  "",
+  "/login",
+  "/register",
+  "/library",
+  "/news",
+  "/why",
+  "/about",
+  "/faq",
+  "/terms",
+  "/privacy",
+];
+
+/** A book's contents are open too; its chapters are for signed-in learners. */
+const isPublic = (path: string) => PUBLIC_PATHS.includes(path) || /^\/library\/[^/]+$/.test(path);
 
 export default function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
@@ -20,7 +34,7 @@ export default function middleware(request: NextRequest) {
 
   if (!hasSession) {
     const rest = locale ? pathname.slice(locale.length + 1).replace(/\/$/, "") : "";
-    if (isGame || (locale && !PUBLIC_PATHS.includes(rest))) {
+    if (isGame || (locale && !isPublic(rest))) {
       return NextResponse.redirect(
         new URL(`/${locale ?? routing.defaultLocale}/login`, request.url),
       );
