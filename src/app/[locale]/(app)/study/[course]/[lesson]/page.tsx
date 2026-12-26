@@ -6,6 +6,7 @@ import { Blocks } from "@/components/study/blocks";
 import { StudyChecks, type PageCheck } from "@/components/study/study-checks";
 import { findStudyLesson, movedLesson, say, type Check } from "@/data/study";
 import { Link, redirect } from "@/i18n/navigation";
+import { isAiConfigured } from "@/lib/ai";
 import { shuffled } from "@/lib/shuffled";
 import { getStudyDone } from "@/services/study-service";
 
@@ -100,6 +101,7 @@ export default async function StudyLessonPage({ params }: Props) {
         course={course.slug}
         lesson={lesson.slug}
         checks={lesson.checks.map((check, i) => translate(check, locale, `${lesson.slug}${i}`))}
+        ai={isAiConfigured()}
         wasDone={done.has(`${course.slug}/${lesson.slug}`)}
         next={next ? { href: `/study/${course.slug}/${next.slug}`, title: say(locale, next.title) } : null}
       />

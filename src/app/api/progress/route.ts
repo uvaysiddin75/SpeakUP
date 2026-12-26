@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/auth";
+import { isAiConfigured } from "@/lib/ai";
 import {
   completeLesson,
   completePracticeAttempt,
@@ -19,6 +20,7 @@ const lessonSchema = z.object({
 const practiceSchema = z.object({
   action: z.literal("complete_practice"),
   practiceId: z.string().min(1),
+  language: z.enum(["en", "ru", "uz"]).default("en"),
   answers: z.array(
     z.object({
       itemId: z.string().min(1),
@@ -71,8 +73,9 @@ export async function POST(request: Request) {
         userId,
         practiceId: parsed.practiceId,
         answers: parsed.answers,
+        language: parsed.language,
       });
-      return NextResponse.json({ ok: true, ...result });
+      return NextResponse.json({ ok: true, ...result, ai: isAiConfigured() });
     }
     if (action === "mark_word") {
       const parsed = wordSchema.parse(body);
