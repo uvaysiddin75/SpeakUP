@@ -13,13 +13,11 @@ export function SkillHubClient({
   subtitle,
   skill,
   items,
-  accent,
 }: {
   title: string;
   subtitle: string;
   skill: "vocabulary" | "reading" | "listening" | "speaking";
   items: Item[];
-  accent?: string;
 }) {
   const [ready, setReady] = useState(false);
   const [completed, setCompleted] = useState<string[]>([]);
@@ -59,6 +57,6 @@ export function SkillHubClient({
   void skillPercent;
 
   return (
-    <SkillHub title={title} subtitle={subtitle} items={hubItems} accent={accent} />
+    <SkillHub title={title} subtitle={subtitle} items={hubItems} />
   );
 }

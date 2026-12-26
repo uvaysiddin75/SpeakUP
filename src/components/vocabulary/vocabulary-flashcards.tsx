@@ -165,7 +165,7 @@ export function VocabularyFlashcards({
             </div>
           </div>
 
-          <div className="absolute inset-0 flex flex-col rounded-2xl bg-gradient-to-br from-primary/8 to-secondary/10 p-6 [backface-visibility:hidden] [transform:rotateY(180deg)]">
+          <div className="absolute inset-0 flex flex-col rounded-2xl bg-muted p-6 [backface-visibility:hidden] [transform:rotateY(180deg)]">
             <div className="mt-4 space-y-3">
               <p className="font-display text-2xl font-semibold">{current.word}</p>
               <p className="text-xl font-semibold text-primary">{current.translationRu}</p>

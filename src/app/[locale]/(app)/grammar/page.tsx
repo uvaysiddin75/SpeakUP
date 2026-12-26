@@ -38,7 +38,7 @@ export default async function GrammarPage({
 
   return (
     <div className="space-y-8">
-      <header className="space-y-4 rounded-3xl bg-gradient-to-br from-[var(--hero-from)] to-[var(--hero-to)] p-6 text-white md:p-8">
+      <header className="space-y-4 rounded-3xl speakup-hero-panel p-6 text-white md:p-8">
         <h1 className="font-display text-3xl font-bold tracking-tight">{t("title", { level: level.toUpperCase() })}</h1>
         <p className="max-w-2xl text-white/85">{t("intro")}</p>
         {next ? (

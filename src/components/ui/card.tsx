@@ -9,7 +9,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "card-hover rounded-2xl border border-border bg-card text-card-foreground shadow-[var(--shadow)]",
+        "card-hover rounded-2xl border border-border bg-card text-card-foreground",
         interactive && "card-interactive",
         className,
       )}

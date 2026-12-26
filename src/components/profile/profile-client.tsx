@@ -39,11 +39,11 @@ export function ProfileClient({
     <div className="space-y-6">
       <Card className="overflow-hidden">
         <div className="speakup-hero-panel h-28" />
-        <CardContent className="-mt-10 space-y-4 p-6">
+        <CardContent className="space-y-4 p-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="flex items-center gap-4">
+            <div className="space-y-3">
               <div
-                className="flex h-20 w-20 items-center justify-center rounded-2xl border-4 border-card bg-primary text-2xl font-bold text-primary-foreground shadow-[var(--shadow)]"
+                className="relative -mt-14 flex h-20 w-20 items-center justify-center rounded-2xl border-4 border-card bg-primary text-2xl font-bold text-primary-foreground shadow-[var(--shadow)]"
                 aria-hidden
               >
                 {initials}

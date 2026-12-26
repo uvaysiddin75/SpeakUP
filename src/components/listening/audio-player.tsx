@@ -158,7 +158,7 @@ export function AudioPlayer({
   return (
     <div
       className={cn(
-        "rounded-3xl border border-border bg-gradient-to-br from-card via-card to-primary/5 p-4 shadow-[var(--shadow)] sm:p-6",
+        "rounded-3xl border border-border bg-card p-4 sm:p-6",
         className,
       )}
     >

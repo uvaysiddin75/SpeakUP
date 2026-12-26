@@ -37,7 +37,6 @@ export default async function SpeakingPage({
       subtitle={u("Practice speaking with guided tasks, useful phrases, recording, and self-evaluation.")}
       skill="speaking"
       items={items}
-      accent="#ea580c"
     />
   );
 }

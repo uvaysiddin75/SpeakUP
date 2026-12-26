@@ -37,7 +37,6 @@ export default async function ListeningPage({
       subtitle={u("Short dialogues and stories to listen to, with the text and questions.")}
       skill="listening"
       items={items}
-      accent="#7c3aed"
     />
   );
 }

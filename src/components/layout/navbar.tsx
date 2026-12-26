@@ -57,7 +57,7 @@ export function Navbar() {
               <Button asChild variant="ghost" size="sm">
                 <Link href="/dashboard">{session.user.name || session.user.email}</Link>
               </Button>
-              <SignOutButton />
+              <SignOutButton label={t("logout")} />
             </>
           ) : (
             <>
@@ -111,7 +111,7 @@ export function Navbar() {
                     {session.user.name || "Dashboard"}
                   </Link>
                 </Button>
-                <SignOutButton />
+                <SignOutButton label={t("logout")} />
               </div>
             ) : (
               <div className="grid grid-cols-2 gap-2">

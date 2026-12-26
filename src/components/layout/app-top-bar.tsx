@@ -51,24 +51,6 @@ export function AppTopBar() {
             <Menu className="h-5 w-5" />
           </Button>
           <Logo className="lg:hidden" />
-          <nav className="ml-2 hidden items-center gap-1 xl:flex" aria-label={u("Quick links")}>
-            {[
-              { href: "/dashboard", label: u("Home") },
-              { href: "/courses", label: u("Learn") },
-              { href: "/vocabulary", label: u("Vocabulary") },
-              { href: "/reading", label: u("Reading") },
-              { href: "/listening", label: u("Listening") },
-              { href: "/speaking", label: u("Speaking") },
-            ].map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="rounded-lg px-2.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
         </div>
 
         <div className="hidden max-w-md flex-1 md:block">

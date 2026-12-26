@@ -19,7 +19,7 @@ export default async function LevelLayout({
   if (access && !access.ready) {
     const t = await getTranslations("levelLock");
     return (
-      <div data-level={level} className="level-room mx-auto max-w-xl space-y-4 text-center">
+      <div data-level={level} className="mx-auto max-w-xl space-y-4 text-center">
         <Hammer className="mx-auto h-12 w-12 text-primary" aria-hidden />
         <h1 className="font-display text-3xl font-bold tracking-tight">
           {t("soonTitle", { level: level.toUpperCase() })}
@@ -35,7 +35,7 @@ export default async function LevelLayout({
   if (access && !access.open) {
     const t = await getTranslations("levelLock");
     return (
-      <div data-level={level} className="level-room mx-auto max-w-xl space-y-4 text-center">
+      <div data-level={level} className="mx-auto max-w-xl space-y-4 text-center">
         <Lock className="mx-auto h-12 w-12 text-primary" aria-hidden />
         <h1 className="font-display text-3xl font-bold tracking-tight">
           {t("title", { level: level.toUpperCase() })}
@@ -53,7 +53,7 @@ export default async function LevelLayout({
   }
 
   return (
-    <div data-level={level} className="level-room">
+    <div data-level={level}>
       {children}
     </div>
   );

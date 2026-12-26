@@ -3,7 +3,8 @@
 import { useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, Volume2 } from "lucide-react";
-import { WritingBox } from "@/components/lesson/writing-box";
+import { WritingStudio } from "@/components/writing/writing-studio";
+import type { SavedWriting } from "@/services/writing-service";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -25,7 +26,7 @@ export type LessonBookProps = {
   check: BookQuestion[];
   task: string;
   model: string;
-  savedText?: string;
+  saved?: SavedWriting;
 };
 
 function speak(text: string, rate = 0.85) {
@@ -309,7 +310,13 @@ export function LessonBook(props: LessonBookProps) {
       body: (
         <>
           <p className="text-lg">{props.task}</p>
-          <WritingBox slug={props.slug} model={props.model} initialText={props.savedText} />
+          <WritingStudio
+            slug={props.slug}
+            model={props.model}
+            minWords={15}
+            initialText={props.saved?.text}
+            initialFeedback={props.saved?.feedback}
+          />
         </>
       ),
     },

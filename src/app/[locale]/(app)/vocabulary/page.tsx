@@ -37,7 +37,6 @@ export default async function VocabularyPage({
       subtitle={u("Learn words by level and topic — flashcards, pronunciation, and tests for A1–C2.")}
       skill="vocabulary"
       items={items}
-      accent="#0f766e"
     />
   );
 }

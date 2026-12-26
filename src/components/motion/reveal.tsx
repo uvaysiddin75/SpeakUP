@@ -96,9 +96,9 @@ export function Stagger({
             key={element.key ?? index}
             delayMs={index * stepMs}
             animation={animation}
-            className={cn(itemClassName, element.props.className)}
+            className={itemClassName}
           >
-            {cloneElement(element, { className: undefined })}
+            {cloneElement(element, { className: cn("h-full", element.props.className) })}
           </Reveal>
         );
       })}
