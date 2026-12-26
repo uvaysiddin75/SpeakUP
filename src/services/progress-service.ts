@@ -13,6 +13,7 @@ import { LESSON_COUNT } from "@/data/grammar";
 import { findWritingTask, WRITING_TASKS } from "@/data/writing";
 import { cachedContent } from "@/lib/content-cache";
 import { prisma } from "@/lib/prisma";
+import { getPlacedLevel } from "@/services/placed-level";
 
 const MASTERED_SCORE = 90;
 const DEFAULT_PASS = 70;
@@ -489,10 +490,11 @@ export async function recalculateLevelProgress(userId: string, levelId: string) 
     orderBy: { order: "asc" },
     include: { progress: { where: { userId }, take: 1 } },
   });
+  const placed = await getPlacedLevel(userId);
   let current = allLevels[0]?.code ?? "A1";
   for (const lvl of allLevels) {
     const p = lvl.progress[0]?.percent ?? 0;
-    if (p > 0) current = lvl.code;
+    if (p > 0 || lvl.slug === placed) current = lvl.code;
   }
   await prisma.user.update({
     where: { id: userId },
@@ -1173,6 +1175,7 @@ export async function getDashboardProgress(
     listening,
     speaking,
     checkedTexts,
+    studyLessons,
     totals,
   ] = await Promise.all([
     prisma.user.findUnique({ where: { id: userId } }),
@@ -1219,6 +1222,7 @@ export async function getDashboardProgress(
       where: { userId, aiFeedback: { not: null } },
       select: { task: { select: { slug: true } } },
     }),
+    prisma.userActivity.count({ where: { userId, type: "study_completed" } }),
     countContent(),
   ]);
   // Sentences written inside grammar lessons are not tasks of the Writing section.
@@ -1288,7 +1292,7 @@ export async function getDashboardProgress(
   return {
     overallPercent,
     currentLevel: user?.currentLevel ?? "A1",
-    lessonsCompleted: lessonsDone,
+    lessonsCompleted: lessonsDone + studyLessons,
     topicsCompleted: topicDone,
     subtopicsCompleted: subtopicDone,
     testsCompleted,

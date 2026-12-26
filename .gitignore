@@ -69,3 +69,6 @@ scripts/create-github-app.mjs
 seed-neon*.log
 .vercel-auth-secret.txt
 
+
+# copied from node_modules by scripts/copy-pyodide.mjs
+/public/pyodide/

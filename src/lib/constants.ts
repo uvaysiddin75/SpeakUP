@@ -53,13 +53,11 @@ export const FEATURES = [
 ] as const;
 
 export const MARKETING_NAV = [
-  { href: "/", key: "home" },
+  { href: "/study", key: "subjects" },
   { href: "/courses", key: "courses" },
   { href: "/grammar", key: "grammar" },
-  { href: "/vocabulary", key: "vocabulary" },
-  { href: "/reading", key: "reading" },
-  { href: "/listening", key: "listening" },
-  { href: "/speaking", key: "speaking" },
+  { href: "/writing", key: "writing" },
+  { href: "/placement", key: "placement" },
 ] as const;
 
 export const APP_NAV = [

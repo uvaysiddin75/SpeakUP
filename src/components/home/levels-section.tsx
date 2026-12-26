@@ -1,35 +1,21 @@
 import { useTranslations } from "next-intl";
-import { countLessons } from "@/data/grammar";
-import { CEFR_LEVELS } from "@/lib/constants";
-import { READY_LEVELS } from "@/lib/curriculum";
-import { Reveal, Stagger } from "@/components/motion/reveal";
-import { LevelCard } from "@/components/ui/level-card";
+import { LevelLadder } from "@/components/placement/level-ladder";
+import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
 
 export function LevelsSection() {
   const t = useTranslations("home");
-
   return (
-    <section className="border-y border-border bg-card/50 py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="max-w-2xl">
-          <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-            {t("levelsTitle")}
-          </h2>
-          <p className="mt-3 text-muted-foreground">{t("levelsSubtitle")}</p>
-        </Reveal>
-
-        <Stagger className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3" stepMs={80}>
-          {CEFR_LEVELS.filter((level) => (READY_LEVELS as readonly string[]).includes(level.slug)).map((level) => (
-            <LevelCard
-              key={level.code}
-              code={level.code}
-              name={t(`levels.${level.code}.name`)}
-              description={t(`levels.${level.code}.description`)}
-              topicsLabel={t("lessons", { count: countLessons(level.slug) })}
-              href={`/courses/${level.slug}`}
-            />
-          ))}
-        </Stagger>
+    <section className="border-t border-border bg-card">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 pt-16 sm:px-6 lg:grid-cols-[1fr_1.4fr] lg:items-end lg:px-8 lg:pt-24">
+        <div className="lg:pb-16">
+          <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{t("levelsTitle")}</h2>
+          <p className="mt-3 text-lg text-muted-foreground">{t("levelsSubtitle")}</p>
+          <Button asChild size="lg" className="mt-7">
+            <Link href="/placement">{t("findLevel")}</Link>
+          </Button>
+        </div>
+        <LevelLadder />
       </div>
     </section>
   );

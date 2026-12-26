@@ -7,7 +7,7 @@ import { GRAMMAR } from "@/data/grammar";
 import { pageCount } from "@/data/grammar/book";
 import { Link } from "@/i18n/navigation";
 import { getCategoryFromLevel } from "@/services/curriculum-service";
-import { getLevelAccess, LEVEL_UNLOCK_PERCENT } from "@/services/level-access";
+import { getLevelAccess, getOwnLevel, LEVEL_UNLOCK_PERCENT } from "@/services/level-access";
 
 export default async function GrammarPage({
   params,
@@ -25,7 +25,9 @@ export default async function GrammarPage({
   const access = await getLevelAccess();
   const levels = Object.keys(GRAMMAR);
   const level =
-    typeof asked === "string" && levels.includes(asked) && access[asked]?.open ? asked : "a1";
+    typeof asked === "string" && levels.includes(asked) && access[asked]?.open
+      ? asked
+      : await getOwnLevel(session?.user?.id, access);
   const result = await getCategoryFromLevel(level, "grammar", session?.user?.id);
 
   const topics = result?.category.topics ?? [];
@@ -42,7 +44,7 @@ export default async function GrammarPage({
         <h1 className="font-display text-3xl font-bold tracking-tight">{t("title", { level: level.toUpperCase() })}</h1>
         <p className="max-w-2xl text-white/85">{t("intro")}</p>
         {next ? (
-          <Button asChild variant="accent">
+          <Button asChild variant="accent" className="h-auto min-h-11 max-w-full whitespace-normal py-2.5 text-left">
             <Link href={`/courses/${level}/grammar/${next.topic}/${next.slug}`}>
               <BookOpen className="h-4 w-4" aria-hidden />
               {t("continue", { lesson: next.title })}

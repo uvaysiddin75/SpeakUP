@@ -22,10 +22,10 @@ export function FeaturesSection() {
           <li key={key} className={wide ? "sm:col-span-1 lg:col-span-2" : undefined}>
             <Link
               href={href}
-              className={`flex h-full gap-4 rounded-lg p-5 transition-colors ${
+              className={`flex h-full gap-4 rounded-2xl p-5 transition-colors ${
                 wide
-                  ? "bg-secondary text-secondary-foreground hover:bg-[var(--secondary-edge)]"
-                  : "border-2 border-border bg-card hover:border-primary"
+                  ? "bg-primary text-primary-foreground hover:bg-primary-hover"
+                  : "border border-border bg-card hover:border-primary"
               }`}
             >
               <Icon className={`mt-0.5 h-6 w-6 shrink-0 ${wide ? "" : "text-primary"}`} aria-hidden />

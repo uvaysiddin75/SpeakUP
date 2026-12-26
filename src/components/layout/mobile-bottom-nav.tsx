@@ -15,7 +15,7 @@ import { useUi } from "@/i18n/ui";
 const items = [
   { href: "/dashboard", key: "dashboard", icon: LayoutDashboard },
   { href: "/today", key: "today", icon: Sun },
-  { href: "/courses", key: "courses", icon: BookOpen },
+  { href: "/study", key: "subjects", icon: BookOpen },
   { href: "/profile", key: "profile", icon: User },
 ] as const;
 
@@ -35,7 +35,7 @@ export function MobileBottomNav() {
           const active =
             href === "/dashboard"
               ? pathname === "/dashboard"
-              : pathname.startsWith(href);
+              : pathname.startsWith(href) || (href === "/study" && pathname.startsWith("/courses"));
           return (
             <li key={href}>
               <Link

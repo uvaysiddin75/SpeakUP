@@ -1,70 +1,70 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f1f6f9;
-  --foreground: #13233f;
+  --background: #fbf8fc;
+  --foreground: #25152d;
   --card: #ffffff;
-  --card-foreground: #13233f;
-  --muted: #e2ecf2;
-  --muted-foreground: #526580;
-  --border: #cddce6;
-  --primary: #1b45b4;
-  --primary-hover: #163a99;
-  --primary-edge: #112c78;
+  --card-foreground: #25152d;
+  --muted: #f1e9f4;
+  --muted-foreground: #6a5674;
+  --border: #e4d8e9;
+  --primary: #7b2a7f;
+  --primary-hover: #64206a;
+  --primary-edge: #4a1550;
   --primary-foreground: #ffffff;
-  --secondary: #0a7f85;
-  --secondary-edge: #075a5f;
+  --secondary: #4c7a2f;
+  --secondary-edge: #365a20;
   --secondary-foreground: #ffffff;
-  --accent: #ffb52e;
-  --accent-hover: #ffc04d;
-  --accent-edge: #cf8600;
-  --accent-foreground: #3d2600;
-  --success: #12804a;
+  --accent: #ff9c55;
+  --accent-hover: #ffae72;
+  --accent-edge: #c9691f;
+  --accent-foreground: #3a1700;
+  --success: #17804a;
   --success-edge: #0b5a33;
   --danger: #cf2744;
   --danger-edge: #97162d;
-  --warning: #b26a00;
-  --ring: #1b45b4;
-  --sidebar: #102a5e;
-  --sidebar-foreground: #e4edfb;
-  --sidebar-active: #2a5ad4;
-  --hero-from: #163a99;
-  --hero-to: #1b45b4;
+  --warning: #b05f00;
+  --ring: #7b2a7f;
+  --sidebar: #2a1433;
+  --sidebar-foreground: #efe4f4;
+  --sidebar-active: #7b2a7f;
+  --hero-from: #1f0d27;
+  --hero-to: #2a1433;
   --shadow: none;
-  --shadow-hover: 0 10px 24px -16px rgb(19 35 63 / 0.45);
+  --shadow-hover: 0 14px 30px -20px rgb(42 20 51 / 0.5);
   --radius: 0.875rem;
 }
 
 .dark {
-  --background: #0c1a30;
-  --foreground: #e6eef8;
-  --card: #13253f;
-  --card-foreground: #e6eef8;
-  --muted: #1c3252;
-  --muted-foreground: #9db1cb;
-  --border: #28426a;
-  --primary: #8fb0ff;
-  --primary-hover: #a9c2ff;
-  --primary-edge: #5b7fd6;
-  --primary-foreground: #0c1a30;
-  --secondary: #4fd0d0;
-  --secondary-edge: #2b9797;
-  --secondary-foreground: #06272a;
-  --accent: #ffc04d;
-  --accent-hover: #ffce73;
-  --accent-edge: #c48a1c;
-  --accent-foreground: #3d2600;
+  --background: #180e1e;
+  --foreground: #f3eaf6;
+  --card: #241730;
+  --card-foreground: #f3eaf6;
+  --muted: #332240;
+  --muted-foreground: #bba8c5;
+  --border: #463056;
+  --primary: #e2a0e6;
+  --primary-hover: #ecbaef;
+  --primary-edge: #a866ad;
+  --primary-foreground: #2a0f2e;
+  --secondary: #a5d07f;
+  --secondary-edge: #74994f;
+  --secondary-foreground: #16240a;
+  --accent: #ffb27a;
+  --accent-hover: #ffc498;
+  --accent-edge: #c07a45;
+  --accent-foreground: #3a1700;
   --success: #5fd699;
   --success-edge: #339c68;
   --danger: #ff8096;
   --danger-edge: #c44e64;
   --warning: #ffc04d;
-  --ring: #8fb0ff;
-  --sidebar: #091428;
-  --sidebar-foreground: #dbe6f5;
-  --sidebar-active: #2a5ad4;
-  --hero-from: #17357f;
-  --hero-to: #1d45a8;
+  --ring: #e2a0e6;
+  --sidebar: #120918;
+  --sidebar-foreground: #e9dcef;
+  --sidebar-active: #7b2a7f;
+  --hero-from: #120918;
+  --hero-to: #1f0d27;
   --shadow: none;
   --shadow-hover: 0 14px 30px -16px rgb(0 0 0 / 0.7);
 }
@@ -132,11 +132,68 @@ h1.font-display {
   text-wrap: balance;
 }
 
-/* Glazed tile: an eight-pointed star, the pattern of Samarkand's Registan. */
+/* Ripe fig: the dark surface behind titles. The embroidery on it is components/ui/suzani.tsx. */
 .speakup-hero-panel {
   background-color: var(--hero-to);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' fill='none' stroke='white' stroke-opacity='.13' stroke-width='1.5'%3E%3Cpath d='M48 14L58 24H72V38L82 48L72 58V72H58L48 82L38 72H24V58L14 48L24 38V24H38Z'/%3E%3Cpath d='M48 30L53 35H61V43L66 48L61 53V61H53L48 66L43 61H35V53L30 48L35 43V35H43Z'/%3E%3Cpath d='M82 48H96M0 48H14M48 0V14M48 82V96'/%3E%3C/svg%3E");
-  background-size: 96px 96px;
+}
+
+/* Code is dark in both themes. */
+.code-surface {
+  background: #1f1428;
+  color: #f5edf8;
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  font-size: 1rem;
+  line-height: 1.6;
+  tab-size: 4;
+}
+
+.code-surface textarea,
+.code-surface pre {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.code-surface textarea::selection {
+  background: rgb(255 156 85 / 0.35);
+}
+
+.code-surface:focus-within {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.code-surface textarea:focus-visible {
+  outline: none;
+}
+
+.code-comment {
+  color: #a692b3;
+}
+.code-string {
+  color: #b9e08f;
+}
+.code-number {
+  color: #8fd0ff;
+}
+.code-word {
+  color: #ffb27a;
+}
+
+/* The embroidery is drawn once, stitch by stitch. */
+.suzani path,
+.suzani circle {
+  stroke-dasharray: 1;
+  animation: stitch 2.4s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+  animation-delay: calc(var(--ring-index) * 160ms);
+}
+
+@keyframes stitch {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 /* A lined page with a margin, where the red pen does its work. */
@@ -708,6 +765,11 @@ a:hover > .card-hover,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .suzani path,
+  .suzani circle {
+    animation: none;
+  }
+
   .pen-mark {
     animation: none;
     background-size: 100% 2.5px;
@@ -799,7 +861,7 @@ a:hover > .card-hover,
   animation: shimmer-line 4s linear infinite;
 }
 
-/* A1 keeps the main cobalt. Higher levels are their own "rooms" with their own color. */
+/* A1 keeps the main plum. Higher levels are their own "rooms" with their own color. */
 [data-level] {
   --primary-edge: color-mix(in oklab, var(--primary) 70%, black);
 }
@@ -824,14 +886,14 @@ a:hover > .card-hover,
   --ring: #fbbf24;
 }
 [data-level="b2"] {
-  --primary: #be185d;
-  --primary-hover: #9d174d;
-  --ring: #be185d;
+  --primary: #4338ca;
+  --primary-hover: #3730a3;
+  --ring: #4338ca;
 }
 .dark [data-level="b2"] {
-  --primary: #f472b6;
-  --primary-hover: #f9a8d4;
-  --ring: #f472b6;
+  --primary: #a5b4fc;
+  --primary-hover: #c7d2fe;
+  --ring: #a5b4fc;
 }
 [data-level="c1"] {
   --primary: #0369a1;
@@ -852,4 +914,49 @@ a:hover > .card-hover,
   --primary: #f87171;
   --primary-hover: #fca5a5;
   --ring: #f87171;
+}
+
+/* Subjects have their own color too. English keeps the plum. */
+[data-subject] {
+  --primary-edge: color-mix(in oklab, var(--primary) 70%, black);
+}
+[data-subject="python"] {
+  --primary: #1f5f99;
+  --primary-hover: #184c7b;
+  --ring: #1f5f99;
+}
+.dark [data-subject="python"] {
+  --primary: #8cc4f5;
+  --primary-hover: #b1d8fa;
+  --ring: #8cc4f5;
+}
+[data-subject="web"] {
+  --primary: #a8480c;
+  --primary-hover: #873808;
+  --ring: #a8480c;
+}
+.dark [data-subject="web"] {
+  --primary: #ffb27a;
+  --primary-hover: #ffc89f;
+  --ring: #ffb27a;
+}
+[data-subject="math"] {
+  --primary: #3f6f22;
+  --primary-hover: #31581a;
+  --ring: #3f6f22;
+}
+.dark [data-subject="math"] {
+  --primary: #a5d07f;
+  --primary-hover: #c0e0a4;
+  --ring: #a5d07f;
+}
+[data-subject="security"] {
+  --primary: #a3264f;
+  --primary-hover: #841c3f;
+  --ring: #a3264f;
+}
+.dark [data-subject="security"] {
+  --primary: #ff9dbb;
+  --primary-hover: #ffbccf;
+  --ring: #ff9dbb;
 }

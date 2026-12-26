@@ -22,6 +22,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
+import { SubjectMark } from "@/components/study/subject-mark";
 import { APP_NAV } from "@/lib/constants";
 import { LEVEL_META } from "@/lib/curriculum";
 import { cn } from "@/lib/utils";
@@ -43,6 +44,14 @@ const icons: Record<string, LucideIcon> = {
   Settings,
   Shield,
 };
+
+/** Titles are repeated here so that the lessons themselves don't end up in the browser bundle. */
+const SUBJECTS = [
+  { slug: "python", title: ["Python", "Python", "Python"] },
+  { slug: "web", title: ["Websites", "Сайты", "Saytlar"] },
+  { slug: "math", title: ["Mathematics", "Математика", "Matematika"] },
+  { slug: "security", title: ["Cybersecurity", "Кибербезопасность", "Kiberxavfsizlik"] },
+] as const;
 
 const LEARN_LINKS = [
   { href: "/today", key: "today", icon: Sun },
@@ -114,8 +123,33 @@ export function Sidebar({ className, onNavigate }: SidebarProps) {
         </div>
 
         <div className="space-y-1">
+          <Link href="/study" onClick={onNavigate} className="block px-3 pb-1 text-xs font-semibold text-white/55 hover:text-white">
+            {t("subjects")}
+          </Link>
+          {SUBJECTS.map(({ slug, title }) => {
+            const href = `/study/${slug}`;
+            return (
+              <Link
+                key={slug}
+                href={href}
+                onClick={onNavigate}
+                className={cn(
+                  "flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-all",
+                  pathname.startsWith(href)
+                    ? "bg-[var(--sidebar-active)] text-white"
+                    : "text-sidebar-foreground/70 hover:bg-white/8 hover:text-white",
+                )}
+              >
+                <SubjectMark subject={slug} className="-ml-1 h-6 w-6 bg-transparent text-current" />
+                {title[locale === "ru" ? 1 : locale === "uz" ? 2 : 0]}
+              </Link>
+            );
+          })}
+        </div>
+
+        <div className="space-y-1">
           <p className="px-3 pb-1 text-xs font-semibold text-white/55">
-            {u("Learn")}
+            {t("english")}
           </p>
           {/* Static page in public/play, so a plain anchor instead of the localized Link */}
           <a

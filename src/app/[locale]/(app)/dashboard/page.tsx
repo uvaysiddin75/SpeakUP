@@ -1,6 +1,11 @@
 import { auth } from "@/auth";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DashboardClient } from "@/components/dashboard/dashboard-client";
+import { SubjectList } from "@/components/study/subject-list";
+import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
+import { getPlacedLevel } from "@/services/placed-level";
+import { getStudyDone } from "@/services/study-service";
 import { getDashboardProgress } from "@/services/progress-service";
 import type { DashboardProgress } from "@/services/progress-service";
 
@@ -48,18 +53,42 @@ export default async function DashboardPage({
 
   let data = emptyDashboard();
   let authenticated = false;
+  let placed: string | null = null;
+  let studyDone: ReadonlySet<string> = new Set();
 
   if (userId) {
     try {
-      data = await getDashboardProgress(userId);
+      [data, placed, studyDone] = await Promise.all([
+        getDashboardProgress(userId),
+        getPlacedLevel(userId),
+        getStudyDone(userId),
+      ]);
       authenticated = true;
     } catch {
       data = emptyDashboard();
     }
   }
 
+  const t = await getTranslations();
+
   return (
     <DashboardClient
+      subjects={
+        <section>
+          <h2 className="mb-3 font-display text-xl font-bold">{t("nav.subjects")}</h2>
+          <SubjectList done={studyDone} />
+        </section>
+      }
+      placement={
+        placed ? null : (
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-accent p-5 text-accent-foreground">
+            <p className="max-w-xl font-medium">{t("placement.banner")}</p>
+            <Button asChild className="bg-accent-foreground text-white hover:bg-accent-foreground/85">
+              <Link href="/placement">{t("placement.title")}</Link>
+            </Button>
+          </div>
+        )
+      }
       data={data}
       authenticated={authenticated}
       userName={session?.user?.name ?? null}

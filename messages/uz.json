@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "SpeakUp — Ingliz tilini o‘rganing. Ishonch bilan gapiring.",
-    "description": "Interaktiv darslar, testlar, lug‘at va shaxsiy progress bilan ingliz tilingizni rivojlantiring."
+    "title": "SpeakUp: ingliz tili, dasturlash va matematika",
+    "description": "O‘zbek, rus va ingliz tillarida qisqa darslar: ingliz tili A1 dan C2 gacha, Python, saytlar, matematika va kiberxavfsizlik."
   },
   "common": {
     "appName": "SpeakUp",
@@ -36,20 +36,22 @@
     "logout": "Chiqish",
     "admin": "Admin",
     "search": "Qidiruv",
-    "searchPlaceholder": "Darslar, lug‘at, testlarni qidirish…"
+    "searchPlaceholder": "Darslar, lug‘at, testlarni qidirish…",
+    "subjects": "Fanlar",
+    "placement": "Daraja testi",
+    "english": "Ingliz tili"
   },
   "home": {
-    "heroTitle": "Ingliz tilida xatodan qo‘rqmay yozing va gapiring",
-    "heroSubtitle": "SpeakUp ingliz tilini o‘zbek va rus tillarida tushuntiradi: {count} ta grammatika darsi, matnlar, tinglash, gapirish va xatolari tekshiriladigan yozish.",
+    "heroTitle": "Ingliz tili, kod va matematika tushunarli tilda",
+    "heroSubtitle": "O‘zbek, rus va ingliz tillarida qisqa darslar. Javob berasiz, yozasiz yoki kodni ishga tushirasiz va nima to‘g‘riligini darhol ko‘rasiz.",
     "startLearning": "O‘qishni boshlash",
-    "exploreCourses": "Darslarni ko‘rish",
-    "whyTitle": "Oltita ko‘nikma bir joyda",
+    "whyTitle": "Ingliz tili: olti ko‘nikma",
     "whySubtitle": "Har bir ko‘nikma alohida mashq qilinadi, so‘z va qoidalar esa hammasida takrorlanadi.",
-    "levelsTitle": "O‘z darajangizdan boshlang",
-    "levelsSubtitle": "Keyingi daraja oldingisi 60% bajarilganda ochiladi.",
+    "levelsTitle": "O‘z pog‘onangizdan boshlang",
+    "levelsSubtitle": "Test taxminan o‘n daqiqa oladi va siz biladigan darajalarni darhol ochadi.",
     "lessons": "{count} ta grammatika darsi",
     "ctaTitle": "Birinchi dars yigirma daqiqa oladi",
-    "ctaSubtitle": "Qoida, mashqlar, qisqa matn va test.",
+    "ctaSubtitle": "Tushuntirish, misollar va topshiriqlar. Kartasiz va reklamasiz.",
     "features": {
       "grammar": {
         "title": "Grammatika",
@@ -104,16 +106,22 @@
     },
     "demoHint": "Xatoni toping va ustiga bosing",
     "demoNext": "Keyingi gap",
-    "demoWrong": "Bu so‘z to‘g‘ri. Yana qidiring."
+    "demoWrong": "Bu so‘z to‘g‘ri. Yana qidiring.",
+    "findLevel": "Darajamni bilish",
+    "seeSubjects": "Barcha fanlar",
+    "demoTitle": "Shu yerda sinab ko‘ring",
+    "demoMath": "Surgichlarni suring va egri chiziqqa qarang.",
+    "subjectsTitle": "Beshta fan, bitta akkaunt",
+    "subjectsSubtitle": "Istaganingizdan boshlang. Darslar qisqa, har birining oxirida darhol tekshiriladigan topshiriqlar bor."
   },
   "footer": {
     "privacy": "Maxfiylik siyosati",
-    "tagline": "Ingliz tilini o‘rganing. Ishonch bilan gapiring.",
+    "tagline": "Ingliz tili, dasturlash va matematika.",
     "product": "Mahsulot",
     "learn": "O‘rganish",
     "account": "Hisob",
     "rights": "© {year} SpeakUp. Barcha huquqlar himoyalangan.",
-    "note": "Interfeys tili dars mazmunini o‘zgartirmaydi — siz doimo ingliz tilini o‘rganasiz."
+    "note": "Darslar sayt uchun tanlagan tilingizda tushuntiriladi."
   },
   "pages": {
     "courses": {
@@ -330,5 +338,111 @@
     "wordList": "Matndagi so‘zlar",
     "wrongLabel": "Noto‘g‘ri",
     "rightLabel": "To‘g‘ri"
+  },
+  "study": {
+    "title": "Fanlar",
+    "subtitle": "Bugun nimani o‘rganishni tanlang. Har bir fan birinchi darsdan ochiq, natijangiz saqlanadi.",
+    "english": "Ingliz tili",
+    "englishText": "Grammatika, so‘zlar, o‘qish, tinglash, yozish va gapirish, A1 dan C2 gacha.",
+    "lessonCount": "{count} ta dars",
+    "doneOf": "{total} darsdan {done} tasi tugadi",
+    "lessonOf": "{number}-dars, jami {total}",
+    "done": "Tugadi",
+    "begin": "Birinchi darsni boshlash",
+    "continue": "Davom etish",
+    "code": "Kod",
+    "run": "Ishga tushirish",
+    "running": "Ishlayapti…",
+    "reset": "Asl holiga qaytarish",
+    "stdin": "Foydalanuvchi nima yozadi (har javob yangi qatorda)",
+    "loadingPython": "Python yuklanmoqda. Birinchi marta bir necha soniya ketadi.",
+    "pythonFailed": "Python yuklanmadi. Internetni tekshirib, tugmani yana bosing.",
+    "timeout": "Dastur 8 soniyadan ko‘p ishladi va to‘xtatildi. Cheksiz sikl yo‘qmi?",
+    "output": "Natija",
+    "noOutput": "(dastur hech narsa chiqarmadi)",
+    "line": "{line}-qator",
+    "checks": "O‘zingizni tekshiring",
+    "solved": "{total} tadan {done} tasi to‘g‘ri",
+    "check": "Tekshirish",
+    "checkCode": "Kodni tekshirish",
+    "yourAnswer": "Javobingiz",
+    "tryAgain": "Hali emas. O‘ylab, yana urinib ko‘ring.",
+    "notNumber": "Son yozing: 12, 0,5 yoki 3/4.",
+    "showWhy": "Yechimni ko‘rsatish",
+    "hint": "Maslahat",
+    "solution": "Yechimni qo‘yish",
+    "codeRight": "Dastur to‘g‘ri: barcha tekshiruvdan o‘tdi ({count}).",
+    "given": "Dasturga berildi",
+    "expected": "Chiqishi kerak",
+    "got": "Chiqdi",
+    "passed": "Bajarildi",
+    "notYet": "Hali emas",
+    "preview": "Sahifangiz",
+    "lessonDone": "Dars tugadi!",
+    "lessonSaved": "Natijangiz saqlandi.",
+    "saving": "Saqlanmoqda…",
+    "saveFailed": "Natija saqlanmadi. Internetni tekshiring.",
+    "saveAgain": "Yana saqlash",
+    "nextLesson": "Keyingisi: {title}",
+    "toCourse": "Darslar ro‘yxatiga",
+    "graph": "Grafik",
+    "errors": {
+      "SyntaxError": "Python bu qatorni o‘qiy olmayapti. Yetishmagan qavs, qo‘shtirnoq yoki ikki nuqtani qidiring.",
+      "IndentationError": "Qator boshidagi bo‘sh joy noto‘g‘ri. if, for, def ichida to‘rtta bo‘sh joy kerak.",
+      "NameError": "Python bu nomni bilmaydi. Xato yozilmaganmi yoki qo‘shtirnoq unutilmaganmi?",
+      "TypeError": "Bu narsalar birga ishlamaydi, masalan matn va son. int() yoki str() ni sinang.",
+      "ValueError": "Qiymat mos emas: son bo‘lmagan matn songa aylanmaydi.",
+      "ZeroDivisionError": "Nolga bo‘lib bo‘lmaydi.",
+      "IndexError": "Bunday raqamli element yo‘q. Sanash 0 dan boshlanadi.",
+      "KeyError": "Lug‘atda bunday kalit yo‘q.",
+      "AttributeError": "Bu narsada bunday buyruq yo‘q. Nuqtadan keyingi nomni tekshiring.",
+      "EOFError": "Dastur yana bir qator kutdi, lekin ma’lumot tugadi. Javoblarni kod ostidagi maydonga yozing.",
+      "RecursionError": "Funksiya o‘zini cheksiz chaqiryapti. To‘xtaydigan hol kerak."
+    },
+    "password": {
+      "label": "Parolni sinab ko‘ring (haqiqiysini emas!)",
+      "private": "Hech narsa hech qayerga yuborilmaydi: hisob brauzeringizda bajariladi.",
+      "time": "Dastur uni topadi: {time}",
+      "units": {
+        "instant": "bir soniyadan kam vaqtda",
+        "seconds": "{count} soniyada",
+        "minutes": "{count} daqiqada",
+        "hours": "{count} soatda",
+        "days": "{count} kunda",
+        "years": "{count} yilda",
+        "forever": "million yildan ko‘proqda"
+      },
+      "problems": {
+        "common": "Unda dasturlar birinchi sinaydigan so‘z bor.",
+        "short": "U qisqa: kamida 12 belgi kerak.",
+        "digits": "Faqat raqamlar juda tez topiladi.",
+        "repeat": "Bir xil belgi takrorlangan.",
+        "year": "Yil va tug‘ilgan kunlar birinchilardan bo‘lib sinaladi."
+      }
+    },
+    "caesar": {
+      "text": "Xabaringiz (lotin harflarida)",
+      "shift": "kalit"
+    }
+  },
+  "placement": {
+    "title": "Darajangizni bilib oling",
+    "intro": "36 tagacha savol, taxminan o‘n daqiqa. Test pog‘onama-pog‘ona ko‘tariladi va qiyin bo‘lgan joyda to‘xtaydi. Sizning darajangizgacha hammasi darhol ochiladi.",
+    "rule1": "Taxmin qilmang: bilmasangiz, «Bilmayman»ni bosing.",
+    "rule2": "Lug‘at va tarjimonsiz: natija faqat sizga kerak.",
+    "rule3": "Testni istalgan vaqtda qayta topshirish mumkin. Eng yaxshi natija hisoblanadi.",
+    "start": "Testni boshlash",
+    "loading": "Bir soniya…",
+    "part": "{level} pog‘onasi",
+    "question": "{number}-savol, jami {total}",
+    "dontKnow": "Bilmayman",
+    "resultTitle": "Darajangiz {level}",
+    "resultText": "{asked} savoldan {right} tasiga javob berdingiz. {level} dan boshlang: undan oldingisini bilasiz, yangi narsalar shu yerda boshlanadi.",
+    "go": "{level} ni ochish",
+    "retake": "Qayta topshirish",
+    "honest": "Test grammatika, so‘z va qisqa matnlarni tekshiradi. Rasmiy imtihon o‘rnini bosmaydi, gapirishni tekshirmaydi.",
+    "failed": "Javoblar yetib bormadi. Internetni tekshirib, qayta urinib ko‘ring.",
+    "again": "Qayta urinish",
+    "banner": "Ingliz tilini bilasizmi? Test topshiring, kerakli daraja ochiladi."
   }
 }

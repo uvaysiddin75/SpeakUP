@@ -7,31 +7,31 @@ import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
   [
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold",
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold",
     "transition-[transform,box-shadow,background-color,border-color] duration-100 ease-out",
-    "disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none",
+    "disabled:pointer-events-none disabled:opacity-50",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-    "active:translate-y-[3px] active:shadow-none",
+    "active:scale-[0.97]",
   ].join(" "),
   {
     variants: {
       variant: {
         primary:
-          "bg-primary text-primary-foreground shadow-[0_3px_0_0_var(--primary-edge)] hover:bg-primary-hover",
+          "bg-primary text-primary-foreground hover:bg-primary-hover",
         accent:
-          "bg-accent text-accent-foreground shadow-[0_3px_0_0_var(--accent-edge)] hover:bg-accent-hover",
+          "bg-accent text-accent-foreground hover:bg-accent-hover",
         secondary:
-          "bg-secondary text-secondary-foreground shadow-[0_3px_0_0_var(--secondary-edge)] hover:opacity-95",
-        success: "bg-success text-white shadow-[0_3px_0_0_var(--success-edge)] dark:text-[#06291a] hover:opacity-90",
+          "bg-secondary text-secondary-foreground hover:opacity-95",
+        success: "bg-success text-white dark:text-[#06291a] hover:opacity-90",
         outline:
-          "border-2 border-border bg-card shadow-[0_3px_0_0_var(--border)] hover:bg-muted",
-        ghost: "hover:bg-muted active:translate-y-0",
-        danger: "bg-danger text-white shadow-[0_3px_0_0_var(--danger-edge)] dark:text-[#3a0713] hover:opacity-90",
+          "border border-border bg-card hover:border-primary hover:bg-muted",
+        ghost: "hover:bg-muted",
+        danger: "bg-danger text-white dark:text-[#3a0713] hover:opacity-90",
       },
       size: {
-        sm: "h-9 px-3",
-        md: "h-11 px-4",
-        lg: "h-12 px-6 text-base",
+        sm: "h-10 px-4",
+        md: "h-11 px-5",
+        lg: "h-13 px-7 text-base",
         icon: "h-10 w-10",
       },
     },
