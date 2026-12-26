@@ -1,7 +1,12 @@
 import { useTranslations } from "next-intl";
 import { PenDemo } from "@/components/home/pen-demo";
 import { Button } from "@/components/ui/button";
+import { GRAMMAR } from "@/data/grammar";
 import { Link } from "@/i18n/navigation";
+
+const LESSON_COUNT = Object.values(GRAMMAR)
+  .flat()
+  .reduce((sum, unit) => sum + unit.lessons.length, 0);
 
 export function HeroSection() {
   const t = useTranslations("home");
@@ -12,7 +17,7 @@ export function HeroSection() {
           <h1 className="font-loud text-[clamp(1.75rem,7.2vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-balance">
             {t("heroTitle")}
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/90">{t("heroSubtitle")}</p>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/90">{t("heroSubtitle", { count: LESSON_COUNT })}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" variant="accent">
               <Link href="/dashboard">{t("startLearning")}</Link>

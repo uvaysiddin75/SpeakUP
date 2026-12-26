@@ -252,6 +252,30 @@ Add extra information to a sentence.|Добавить в предложение 
 Check information and keep a conversation going.|Уточнить и поддержать разговор.|Aniqlashtirish va suhbatni davom ettirish.
 Use common phrasal verbs.|Пользоваться частыми фразовыми глаголами.|Ko‘p ishlatiladigan iborali fe’llarni qo‘llash.
 See how to and -ing change the meaning.|Увидеть, как to и -ing меняют смысл.|to va -ing ma’noni qanday o‘zgartirishini ko‘rish.
+The man who measures silence|Человек, который измеряет тишину|Sukunatni o‘lchaydigan odam
+Everything second-hand|Всё из вторых рук|Hammasi ikkinchi qo‘ldan
+Music from the rubbish tip|Музыка со свалки|Chiqindixonadan musiqa
+The secret life of queues|Тайная жизнь очередей|Navbatlarning yashirin hayoti
+The last lamplighter|Последний фонарщик|Oxirgi chiroqchi
+In praise of being bad at something|Похвала неумению|Uddalay olmaslik madhi
+One Sunday a month|Одно воскресенье в месяц|Oyda bir yakshanba
+A museum you can smell|Музей запахов|Hidlar muzeyi
+A podcast about sleep|Подкаст о сне|Uyqu haqida podkast
+A difficult phone call|Трудный звонок|Qiyin telefon suhbati
+Should we buy it?|Покупать или нет?|Sotib olamizmi?
+The voice of the trains|Голос поездов|Poyezdlar ovozi
+A short lecture: first impressions|Мини-лекция: первое впечатление|Qisqa ma’ruza: birinchi taassurot
+Planning a surprise|Готовим сюрприз|Kutilmagan sovg‘a tayyorlash
+A documentary: city bees|Документальный фильм: городские пчёлы|Hujjatli film: shahar asalarilari
+The apology|Извинение|Uzr
+Defend an unpopular opinion|Защитите непопулярное мнение|Ommabop bo‘lmagan fikrni himoya qiling
+The graph of your year|График вашего года|Yilingiz grafigi
+Negotiate a deal|Договоритесь о цене|Narxni kelishing
+A decision you would change|Решение, которое вы бы изменили|O‘zgartirmoqchi bo‘lgan qaroringiz
+Teach us something|Научите нас чему-нибудь|Bizga biror narsa o‘rgating
+React to a news story|Прокомментируйте новость|Yangilikka munosabat bildiring
+How is it made?|Как это делают?|Bu qanday tayyorlanadi?
+The story behind it|История за этим|Buning ortidagi hikoya
 `;
 
 const TITLES = new Map(
