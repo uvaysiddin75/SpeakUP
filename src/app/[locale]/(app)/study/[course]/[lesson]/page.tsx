@@ -4,8 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { auth } from "@/auth";
 import { Blocks } from "@/components/study/blocks";
 import { StudyChecks, type PageCheck } from "@/components/study/study-checks";
-import { findStudyLesson, say, type Check } from "@/data/study";
-import { Link } from "@/i18n/navigation";
+import { findStudyLesson, movedLesson, say, type Check } from "@/data/study";
+import { Link, redirect } from "@/i18n/navigation";
 import { shuffled } from "@/lib/shuffled";
 import { getStudyDone } from "@/services/study-service";
 
@@ -39,8 +39,9 @@ function translate(check: Check, locale: string, seed: string): PageCheck {
         solution: check.solution,
       };
     case "page":
+    case "js":
       return {
-        kind: "page",
+        kind: check.kind,
         q,
         start: check.start,
         tests: check.tests.map(([test, says]) => ({ test, says: say(locale, says) })),
@@ -65,7 +66,11 @@ export default async function StudyLessonPage({ params }: Props) {
   const { locale, course: courseSlug, lesson: lessonSlug } = await params;
   setRequestLocale(locale);
   const found = findStudyLesson(courseSlug, lessonSlug);
-  if (!found) notFound();
+  if (!found) {
+    const moved = movedLesson(`${courseSlug}/${lessonSlug}`);
+    if (moved) redirect({ href: `/study/${moved}`, locale });
+    notFound();
+  }
 
   const { course, lesson, index, next, total } = found;
   const t = await getTranslations("study");

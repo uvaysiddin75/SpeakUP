@@ -6,21 +6,21 @@ export function isEmailConfigured() {
   return Boolean(process.env.SMTP_USER && process.env.SMTP_PASS && process.env.AUTH_SECRET);
 }
 
-const TEXT: Record<Locale, { subject: string; body: (code: string) => string }> = {
+const TEXT: Record<Locale, { subject: (code: string) => string; body: (code: string) => string }> = {
   en: {
-    subject: "Your SpeakUp code",
+    subject: (code) => `${code} is your SpeakUp code`,
     body: (code) =>
-      `Your code: ${code}\n\nIt works for 10 minutes. Do not share it with anyone.\nIf you did not ask for it, ignore this email.`,
+      `Your code: ${code}\n\nIt works for 30 minutes. Do not share it with anyone.\nIf you did not ask for it, ignore this email.`,
   },
   ru: {
-    subject: "Ваш код SpeakUp",
+    subject: (code) => `${code}: ваш код SpeakUp`,
     body: (code) =>
-      `Ваш код: ${code}\n\nОн действует 10 минут. Никому его не сообщайте.\nЕсли вы не запрашивали код, просто не отвечайте на это письмо.`,
+      `Ваш код: ${code}\n\nОн действует 30 минут. Никому его не сообщайте.\nЕсли вы не запрашивали код, просто не отвечайте на это письмо.`,
   },
   uz: {
-    subject: "SpeakUp kodingiz",
+    subject: (code) => `${code}: SpeakUp kodingiz`,
     body: (code) =>
-      `Kodingiz: ${code}\n\nU 10 daqiqa amal qiladi. Uni hech kimga aytmang.\nAgar kodni siz so‘ramagan bo‘lsangiz, bu xatga e’tibor bermang.`,
+      `Kodingiz: ${code}\n\nU 30 daqiqa amal qiladi. Uni hech kimga aytmang.\nAgar kodni siz so‘ramagan bo‘lsangiz, bu xatga e’tibor bermang.`,
   },
 };
 
@@ -37,7 +37,8 @@ export async function sendCodeEmail(to: string, code: string, locale: Locale) {
   await transport.sendMail({
     from: `SpeakUp <${process.env.EMAIL_FROM ?? process.env.SMTP_USER}>`,
     to,
-    subject: TEXT[locale].subject,
+    // The code in the subject keeps Gmail from hiding the letter inside an older conversation.
+    subject: TEXT[locale].subject(code),
     text: TEXT[locale].body(code),
   });
 }

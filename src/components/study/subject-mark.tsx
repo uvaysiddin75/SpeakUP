@@ -14,10 +14,22 @@ const DRAWINGS: Record<string, React.ReactNode> = {
       <path d="M24 33h14" />
     </>
   ),
-  web: (
+  html: (
     <>
       <path d="M8 11h32v26H8zM8 18h32" />
       <path d="M20 24l-4 4 4 4M28 24l4 4-4 4" />
+    </>
+  ),
+  css: (
+    <>
+      <path d="M31 8l9 9-17 17-9-9z" />
+      <path d="M14 25l9 9c-3 5-8 6-15 5 3-2 2-10 6-14z" />
+    </>
+  ),
+  js: (
+    <>
+      <path d="M8 11h32v26H8z" />
+      <path d="M26 15l-9 11h7l-2 8 9-11h-7z" />
     </>
   ),
   sql: (

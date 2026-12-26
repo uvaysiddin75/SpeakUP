@@ -58,8 +58,8 @@ export function CodeEditor({ value, onChange, language, label, onRun }: CodeEdit
         </div>
         <div className="grid min-w-0 py-4 pr-4 [&>*]:col-start-1 [&>*]:row-start-1">
           <pre aria-hidden className="pointer-events-none whitespace-pre">
-            {highlight(value, language)}
-            {/* Not a bare line break: HTML drops one right after <pre>. */}
+            <span>{highlight(value, language)}</span>
+            {/* The span is needed: HTML drops a line break right after <pre>. */}
             {" \n"}
           </pre>
           <textarea

@@ -120,7 +120,7 @@
     "seeSubjects": "All subjects",
     "demoTitle": "Try it here",
     "demoMath": "Move the sliders and watch the curve.",
-    "subjectsTitle": "Seven subjects, one account",
+    "subjectsTitle": "Nine subjects, one account",
     "subjectsSubtitle": "Start anywhere. Lessons are short, and each one ends with tasks that are checked at once.",
     "moreTitle": "More on the site",
     "more": {
@@ -251,8 +251,8 @@
     "password": "Password (8 characters or more)",
     "newPassword": "New password (8 characters or more)",
     "code": "Code from the email",
-    "codeSent": "Code sent to {email}. If it is not in your inbox, look in Spam. Check that the address has no mistakes.",
-    "codeSentReset": "If {email} has an account, a code is on its way. Look in Spam too and check that the address has no mistakes.",
+    "codeSent": "Code sent to {email}. If it is not in your inbox, look in Spam. Check that the address has no mistakes. It can take a few minutes. If you asked twice, use the newest code.",
+    "codeSentReset": "If {email} has an account, a code is on its way. Look in Spam too and check that the address has no mistakes. It can take a few minutes. If you asked twice, use the newest code.",
     "changeEmail": "Change email",
     "login": "Sign in",
     "register": "Create account",
@@ -470,6 +470,17 @@
       "command": "Command",
       "goals": "What must be done",
       "restart": "Start again"
+    },
+    "console": "The program prints",
+    "again": "Run again",
+    "jsErrors": {
+      "name": "There is no such name. Check the spelling and whether the variable was created before this line.",
+      "constant": "A const cannot be given another value. Use let.",
+      "call": "You are calling something that is not a function. Check the name before the brackets.",
+      "empty": "What stands before the dot is empty. Was the element found? Does it have such a property?",
+      "twice": "A variable with this name already exists. Remove the second let or const.",
+      "await": "await works only inside an async function.",
+      "syntax": "JavaScript cannot read the code. Look for a missing bracket, quote or comma."
     }
   },
   "placement": {

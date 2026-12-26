@@ -21,7 +21,7 @@ export type PageCheck =
   | { kind: "choice"; q: string; options: { text: string; right: boolean }[]; why: string }
   | { kind: "number"; q: string; answer: number; why: string }
   | { kind: "python"; q: string; start: string; tests: [string, string][]; hint: string; solution: string }
-  | { kind: "page"; q: string; start: string; tests: PageTest[]; hint: string; solution: string }
+  | { kind: "page" | "js"; q: string; start: string; tests: PageTest[]; hint: string; solution: string }
   | { kind: "sql"; q: string; start: string; solution: string; hint: string; ordered?: boolean; after?: string }
   | { kind: "git"; q: string; setup: readonly string[]; goals: PageGoal[]; hint: string; solution: readonly string[] };
 
@@ -103,7 +103,7 @@ export function StudyChecks({
               {check.kind === "choice" ? <Choice check={check} {...props} /> : null}
               {check.kind === "number" ? <NumberAnswer check={check} {...props} /> : null}
               {check.kind === "python" ? <PythonTask check={check} {...props} /> : null}
-              {check.kind === "page" ? <PageTask check={check} {...props} /> : null}
+              {check.kind === "page" || check.kind === "js" ? <PageTask check={check} {...props} /> : null}
               {check.kind === "sql" ? <SqlTask check={check} {...props} /> : null}
               {check.kind === "git" ? <GitTerminal {...check} onSolved={props.onSolved} /> : null}
             </li>
@@ -349,7 +349,7 @@ function Sample({ label, text }: { label: string; text: string }) {
   );
 }
 
-function PageTask({ check, storageKey, onSolved }: CheckProps<"page">) {
+function PageTask({ check, storageKey, onSolved }: CheckProps<"page" | "js">) {
   const t = useTranslations("study");
   const [code, setCode] = useDraft(storageKey, check.start);
   const [run, setRun] = useState<{ id: number; code: string } | null>(null);
@@ -364,7 +364,7 @@ function PageTask({ check, storageKey, onSolved }: CheckProps<"page">) {
 
   return (
     <div className="space-y-3">
-      <CodeEditor value={code} onChange={setCode} language="page" label={t("code")} onRun={submit} />
+      <CodeEditor value={code} onChange={setCode} language={check.kind} label={t("code")} onRun={submit} />
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" onClick={submit} disabled={!code.trim()}>
           <Play className="h-4 w-4" aria-hidden />
@@ -375,7 +375,7 @@ function PageTask({ check, storageKey, onSolved }: CheckProps<"page">) {
       {run ? (
         <PagePreview
           key={run.id}
-          html={run.code}
+          code={run.code}
           tests={check.tests}
           onResult={(results) => {
             setPassed(results);

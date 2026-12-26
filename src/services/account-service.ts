@@ -11,7 +11,7 @@ import { hashPassword, verifyPassword } from "@/lib/password";
  *   login:<email>  one row per recent failed sign-in
  */
 
-const CODE_TTL = 10 * 60_000;
+const CODE_TTL = 30 * 60_000;
 const RESEND_AFTER = 60_000;
 const DAY = 24 * 60 * 60_000;
 const MAX_ATTEMPTS = 5;

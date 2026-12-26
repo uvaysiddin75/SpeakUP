@@ -120,7 +120,7 @@
     "seeSubjects": "Barcha fanlar",
     "demoTitle": "Shu yerda sinab ko‘ring",
     "demoMath": "Surgichlarni suring va egri chiziqqa qarang.",
-    "subjectsTitle": "Yettita fan, bitta akkaunt",
+    "subjectsTitle": "To‘qqizta fan, bitta akkaunt",
     "subjectsSubtitle": "Istaganingizdan boshlang. Darslar qisqa, har birining oxirida darhol tekshiriladigan topshiriqlar bor.",
     "moreTitle": "Saytda yana",
     "more": {
@@ -251,8 +251,8 @@
     "password": "Parol (kamida 8 ta belgi)",
     "newPassword": "Yangi parol (kamida 8 ta belgi)",
     "code": "Xatdagi kod",
-    "codeSent": "Kod {email} manziliga yuborildi. Xat «Kirish» papkasida bo‘lmasa, «Spam» papkasini ko‘ring. Manzilda xato yo‘qligini tekshiring.",
-    "codeSentReset": "{email} bilan akkaunt bo‘lsa, kod yuborildi. «Spam» papkasini ham ko‘ring va manzilda xato yo‘qligini tekshiring.",
+    "codeSent": "Kod {email} manziliga yuborildi. Xat «Kirish» papkasida bo‘lmasa, «Spam» papkasini ko‘ring. Manzilda xato yo‘qligini tekshiring. Xat bir necha daqiqada kelishi mumkin. Kodni ikki marta so‘ragan bo‘lsangiz, eng yangisini kiriting.",
+    "codeSentReset": "{email} bilan akkaunt bo‘lsa, kod yuborildi. «Spam» papkasini ham ko‘ring va manzilda xato yo‘qligini tekshiring. Xat bir necha daqiqada kelishi mumkin. Kodni ikki marta so‘ragan bo‘lsangiz, eng yangisini kiriting.",
     "changeEmail": "Pochtani o‘zgartirish",
     "login": "Kirish",
     "register": "Akkaunt yaratish",
@@ -470,6 +470,17 @@
       "command": "Buyruq",
       "goals": "Nima qilish kerak",
       "restart": "Boshidan boshlash"
+    },
+    "console": "Dastur chiqaradi",
+    "again": "Yana ishga tushirish",
+    "jsErrors": {
+      "name": "Bunday nom yo‘q. Yozuvda xato yo‘qligini va o‘zgaruvchi shu qatordan oldin yaratilganini tekshiring.",
+      "constant": "const ga boshqa qiymat berib bo‘lmaydi. let ishlating.",
+      "call": "Funksiya bo‘lmagan narsani chaqiryapsiz. Qavsdan oldingi nomni tekshiring.",
+      "empty": "Nuqtadan oldingi narsa bo‘sh. Element topildimi? Bunday xossa bormi?",
+      "twice": "Bunday nomli o‘zgaruvchi allaqachon bor. Ikkinchi let yoki const ni olib tashlang.",
+      "await": "await faqat async funksiya ichida ishlaydi.",
+      "syntax": "JavaScript kodni o‘qiy olmayapti. Tushib qolgan qavs, qo‘shtirnoq yoki vergulni qidiring."
     }
   },
   "placement": {
