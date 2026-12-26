@@ -34,7 +34,7 @@ export default async function WritingTaskPage({
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <Link
-        href={`/writing/${type}`}
+        href={`/writing/${type}?level=${base.level}`}
         className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden />
