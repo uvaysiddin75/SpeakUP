@@ -11,7 +11,6 @@ export const CEFR_LEVELS = LEVEL_META.map((level) => ({
   slug: level.slug,
   name: level.name,
   description: level.description,
-  topicsCount: 0,
 }));
 
 export const FEATURES = [

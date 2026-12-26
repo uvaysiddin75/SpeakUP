@@ -324,6 +324,21 @@ A lecture on nothing much|Лекция о пустяке|Arzimas narsa haqida ma
 Mediate a quarrel|Помирите спорщиков|Urishganlarni yarashtiring
 The unanswerable question|Вопрос без ответа|Javobsiz savol
 Your last word|Ваше последнее слово|So‘nggi so‘zingiz
+Look back from the future, and forward from the past.|Смотрим назад из будущего и вперёд из прошлого.|Kelajakdan orqaga, o‘tmishdan oldinga qaraymiz.
+Conditions, wishes and preferences that are not true.|Условия, желания и предпочтения, которых на самом деле нет.|Aslida bo‘lmagan shart, istak va xohishlar.
+Reports, rumours and actions without a doer.|Пересказ, слухи и действия без деятеля.|O‘zga gap, mish-mish va bajaruvchisi aytilmagan ishlar.
+Shorter, clearer and with the right word in focus.|Короче, яснее и с нужным словом в центре внимания.|Qisqaroq, aniqroq va kerakli so‘z diqqat markazida.
+Small words that change the meaning.|Маленькие слова, которые меняют смысл.|Ma’noni o‘zgartiradigan kichik so‘zlar.
+Change the order, add weight, say it with force.|Измените порядок слов, добавьте вес, скажите сильно.|So‘z tartibini o‘zgartiring, urg‘u bering, kuchli ayting.
+Say the same with fewer words.|То же самое, но меньше слов.|Xuddi shu ma’no, lekin kamroq so‘z.
+Conditions and wishes without the usual words.|Условия и желания без привычных слов.|Odatiy so‘zlarsiz shart va istaklar.
+Sound careful, polite, doubtful or slightly annoyed.|Звучать осторожно, вежливо, с сомнением или с лёгким раздражением.|Ehtiyotkor, muloyim, shubhali yoki biroz norozi eshitilish.
+Write like someone who chooses every word.|Пишите как человек, который выбирает каждое слово.|Har bir so‘zni tanlaydigan odamdek yozing.
+Decide where the weight falls.|Решайте, на какое слово падает вес.|Urg‘u qayerga tushishini o‘zingiz hal qiling.
+Step back politely, give way elegantly.|Вежливо держать дистанцию и красиво уступать.|Muloyim masofa saqlash va chiroyli yon berish.
+Exactly, roughly, or rather less than you'd think.|Точно, примерно или меньше, чем кажется.|Aniq, taxminan yoki o‘ylaganingizdan kamroq.
+From a contract to a chat, with the same grammar.|От договора до болтовни с одной и той же грамматикой.|Shartnomadan suhbatgacha, bitta grammatika bilan.
+The word that fits, and no other.|Единственное слово, которое подходит.|Aynan mos keladigan yagona so‘z.
 `;
 
 const TITLES = new Map(

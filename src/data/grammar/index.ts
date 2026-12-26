@@ -63,6 +63,12 @@ export const GRAMMAR: Record<string, GrammarUnit<FullLesson>[]> = {
   c2: complete([C2_1, C2_2, C2_3, C2_4, C2_5]),
 };
 
+export function countLessons(level: string) {
+  return (GRAMMAR[level] ?? []).reduce((sum, unit) => sum + unit.lessons.length, 0);
+}
+
+export const LESSON_COUNT = Object.keys(GRAMMAR).reduce((sum, level) => sum + countLessons(level), 0);
+
 const LESSONS = new Map(
   Object.entries(GRAMMAR).flatMap(([level, units]) =>
     units.flatMap((unit) => unit.lessons.map((lesson) => [lesson.slug, { level, lesson }] as const)),

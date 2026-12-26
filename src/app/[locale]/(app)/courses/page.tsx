@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { countLessons } from "@/data/grammar";
 import { CEFR_LEVELS } from "@/lib/constants";
 import { LevelCard } from "@/components/ui/level-card";
 import { getLevelAccess } from "@/services/level-access";
@@ -28,7 +29,7 @@ export default async function CoursesPage({
             code={level.code}
             name={tHome(`levels.${level.code}.name`)}
             description={tHome(`levels.${level.code}.description`)}
-            topicsLabel={tHome("topics", { count: level.topicsCount })}
+            topicsLabel={tHome("lessons", { count: countLessons(level.slug) })}
             href={`/courses/${level.slug}`}
             progress={access[level.slug].percent}
             locked={!access[level.slug].open || !access[level.slug].ready}

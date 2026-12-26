@@ -23,6 +23,7 @@ import type { DashboardProgress } from "@/services/progress-service";
 import { cn } from "@/lib/utils";
 import { useLocale } from "next-intl";
 import { translateActivity, useUi } from "@/i18n/ui";
+import { formatDateTime, formatLearningTime } from "@/lib/format";
 
 const SKILL_ICONS: Record<string, typeof Languages> = {
   grammar: SpellCheck2,
@@ -47,21 +48,6 @@ function greeting() {
   if (hour < 12) return "Good morning";
   if (hour < 18) return "Good afternoon";
   return "Good evening";
-}
-
-function formatLearningTime(sec: number) {
-  const h = Math.floor(sec / 3600);
-  const m = Math.floor((sec % 3600) / 60);
-  if (h <= 0) return `${m}m`;
-  return `${h}h ${m}m`;
-}
-
-function formatActivityTime(iso: string) {
-  try {
-    return new Date(iso).toLocaleString();
-  } catch {
-    return iso;
-  }
 }
 
 export function DashboardClient({
@@ -269,7 +255,7 @@ export function DashboardClient({
                   <div className="rounded-xl bg-muted/70 px-3 py-2">
                     <p className="text-xs text-muted-foreground">{u("Learning time")}</p>
                     <p className="font-semibold">
-                      {formatLearningTime(data.learningTimeSec)}
+                      {formatLearningTime(data.learningTimeSec, u)}
                     </p>
                   </div>
                 </div>
@@ -357,7 +343,7 @@ export function DashboardClient({
                       ) : null}
                     </div>
                     <p className="text-[11px] text-muted-foreground">
-                      {formatActivityTime(item.createdAt)}
+                      {formatDateTime(item.createdAt, locale)}
                     </p>
                   </div>
                 ))
