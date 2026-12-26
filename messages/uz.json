@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "SpeakUp: ingliz tili, dasturlash va matematika",
-    "description": "O‘zbek, rus va ingliz tillarida qisqa darslar: ingliz tili A1 dan C2 gacha, Python, saytlar, matematika va kiberxavfsizlik."
+    "description": "O‘zbek, rus va ingliz tillarida qisqa darslar: ingliz tili A1 dan C2 gacha, Python, saytlar, ma’lumotlar bazasi, Git, matematika va kiberxavfsizlik."
   },
   "common": {
     "appName": "SpeakUp",
@@ -111,7 +111,7 @@
     "seeSubjects": "Barcha fanlar",
     "demoTitle": "Shu yerda sinab ko‘ring",
     "demoMath": "Surgichlarni suring va egri chiziqqa qarang.",
-    "subjectsTitle": "Beshta fan, bitta akkaunt",
+    "subjectsTitle": "Yettita fan, bitta akkaunt",
     "subjectsSubtitle": "Istaganingizdan boshlang. Darslar qisqa, har birining oxirida darhol tekshiriladigan topshiriqlar bor."
   },
   "footer": {
@@ -423,6 +423,34 @@
     "caesar": {
       "text": "Xabaringiz (lotin harflarida)",
       "shift": "kalit"
+    },
+    "sql": {
+      "tables": "Kitob do‘koni jadvallari",
+      "loading": "Ma’lumotlar bazasi yuklanmoqda. Birinchi marta bir necha soniya ketadi.",
+      "failed": "Ma’lumotlar bazasi yuklanmadi. Internetni tekshirib, tugmani yana bosing.",
+      "check": "So‘rovni tekshirish",
+      "rows": "{count} ta qator",
+      "changed": "Tayyor. O‘zgargan qatorlar: {count}",
+      "nothing": "Tayyor. Ko‘rsatadigan narsa yo‘q.",
+      "right": "To‘g‘ri! So‘rov boshqa ma’lumotlarda ham ishladi.",
+      "wrong": "Hali emas: natija boshqacha.",
+      "chance": "Bu jadvallarga mos, boshqalariga emas. So‘rov har qanday ma’lumotda ishlashi kerak, javobni qo‘lda yozmang.",
+      "errors": {
+        "noTable": "Bunday jadval yo‘q. books, customers va orders bor.",
+        "noColumn": "Bunday ustun yo‘q. Nomini tekshiring, matnni bitta qo‘shtirnoqqa oling.",
+        "syntax": "Baza so‘rovni o‘qiy olmayapti. Ko‘rsatilgan joy yonida yetishmagan vergul, qavs yoki so‘zni qidiring.",
+        "ambiguous": "Bunday ustun ikki jadvalda bor. Aniqlashtiring: books.id",
+        "aggregate": "COUNT, SUM, AVG ni WHERE da yozib bo‘lmaydi. GROUP BY dan keyin HAVING ishlating.",
+        "unique": "Bunday qiymat bor, u takrorlanmasligi kerak.",
+        "foreign": "Qator mavjud bo‘lmagan qatorga ishora qilyapti yoki boshqalar unga ishora qilib turibdi.",
+        "notNull": "Bu ustun bo‘sh bo‘lishi mumkin emas."
+      }
+    },
+    "git": {
+      "empty": "Buyruqni yozib Enter bosing. ↑ oldingisini qaytaradi.",
+      "command": "Buyruq",
+      "goals": "Nima qilish kerak",
+      "restart": "Boshidan boshlash"
     }
   },
   "placement": {

@@ -960,3 +960,23 @@ a:hover > .card-hover,
   --primary-hover: #ffbccf;
   --ring: #ff9dbb;
 }
+[data-subject="sql"] {
+  --primary: #0f6b6b;
+  --primary-hover: #0a5353;
+  --ring: #0f6b6b;
+}
+.dark [data-subject="sql"] {
+  --primary: #79d3cf;
+  --primary-hover: #a3e3e0;
+  --ring: #79d3cf;
+}
+[data-subject="git"] {
+  --primary: #8a5a00;
+  --primary-hover: #6d4700;
+  --ring: #8a5a00;
+}
+.dark [data-subject="git"] {
+  --primary: #f0c36b;
+  --primary-hover: #f6d694;
+  --ring: #f0c36b;
+}

@@ -1,13 +1,17 @@
-import { say, type Block } from "@/data/study";
+import { say, type Block, type CourseLanguage } from "@/data/study";
 import { highlight } from "@/components/study/highlight";
+import { GitTerminal } from "@/components/study/git-terminal";
+import { ShopTables } from "@/components/study/shop-tables";
+import { SqlExample } from "@/components/study/sql";
 import { PythonExample } from "@/components/study/python-example";
 import { PagePreview } from "@/components/study/page-preview";
 import { Widget } from "@/components/study/widgets";
 
 /** The teaching part of a lesson. `code` in backticks inside a text is shown as code. */
-export function Blocks({ blocks, locale, language }: { blocks: readonly Block[]; locale: string; language: "python" | "page" | null }) {
+export function Blocks({ blocks, locale, language }: { blocks: readonly Block[]; locale: string; language?: CourseLanguage }) {
   return (
     <div className="space-y-5 text-[1.0625rem] leading-relaxed">
+      {language === "sql" ? <ShopTables /> : null}
       {blocks.map((block, index) => {
         if ("h" in block) {
           return (
@@ -25,10 +29,12 @@ export function Blocks({ blocks, locale, language }: { blocks: readonly Block[];
           );
         }
         if ("widget" in block) return <Widget key={index} name={block.widget} />;
+        if ("terminal" in block) return <GitTerminal key={index} setup={block.terminal} />;
+        if (language === "sql") return <SqlExample key={index} code={block.code} />;
         if (language === "python") return <PythonExample key={index} code={block.code} />;
         return (
           <div key={index} className="space-y-3">
-            <pre className="code-surface overflow-x-auto rounded-xl p-4">{highlight(block.code, "page")}</pre>
+            <pre className="code-surface overflow-x-auto rounded-xl p-4">{highlight(block.code, language ?? "page")}</pre>
             {language === "page" ? <PagePreview html={block.code} /> : null}
           </div>
         );

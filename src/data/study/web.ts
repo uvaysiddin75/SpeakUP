@@ -2,6 +2,7 @@ import type { Course } from "./types";
 
 export const WEB: Course = {
   slug: "web",
+  language: "page",
   title: ["Websites: HTML, CSS, JavaScript", "Сайты: HTML, CSS, JavaScript", "Saytlar: HTML, CSS, JavaScript"],
   description: [
     "Build pages, make them beautiful and bring them to life. You see the result at once.",

@@ -47,6 +47,17 @@ function translate(check: Check, locale: string, seed: string): PageCheck {
         hint: say(locale, check.hint),
         solution: check.solution,
       };
+    case "sql":
+      return { ...check, q, hint: say(locale, check.hint) };
+    case "git":
+      return {
+        kind: "git",
+        q,
+        setup: check.setup,
+        goals: check.goals.map(([goal, says]) => ({ goal, says: say(locale, says) })),
+        hint: say(locale, check.hint),
+        solution: check.solution,
+      };
   }
 }
 
@@ -76,7 +87,7 @@ export default async function StudyLessonPage({ params }: Props) {
       <Blocks
         blocks={lesson.blocks}
         locale={locale}
-        language={course.slug === "python" ? "python" : course.slug === "web" ? "page" : null}
+        language={course.language}
       />
 
       <StudyChecks
