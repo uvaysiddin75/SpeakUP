@@ -6,7 +6,7 @@
 export const PASSING_SCORE = 70;
 
 /** Levels whose lessons are written and checked. The others show "coming soon". */
-export const READY_LEVELS: readonly string[] = ["a1", "a2", "b1"];
+export const READY_LEVELS: readonly string[] = ["a1", "a2", "b1", "b2"];
 
 export const QUIZ_QUESTION_COUNTS = {
   SUBTOPIC: 20,

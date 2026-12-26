@@ -102,6 +102,8 @@ export async function publishUnit(prisma: PrismaClient, slug: string, unitIndex:
     title: unit.title,
     description: unit.description,
     order: unitIndex + 1,
+    difficulty:
+      slug === "a1" ? ("EASY" as const) : slug === "a2" || slug === "b1" ? ("MEDIUM" as const) : ("HARD" as const),
     isPublished: true,
   };
   const topic = await prisma.topic.upsert({

@@ -40,7 +40,7 @@
   },
   "home": {
     "heroTitle": "Ingliz tilida xatodan qo‘rqmay yozing va gapiring",
-    "heroSubtitle": "SpeakUp ingliz tilini o‘zbek va rus tillarida tushuntiradi: 80 ta grammatika darsi, matnlar, tinglash, gapirish va xatolari tekshiriladigan yozish.",
+    "heroSubtitle": "SpeakUp ingliz tilini o‘zbek va rus tillarida tushuntiradi: {count} ta grammatika darsi, matnlar, tinglash, gapirish va xatolari tekshiriladigan yozish.",
     "startLearning": "O‘qishni boshlash",
     "exploreCourses": "Darslarni ko‘rish",
     "whyTitle": "Oltita ko‘nikma bir joyda",

@@ -1,14 +1,32 @@
 import { createHash } from "node:crypto";
-import type { PrismaClient } from "@prisma/client";
+import type { CefrCode, PrismaClient } from "@prisma/client";
 import { A1_LISTENING, A1_READING } from "@/data/texts/a1";
 import { A2_LISTENING, A2_READING } from "@/data/texts/a2";
 import { B1_LISTENING, B1_READING } from "@/data/texts/b1";
-import { A1_SPEAKING, A2_SPEAKING, B1_SPEAKING } from "@/data/texts/speaking";
+import { B2_LISTENING, B2_READING, B2_SPEAKING } from "@/data/texts/b2";
+import { A1_SPEAKING, A2_SPEAKING, B1_SPEAKING, type SpeakingItem } from "@/data/texts/speaking";
 import type { PracticeText } from "@/data/texts/types";
 import { PASSING_SCORE } from "@/lib/curriculum";
 
 function stableId(prefix: string, key: string) {
   return `${prefix}_${createHash("sha256").update(key).digest("hex").slice(0, 24)}`;
+}
+
+const LEVELS: {
+  code: CefrCode;
+  reading: PracticeText[];
+  listening: PracticeText[];
+  speaking: SpeakingItem[];
+}[] = [
+  { code: "A1", reading: A1_READING, listening: A1_LISTENING, speaking: A1_SPEAKING },
+  { code: "A2", reading: A2_READING, listening: A2_LISTENING, speaking: A2_SPEAKING },
+  { code: "B1", reading: B1_READING, listening: B1_LISTENING, speaking: B1_SPEAKING },
+  { code: "B2", reading: B2_READING, listening: B2_LISTENING, speaking: B2_SPEAKING },
+];
+
+function difficultyOf(level: CefrCode) {
+  if (level === "A1") return "EASY" as const;
+  return level === "A2" || level === "B1" ? ("MEDIUM" as const) : ("HARD" as const);
 }
 
 /** Publishes the written reading and listening texts and hides the generated ones. */
@@ -18,7 +36,7 @@ export async function publishTexts(prisma: PrismaClient) {
 
   async function publish(
     kind: "reading" | "listening",
-    levelCode: "A1" | "A2" | "B1",
+    levelCode: CefrCode,
     item: PracticeText,
     order: number,
   ) {
@@ -28,7 +46,7 @@ export async function publishTexts(prisma: PrismaClient) {
       title: item.title,
       description: null,
       vocabulary,
-      difficulty: levelCode === "A1" ? ("EASY" as const) : ("MEDIUM" as const),
+      difficulty: difficultyOf(levelCode),
       order,
       isPublished: true,
     };
@@ -103,14 +121,10 @@ export async function publishTexts(prisma: PrismaClient) {
     ]);
   }
 
-  const jobs = [
-    ...A1_READING.map((item, i) => () => publish("reading", "A1", item, i + 1)),
-    ...A2_READING.map((item, i) => () => publish("reading", "A2", item, i + 1)),
-    ...A1_LISTENING.map((item, i) => () => publish("listening", "A1", item, i + 1)),
-    ...A2_LISTENING.map((item, i) => () => publish("listening", "A2", item, i + 1)),
-    ...B1_READING.map((item, i) => () => publish("reading", "B1", item, i + 1)),
-    ...B1_LISTENING.map((item, i) => () => publish("listening", "B1", item, i + 1)),
-  ];
+  const jobs = LEVELS.flatMap(({ code, reading, listening }) => [
+    ...reading.map((item, i) => () => publish("reading", code, item, i + 1)),
+    ...listening.map((item, i) => () => publish("listening", code, item, i + 1)),
+  ]);
   for (let i = 0; i < jobs.length; i += 4) {
     await Promise.all(jobs.slice(i, i + 4).map((job) => job()));
   }
@@ -127,11 +141,9 @@ export async function publishTexts(prisma: PrismaClient) {
     data: { isPublished: false },
   });
 
-  const speaking = [
-    ...A1_SPEAKING.map((item, i) => ({ item, levelCode: "A1" as const, order: i + 1 })),
-    ...A2_SPEAKING.map((item, i) => ({ item, levelCode: "A2" as const, order: i + 1 })),
-    ...B1_SPEAKING.map((item, i) => ({ item, levelCode: "B1" as const, order: i + 1 })),
-  ];
+  const speaking = LEVELS.flatMap(({ code, speaking: items }) =>
+    items.map((item, i) => ({ item, levelCode: code, order: i + 1 })),
+  );
   const tasks = await prisma.$transaction(
     speaking.map(({ item, levelCode, order }) => {
       const data = {
@@ -143,7 +155,7 @@ export async function publishTexts(prisma: PrismaClient) {
         exampleAnswer: item.example,
         timerSec: item.seconds,
         tips: null,
-        difficulty: levelCode === "A1" ? ("EASY" as const) : ("MEDIUM" as const),
+        difficulty: difficultyOf(levelCode),
         order,
         isPublished: true,
       };

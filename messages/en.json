@@ -40,7 +40,7 @@
   },
   "home": {
     "heroTitle": "Write and speak English without fear of mistakes",
-    "heroSubtitle": "SpeakUp explains English in Russian and Uzbek: 80 grammar lessons, reading, listening, speaking, and writing with your mistakes checked.",
+    "heroSubtitle": "SpeakUp explains English in Russian and Uzbek: {count} grammar lessons, reading, listening, speaking, and writing with your mistakes checked.",
     "startLearning": "Start learning",
     "exploreCourses": "See the lessons",
     "whyTitle": "Six skills in one place",
