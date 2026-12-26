@@ -1,5 +1,6 @@
 "use client";
 
+import { Scene } from "@/components/scene/scene";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { Search } from "lucide-react";
@@ -139,8 +140,9 @@ export function SkillHub({ title, subtitle, items }: SkillHubProps) {
         levelCode={levelComplete ?? ""}
       />
       <div
-        className="speakup-hero-panel overflow-hidden rounded-3xl p-6 sm:p-8"
+        className="speakup-hero-panel relative overflow-hidden rounded-3xl p-6 sm:p-8 [&>:not(canvas)]:relative"
       >
+        <Scene name="suzani" />
         <p className="text-sm font-medium text-white/80">{u("SpeakUp Skills")}</p>
         <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
           {title}

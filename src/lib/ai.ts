@@ -1,6 +1,6 @@
 /** Any service with an OpenAI-style API works; Groq has a free plan. */
 function aiSettings() {
-  const key = process.env.AI_API_KEY ?? process.env.GROQ_API_KEY;
+  const key = (process.env.AI_API_KEY || process.env.GROQ_API_KEY)?.trim();
   if (!key) return null;
   return {
     key,
@@ -15,6 +15,30 @@ function aiSettings() {
 
 export function isAiConfigured() {
   return aiSettings() !== null;
+}
+
+export type AiCheck = { model: string; ok: boolean; status: number | null; ms: number };
+
+/** Asks every model for one word. For the admin page: says which of them answer and why the others don't. */
+export async function checkAi(): Promise<AiCheck[] | null> {
+  const settings = aiSettings();
+  if (!settings) return null;
+  return Promise.all(
+    settings.models.map(async (model) => {
+      const started = Date.now();
+      const response = await fetch(`${settings.url}/chat/completions`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${settings.key}` },
+        body: JSON.stringify({
+          model,
+          messages: [{ role: "user", content: "Reply with the word: ready" }],
+          max_completion_tokens: 200,
+        }),
+        signal: AbortSignal.timeout(20_000),
+      }).catch(() => null);
+      return { model, ok: Boolean(response?.ok), status: response?.status ?? null, ms: Date.now() - started };
+    }),
+  );
 }
 
 /** A strict JSON schema: every property is required and nothing else is allowed. */

@@ -61,6 +61,7 @@ export function LearningSessionTracker({
 
     const onVisibility = () => {
       if (document.visibilityState === "hidden") end();
+      else if (!sessionIdRef.current) void start();
     };
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("pagehide", end);

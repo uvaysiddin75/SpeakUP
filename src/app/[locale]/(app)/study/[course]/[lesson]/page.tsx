@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { auth } from "@/auth";
 import { Blocks } from "@/components/study/blocks";
+import { LearningSessionTracker } from "@/components/progress/learning-session-tracker";
 import { StudyChecks, type PageCheck } from "@/components/study/study-checks";
 import { findStudyLesson, movedLesson, say, type Check } from "@/data/study";
 import { Link, redirect } from "@/i18n/navigation";
@@ -80,6 +81,7 @@ export default async function StudyLessonPage({ params }: Props) {
 
   return (
     <article data-subject={course.slug} className="mx-auto max-w-3xl space-y-10">
+      <LearningSessionTracker kind="study" entityId={`${course.slug}/${lesson.slug}`} />
       <header>
         <Link href={`/study/${course.slug}`} className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
           <ArrowLeft className="h-4 w-4" aria-hidden />

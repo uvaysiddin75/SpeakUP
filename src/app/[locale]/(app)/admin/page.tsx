@@ -1,3 +1,4 @@
+import { isAiConfigured } from "@/lib/ai";
 import { GRAMMAR } from "@/data/grammar";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
@@ -6,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { AiCard } from "@/components/admin/ai-card";
 import { PublishLessonsButton } from "@/components/admin/publish-lessons-button";
 import { prisma } from "@/lib/prisma";
 import { getAdminSummary, getAdminUserProgressList } from "@/services/progress-service";
@@ -116,6 +118,8 @@ export default async function AdminPage({
           </Button>
         </div>
       </div>
+
+      <AiCard configured={isAiConfigured()} />
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Users" value={summary?.users ?? 0} />

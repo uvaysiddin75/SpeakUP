@@ -187,6 +187,26 @@ h1.font-display {
   animation-delay: calc(var(--ring-index) * 160ms);
 }
 
+.logo-mark rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: voice-rise 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--bar) * 0.12s) backwards;
+}
+.group\/logo:hover .logo-mark rect {
+  animation: voice-talk 0.7s ease-in-out calc(var(--bar) * 0.09s) 2;
+}
+
+@keyframes voice-rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes voice-talk {
+  50% {
+    transform: scaleY(0.45);
+  }
+}
+
 @keyframes stitch {
   from {
     stroke-dashoffset: 1;
@@ -765,6 +785,10 @@ a:hover > .card-hover,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .logo-mark rect {
+    animation: none !important;
+  }
+
   .suzani path,
   .suzani circle {
     animation: none;

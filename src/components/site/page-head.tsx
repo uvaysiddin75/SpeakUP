@@ -1,10 +1,21 @@
-import { Suzani } from "@/components/ui/suzani";
+import { Scene } from "@/components/scene/scene";
+import type { SceneName } from "@/components/scene/scenes";
 
 /** The dark band that opens every information page. */
-export function PageHead({ title, lead, children }: { title: string; lead?: string; children?: React.ReactNode }) {
+export function PageHead({
+  title,
+  lead,
+  scene = "suzani",
+  children,
+}: {
+  title: string;
+  lead?: string;
+  scene?: SceneName;
+  children?: React.ReactNode;
+}) {
   return (
     <header className="speakup-hero-panel relative -mt-20 overflow-hidden pt-20 text-white print:hidden">
-      <Suzani className="absolute -right-56 top-1/2 w-[36rem] -translate-y-1/2 text-[#c98bd0]/30 lg:-right-32" />
+      <Scene name={scene} />
       <div className="relative mx-auto max-w-5xl px-4 pb-12 pt-12 sm:px-6 lg:pb-16 lg:pt-16">
         <h1 className="max-w-3xl font-loud text-[clamp(1.75rem,6vw,2.75rem)] font-bold leading-tight tracking-tight text-balance">
           {title}

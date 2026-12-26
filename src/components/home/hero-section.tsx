@@ -1,14 +1,14 @@
 import { useTranslations } from "next-intl";
 import { HeroDemo } from "@/components/home/hero-demo";
 import { Button } from "@/components/ui/button";
-import { Suzani } from "@/components/ui/suzani";
+import { Scene } from "@/components/scene/scene";
 import { Link } from "@/i18n/navigation";
 
 export function HeroSection() {
   const t = useTranslations("home");
   return (
     <section className="speakup-hero-panel relative -mt-20 overflow-hidden pt-20 text-white">
-      <Suzani className="absolute -bottom-40 -right-56 w-[44rem] text-[#c98bd0]/30 lg:-right-52 lg:bottom-auto lg:top-1/2 lg:w-[58rem] lg:-translate-y-1/2 lg:text-[#c98bd0]/45" />
+      <Scene name="night" />
       <div className="relative mx-auto grid max-w-7xl gap-12 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14 lg:px-8 lg:pb-24 lg:pt-20">
         <div>
           <h1 className="font-loud text-[clamp(1.85rem,7.4vw,3.2rem)] font-bold leading-[1.08] tracking-tight text-balance">

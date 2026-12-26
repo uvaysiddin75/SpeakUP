@@ -27,7 +27,7 @@ export default async function LibraryPage({ params }: { params: Promise<{ locale
 
   return (
     <>
-      <PageHead title={t("title")} lead={t("lead", { own: OWN_BOOKS.length, free: FREE_BOOKS.length })} />
+      <PageHead title={t("title")} lead={t("lead", { own: OWN_BOOKS.length, free: FREE_BOOKS.length })} scene="night" />
       <PageBody>
         <section>
           <h2 className="font-display text-2xl font-bold sm:text-3xl">{t("own")}</h2>
