@@ -24,9 +24,9 @@ const TEXT: Record<Locale, { subject: (code: string) => string; body: (code: str
   },
 };
 
-export async function sendCodeEmail(to: string, code: string, locale: Locale) {
+function connect() {
   const port = Number(process.env.SMTP_PORT ?? 465);
-  const transport = nodemailer.createTransport({
+  return nodemailer.createTransport({
     host: process.env.SMTP_HOST ?? "smtp.gmail.com",
     port,
     secure: port === 465,
@@ -34,8 +34,40 @@ export async function sendCodeEmail(to: string, code: string, locale: Locale) {
     connectionTimeout: 10_000,
     socketTimeout: 15_000,
   });
-  await transport.sendMail({
-    from: `SpeakUp <${process.env.EMAIL_FROM ?? process.env.SMTP_USER}>`,
+}
+
+const sender = () => `SpeakUp <${process.env.EMAIL_FROM ?? process.env.SMTP_USER}>`;
+
+export type Letter = { to: string; subject: string; text: string; stopUrl: string };
+
+/** Sends letters one after another and stops when the time is over. Says for each one whether it has left. */
+export async function sendLetters(letters: Letter[], deadline: number) {
+  const transport = connect();
+  const sent: boolean[] = [];
+  for (const { to, subject, text, stopUrl } of letters) {
+    if (Date.now() > deadline) break;
+    try {
+      await transport.sendMail({
+        from: sender(),
+        to,
+        subject,
+        text,
+        // Mail programs show their own unsubscribe button from these two lines.
+        headers: { "List-Unsubscribe": `<${stopUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+      });
+      sent.push(true);
+    } catch (error) {
+      console.error("letter:", error instanceof Error ? error.message.slice(0, 200) : "failed");
+      sent.push(false);
+    }
+  }
+  transport.close();
+  return sent;
+}
+
+export async function sendCodeEmail(to: string, code: string, locale: Locale) {
+  await connect().sendMail({
+    from: sender(),
     to,
     // The code in the subject keeps Gmail from hiding the letter inside an older conversation.
     subject: TEXT[locale].subject(code),

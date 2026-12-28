@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DashboardClient } from "@/components/dashboard/dashboard-client";
+import { InstallStrip } from "@/components/app/install";
 import { RatingStrip } from "@/components/league/rating-strip";
 import { SubjectList } from "@/components/study/subject-list";
 import { Button } from "@/components/ui/button";
@@ -72,6 +73,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
     <DashboardClient
       subjects={
         <>
+          <InstallStrip />
           <RatingStrip />
           <section>
             <h2 className="mb-3 font-display text-xl font-bold">{t("nav.subjects")}</h2>

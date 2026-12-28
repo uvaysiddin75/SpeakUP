@@ -1,5 +1,10 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { auth } from "@/auth";
+import { InstallCard } from "@/components/app/install";
+import { RemindersCard } from "@/components/reminders/reminders-card";
 import { translateUi } from "@/i18n/ui";
+import { isEmailConfigured } from "@/lib/mailer";
+import { getReminders } from "@/services/reminder-service";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { ThemeSwitcher } from "@/components/ui/theme-switcher";
 import { SignOutCard } from "@/components/settings/sign-out-card";
@@ -13,6 +18,7 @@ export default async function SettingsPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const session = await auth();
   const t = await getTranslations("pages.settings");
   const tTheme = await getTranslations("theme");
   const tLang = await getTranslations("language");
@@ -55,6 +61,12 @@ export default async function SettingsPage({
             <SoundSettingsPanel />
           </CardContent>
         </Card>
+
+        <InstallCard />
+
+        {session?.user?.id && isEmailConfigured() ? (
+          <RemindersCard initial={await getReminders(session.user.id)} email={session.user.email ?? ""} />
+        ) : null}
 
         <SignOutCard />
       </div>
