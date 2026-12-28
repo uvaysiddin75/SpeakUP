@@ -15,8 +15,15 @@ export type Paper = {
   note: string;
 };
 
-/** A decorative one, written for the site. Not the signature that he puts on documents. */
-const SIGNATURE = "Uvaysiddin";
+type Point = readonly [x: number, y: number];
+/** The author's signature, invented for the site. It is not the one that he puts on documents. */
+// prettier-ignore
+const SIGNATURE: readonly Point[] = [
+  [40, -20], [34, 30], [36, 80], [62, 98], [92, 60], [112, -10], [118, -36], [108, 40], [116, 90], [140, 70],
+  [168, 10], [196, -50], [190, -66], [168, -20], [156, 50], [172, 84], [204, 40], [232, -30], [230, -48],
+  [212, -10], [202, 54], [216, 76], [250, 60], [330, 44], [300, 84], [170, 128], [40, 146], [20, 128],
+  [120, 100], [320, 84], [470, 70],
+];
 
 /** A4, landscape. Everything is drawn in these units and scaled to the canvas. */
 export const PAPER = { width: 1240, height: 877 };
@@ -24,14 +31,12 @@ const INK = "#2a1433";
 const PLUM = "#7b2a7f";
 const ORANGE = "#ff9c55";
 const LOUD = '"Unbounded Variable", sans-serif';
-const PEN = '"Caveat Variable", cursive';
 const TEXT = '"Onest Variable", sans-serif';
 
 export const loadFonts = (paper: Paper) =>
   Promise.all([
     document.fonts.load(`800 60px ${LOUD}`, paper.title + paper.name + paper.subject),
     document.fonts.load(`600 24px ${LOUD}`, "SpeakUp"),
-    document.fonts.load(`700 60px ${PEN}`, SIGNATURE),
     document.fonts.load(`400 24px ${TEXT}`, Object.values(paper).join("")),
     document.fonts.load(`600 24px ${TEXT}`, Object.values(paper).join("")),
   ]);
@@ -54,6 +59,50 @@ function rosette(ctx: CanvasRenderingContext2D, x: number, y: number, size: numb
     ctx.stroke();
   });
   ctx.restore();
+}
+
+/** Draws a smooth line through the points like a pen: thick when it goes down, thin when it goes fast. */
+function pen(ctx: CanvasRenderingContext2D, points: readonly Point[], width: number) {
+  const STEPS = 16;
+  const mix = (p: Point, q: Point, from: number, to: number, t: number): Point => {
+    const part = to === from ? 0 : (t - from) / (to - from);
+    return [p[0] + (q[0] - p[0]) * part, p[1] + (q[1] - p[1]) * part];
+  };
+  const gap = (p: Point, q: Point) => Math.max(0.001, Math.sqrt(Math.hypot(q[0] - p[0], q[1] - p[1])));
+  const path: Point[] = [];
+  // A centripetal Catmull-Rom curve: it goes through every point and makes no loops of its own.
+  for (let i = 0; i < points.length - 1; i++) {
+    const b = points[i]!;
+    const c = points[i + 1]!;
+    const a = points[i - 1] ?? b;
+    const d = points[i + 2] ?? c;
+    const t1 = gap(a, b);
+    const t2 = t1 + gap(b, c);
+    const t3 = t2 + gap(c, d);
+    for (let step = 0; step < STEPS; step++) {
+      const t = t1 + ((t2 - t1) * step) / STEPS;
+      const left = mix(a, b, 0, t1, t);
+      const middle = mix(b, c, t1, t2, t);
+      const right = mix(c, d, t2, t3, t);
+      path.push(mix(mix(left, middle, 0, t2, t), mix(middle, right, t1, t3, t), t1, t2, t));
+    }
+  }
+  path.push(points[points.length - 1]!);
+  ctx.lineCap = "round";
+  let current = width;
+  for (let i = 1; i < path.length; i++) {
+    const from = path[i - 1]!;
+    const to = path[i]!;
+    const speed = Math.hypot(to[0] - from[0], to[1] - from[1]);
+    const down = (to[1] - from[1]) / (speed || 1);
+    current += (width * (1.05 + 0.35 * down - Math.min(0.55, speed * 0.055)) - current) * 0.18;
+    const edge = Math.min(1, i / 10, (path.length - i) / 26);
+    ctx.lineWidth = Math.max(0.5, current * (0.25 + 0.75 * edge));
+    ctx.beginPath();
+    ctx.moveTo(from[0], from[1]);
+    ctx.lineTo(to[0], to[1]);
+    ctx.stroke();
+  }
 }
 
 /** Writes one line and makes the letters smaller when it does not fit. */
@@ -139,28 +188,17 @@ export function drawCertificate(canvas: HTMLCanvasElement, paper: Paper) {
   ctx.fillStyle = "#6b5a72";
   line(ctx, paper.details, x, 540, (size) => `400 ${size}px ${TEXT}`, 25, room);
 
-  // The signature of the author, with a stroke of the pen under it
-  const signX = W - 100 - 260;
+  const signX = W - 90 - 260;
   ctx.save();
-  ctx.translate(signX + 8, 612);
-  ctx.rotate(-0.07);
-  ctx.fillStyle = "#1d2f8f";
-  ctx.font = `700 74px ${PEN}`;
-  ctx.fillText(SIGNATURE, 0, 0);
+  ctx.translate(signX + 4, 560);
+  ctx.scale(0.52, 0.52);
   ctx.strokeStyle = "#1d2f8f";
-  ctx.lineWidth = 2.6;
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.moveTo(266, -12);
-  ctx.bezierCurveTo(292, -14, 290, 16, 214, 18);
-  ctx.bezierCurveTo(140, 20, 60, 14, 14, 24);
-  ctx.bezierCurveTo(70, 18, 130, 27, 176, 27);
-  ctx.stroke();
+  pen(ctx, SIGNATURE, 5.4);
   ctx.restore();
   ctx.fillStyle = "#cdbfd3";
-  ctx.fillRect(signX, 640, 260, 1.5);
+  ctx.fillRect(signX, 648, 260, 1.5);
   ctx.fillStyle = "#6b5a72";
-  line(ctx, paper.author, signX, 666, (size) => `400 ${size}px ${TEXT}`, 19, 260);
+  line(ctx, paper.author, signX, 674, (size) => `400 ${size}px ${TEXT}`, 19, 260);
 
   for (const [label, value, at, space] of [
     [paper.dateLabel, paper.date, x, 210],
