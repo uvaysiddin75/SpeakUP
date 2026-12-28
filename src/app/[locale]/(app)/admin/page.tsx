@@ -10,6 +10,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AiCard } from "@/components/admin/ai-card";
 import { PublishLessonsButton } from "@/components/admin/publish-lessons-button";
 import { prisma } from "@/lib/prisma";
+import { formatDateTime } from "@/lib/format";
+import { getReminderInfo } from "@/services/reminder-service";
 import { getAdminSummary, getAdminUserProgressList } from "@/services/progress-service";
 
 async function safeCounts() {
@@ -65,6 +67,7 @@ export default async function AdminPage({
 
   const counts = await safeCounts();
   const users = await getAdminUserProgressList().catch(() => []);
+  const reminders = await getReminderInfo();
   const summary = await getAdminSummary().catch(() => null);
 
   const sections = [
@@ -120,6 +123,20 @@ export default async function AdminPage({
       </div>
 
       <AiCard configured={isAiConfigured()} />
+
+      <Card lang="ru">
+        <CardHeader>
+          <CardTitle>Напоминания на почту</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-1 text-sm">
+          <p>Включили учеников: {reminders.people}</p>
+          <p>
+            {reminders.last
+              ? `Последняя рассылка: ${formatDateTime(reminders.last.at, "ru")}. Отправлено: ${reminders.last.sent}, не ушло: ${reminders.last.failed}.`
+              : "Рассылки ещё не было. Она идёт каждый вечер между 19:00 и 20:00."}
+          </p>
+        </CardContent>
+      </Card>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Users" value={summary?.users ?? 0} />
