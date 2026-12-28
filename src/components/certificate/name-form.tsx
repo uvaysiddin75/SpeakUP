@@ -56,6 +56,7 @@ export function CertificateNameForm({
         hint={t("nameHint")}
         value={name}
         maxLength={60}
+        placeholder={pick(locale, ["Aziza Karimova", "Азиза Каримова", "Aziza Karimova"])}
         autoComplete="name"
         error={error === "badName" ? t("badName") : undefined}
         onChange={(event) => setName(event.target.value)}
