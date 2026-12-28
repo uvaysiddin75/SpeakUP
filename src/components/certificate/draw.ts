@@ -18,11 +18,14 @@ export type Paper = {
 type Point = readonly [x: number, y: number];
 /** The author's signature, invented for the site. It is not the one that he puts on documents. */
 // prettier-ignore
-const SIGNATURE: readonly Point[] = [
-  [40, -20], [34, 30], [36, 80], [62, 98], [92, 60], [112, -10], [118, -36], [108, 40], [116, 90], [140, 70],
-  [168, 10], [196, -50], [190, -66], [168, -20], [156, 50], [172, 84], [204, 40], [232, -30], [230, -48],
-  [212, -10], [202, 54], [216, 76], [250, 60], [330, 44], [300, 84], [170, 128], [40, 146], [20, 128],
-  [120, 100], [320, 84], [470, 70],
+const SIGNATURE: readonly (readonly Point[])[] = [
+  [
+    [8, 44], [20, 18], [30, 14], [24, 52], [28, 92], [50, 100], [74, 66], [90, 14], [96, 2], [86, 52], [92, 88],
+    [106, 82], [120, 52], [124, 78], [136, 60], [146, 52], [142, 74], [156, 66], [166, 54], [168, 74], [182, 60],
+    [210, 8], [224, -34], [216, -40], [202, 8], [196, 66], [210, 62], [238, 12], [252, -26], [244, -30], [230, 20],
+    [228, 64], [244, 60], [256, 52], [262, 64], [290, 54], [350, 40], [430, 20],
+  ],
+  [[46, 132], [150, 112], [300, 92], [384, 86], [330, 100], [230, 116]],
 ];
 
 /** A4, landscape. Everything is drawn in these units and scaled to the canvas. */
@@ -190,10 +193,10 @@ export function drawCertificate(canvas: HTMLCanvasElement, paper: Paper) {
 
   const signX = W - 90 - 260;
   ctx.save();
-  ctx.translate(signX + 4, 560);
-  ctx.scale(0.52, 0.52);
+  ctx.translate(signX + 6, 559);
+  ctx.scale(0.58, 0.58);
   ctx.strokeStyle = "#1d2f8f";
-  pen(ctx, SIGNATURE, 5.4);
+  SIGNATURE.forEach((stroke) => pen(ctx, stroke, 5));
   ctx.restore();
   ctx.fillStyle = "#cdbfd3";
   ctx.fillRect(signX, 648, 260, 1.5);
