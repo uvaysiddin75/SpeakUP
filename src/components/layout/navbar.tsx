@@ -54,9 +54,9 @@ export function Navbar() {
           {status === "authenticated" && session?.user ? (
             <>
               <Button asChild variant="ghost" size="sm">
-                <Link href="/dashboard" className="max-w-44">
+                <Link href="/dashboard" className="max-w-44" aria-label={t("dashboard")} title={t("dashboard")}>
                   <Avatar src={session.user.image} name={session.user.name} className="h-7 w-7 text-[0.65rem]" />
-                  <span className="truncate">{session.user.name || session.user.email}</span>
+                  <span className="hidden truncate 2xl:inline">{session.user.name || session.user.email}</span>
                 </Link>
               </Button>
               <SignOutButton label={t("logout")} />

@@ -3,6 +3,7 @@
 import { useSession } from "next-auth/react";
 import { useLocale, useTranslations } from "next-intl";
 import {
+  Award,
   BookMarked,
   BookOpen,
   ChartColumnIncreasing,
@@ -21,6 +22,7 @@ import {
   Settings,
   Shield,
   Sun,
+  Trophy,
   User,
   type LucideIcon,
 } from "lucide-react";
@@ -61,6 +63,8 @@ const SUBJECTS = [
 ] as const;
 
 const SITE_LINKS = [
+  { href: "/rating", key: "rating", icon: Trophy },
+  { href: "/certificates", key: "certificates", icon: Award },
   { href: "/library", key: "library", icon: Library },
   { href: "/news", key: "news", icon: Newspaper },
   { href: "/about", key: "about", icon: Info },
@@ -141,7 +145,12 @@ export function Sidebar({ className, onNavigate }: SidebarProps) {
               key={href}
               href={href}
               onClick={onNavigate}
-              className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-sidebar-foreground/70 transition-all hover:bg-white/8 hover:text-white"
+              className={cn(
+                "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
+                pathname.startsWith(href)
+                  ? "bg-[var(--sidebar-active)] text-white"
+                  : "text-sidebar-foreground/70 hover:bg-white/8 hover:text-white",
+              )}
             >
               <Icon className="h-4 w-4 shrink-0" aria-hidden />
               {t(key)}

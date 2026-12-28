@@ -1,4 +1,5 @@
 import type { Prisma } from "@prisma/client";
+import { emblemSchema, type Emblem } from "@/components/profile/emblem";
 import { LESSON_COUNT } from "@/data/grammar";
 import { COURSES, lessonsOf } from "@/data/study";
 import {
@@ -29,7 +30,18 @@ async function saveRow(userId: string, type: string, meta: Prisma.InputJsonObjec
   });
 }
 
-type Stored = ProfileInfo & { cover: Cover; coverVersion: number };
+type Stored = ProfileInfo & { cover: Cover; coverVersion: number; emblem: Emblem | null };
+
+/** The emblem that a person has made, from the meta of their "profile" row. */
+export function readEmblem(meta: unknown): Emblem | null {
+  const emblem = emblemSchema.safeParse((meta as { emblem?: unknown } | null)?.emblem);
+  return emblem.success ? emblem.data : null;
+}
+
+/** The rating shows the emblem, never the photo. */
+export async function saveEmblem(userId: string, emblem: Emblem) {
+  await saveRow(userId, "profile", { ...(await readStored(userId)), emblem });
+}
 
 async function readStored(userId: string): Promise<Stored> {
   const row = await prisma.userActivity.findUnique({ where: { id: rowId("profile", userId) }, select: { meta: true } });
@@ -40,16 +52,17 @@ async function readStored(userId: string): Promise<Stored> {
     ...(info.success ? info.data : EMPTY_INFO),
     cover: cover.success ? cover.data : "suzani",
     coverVersion: typeof meta.coverVersion === "number" ? meta.coverVersion : 0,
+    emblem: readEmblem(meta),
   };
 }
 
 export async function getProfile(userId: string): Promise<Profile> {
-  const [user, { coverVersion, ...stored }] = await Promise.all([
+  const [user, { coverVersion, cover, about, goal, city, phone, telegram }] = await Promise.all([
     prisma.user.findUniqueOrThrow({ where: { id: userId }, select: { name: true, image: true, createdAt: true } }),
     readStored(userId),
   ]);
   return {
-    ...stored,
+    ...{ cover, about, goal, city, phone, telegram },
     name: user.name ?? "",
     image: user.image,
     since: user.createdAt.toISOString(),

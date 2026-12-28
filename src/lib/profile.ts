@@ -2,7 +2,16 @@ import { z } from "zod";
 import { SCENES } from "@/components/scene/scenes";
 
 /** Rows of UserActivity that hold personal details and photos, not things that the learner did. */
-export const PROFILE_TYPES = ["profile", "photo_avatar", "photo_cover"];
+export const PROFILE_TYPES = [
+  "profile",
+  "photo_avatar",
+  "photo_cover",
+  "league",
+  "invite",
+  "friend",
+  "reminders",
+  "certificate",
+];
 
 /** What a learner can tell about themselves. Only they see it. */
 const line = (max: number) => z.string().trim().max(max).default("");

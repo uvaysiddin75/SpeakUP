@@ -36,7 +36,11 @@ function CoverView({ profile, className }: { profile: Pick<Profile, "cover" | "c
 function Ring({ filled }: { filled: readonly boolean[] }) {
   const step = 360 / filled.length;
   return (
-    <svg viewBox="0 0 100 100" className="absolute -inset-2.5 h-[calc(100%+1.25rem)] w-[calc(100%+1.25rem)]" aria-hidden>
+    <svg
+      viewBox="0 0 100 100"
+      className="absolute -inset-2.5 h-[calc(100%+1.25rem)] w-[calc(100%+1.25rem)]"
+      aria-hidden
+    >
       {filled.map((done, index) => (
         <circle
           key={index}
@@ -156,7 +160,13 @@ export function ProfileClient({
     >
       <ImagePlus className="h-4 w-4" aria-hidden />
       {t("upload")}
-      <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={busy} onChange={upload(kind)} />
+      <input
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        className="sr-only"
+        disabled={busy}
+        onChange={upload(kind)}
+      />
     </label>
   );
   const problem = error ? (
@@ -216,8 +226,12 @@ export function ProfileClient({
 
           <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto]">
             <div className="min-w-0">
-              <h1 className="break-words font-loud text-2xl font-bold leading-tight sm:text-3xl">{profile.name || email}</h1>
-              {profile.about ? <p className="mt-3 max-w-2xl whitespace-pre-line break-words leading-relaxed">{profile.about}</p> : null}
+              <h1 className="break-words font-loud text-2xl font-bold leading-tight sm:text-3xl">
+                {profile.name || email}
+              </h1>
+              {profile.about ? (
+                <p className="mt-3 max-w-2xl whitespace-pre-line break-words leading-relaxed">{profile.about}</p>
+              ) : null}
               {facts.length ? (
                 <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
                   {facts.map(({ icon: Icon, text }) => (
@@ -265,7 +279,12 @@ export function ProfileClient({
         </div>
       </header>
 
-      <div ref={tabs} role="tablist" aria-label={t("tabStats")} className="flex scroll-mt-20 gap-6 border-b border-border px-3 sm:px-8">
+      <div
+        ref={tabs}
+        role="tablist"
+        aria-label={t("tabStats")}
+        className="flex scroll-mt-20 gap-6 border-b border-border px-3 sm:px-8"
+      >
         {TABS.map((item) => (
           <button
             key={item}
@@ -284,7 +303,9 @@ export function ProfileClient({
             }}
             className={cn(
               "-mb-px border-b-[3px] py-3 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              tab === item ? "border-accent text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
+              tab === item
+                ? "border-accent text-foreground"
+                : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >
             {t(item === "stats" ? "tabStats" : "tabInfo")}
@@ -292,10 +313,22 @@ export function ProfileClient({
         ))}
       </div>
 
-      <div role="tabpanel" id="panel-stats" aria-labelledby="tab-stats" hidden={tab !== "stats"} className="px-3 sm:px-8">
+      <div
+        role="tabpanel"
+        id="panel-stats"
+        aria-labelledby="tab-stats"
+        hidden={tab !== "stats"}
+        className="px-3 sm:px-8"
+      >
         {children}
       </div>
-      <div role="tabpanel" id="panel-info" aria-labelledby="tab-info" hidden={tab !== "info"} className="space-y-10 px-3 sm:px-8">
+      <div
+        role="tabpanel"
+        id="panel-info"
+        aria-labelledby="tab-info"
+        hidden={tab !== "info"}
+        className="space-y-10 px-3 sm:px-8"
+      >
         <ProfileForm profile={profile} email={email} onSaved={() => void refresh()} />
         <div className="border-t border-border pt-6">
           <Button variant="outline" onClick={() => signOut({ callbackUrl: "/" })}>
@@ -305,7 +338,12 @@ export function ProfileClient({
         </div>
       </div>
 
-      <Modal open={open === "avatar"} onClose={close} title={t("photoTitle")} className="max-h-[92dvh] max-w-xl overflow-y-auto">
+      <Modal
+        open={open === "avatar"}
+        onClose={close}
+        title={t("photoTitle")}
+        className="max-h-[92dvh] max-w-xl overflow-y-auto"
+      >
         <div className="mb-5 grid grid-cols-2 gap-1 rounded-full bg-muted p-1">
           {(["photo", "emblem"] as const).map((item) => (
             <button
@@ -339,12 +377,30 @@ export function ProfileClient({
             </div>
           </div>
         ) : (
-          <EmblemMaker name={profile.name} busy={busy} onUse={(picture) => void run("avatar", () => sendPhoto("avatar", picture))} />
+          <EmblemMaker
+            name={profile.name}
+            busy={busy}
+            onUse={(picture, emblem) =>
+              void run("avatar", async () => {
+                const response = await fetch("/api/profile", {
+                  method: "PATCH",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ emblem }),
+                });
+                return response.ok && sendPhoto("avatar", picture);
+              })
+            }
+          />
         )}
         <div className="mt-4">{problem}</div>
       </Modal>
 
-      <Modal open={open === "cover"} onClose={close} title={t("coverTitle")} className="max-h-[92dvh] max-w-2xl overflow-y-auto">
+      <Modal
+        open={open === "cover"}
+        onClose={close}
+        title={t("coverTitle")}
+        className="max-h-[92dvh] max-w-2xl overflow-y-auto"
+      >
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {[...SCENES, ...(profile.coverPhoto ? (["photo"] as const) : [])].map((name) => (
             <button

@@ -1,7 +1,8 @@
-import { Check } from "lucide-react";
+import { Award, Check } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { auth } from "@/auth";
+import { T } from "@/components/certificate/texts";
 import { SubjectMark } from "@/components/study/subject-mark";
 import { Button } from "@/components/ui/button";
 import { ProgressBar } from "@/components/ui/progress-bar";
@@ -42,6 +43,14 @@ export default async function CoursePage({ params }: Props) {
         </div>
         <div className="space-y-4">
           <ProgressBar value={(finished / lessons.length) * 100} label={t("doneOf", { done: finished, total: lessons.length })} />
+          {finished === lessons.length ? (
+            <Button asChild size="lg" variant="accent" className="w-full">
+              <Link href="/certificates">
+                <Award className="h-5 w-5" aria-hidden />
+                {say(locale, T.get)}
+              </Link>
+            </Button>
+          ) : null}
           <Button asChild size="lg" className="w-full">
             <Link href={`/study/${course.slug}/${next.slug}`}>{finished ? t("continue") : t("begin")}</Link>
           </Button>

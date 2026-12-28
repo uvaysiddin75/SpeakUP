@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DashboardClient } from "@/components/dashboard/dashboard-client";
+import { RatingStrip } from "@/components/league/rating-strip";
 import { SubjectList } from "@/components/study/subject-list";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -40,11 +41,7 @@ function emptyDashboard(): DashboardProgress {
   };
 }
 
-export default async function DashboardPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function DashboardPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
 
@@ -74,10 +71,13 @@ export default async function DashboardPage({
   return (
     <DashboardClient
       subjects={
-        <section>
-          <h2 className="mb-3 font-display text-xl font-bold">{t("nav.subjects")}</h2>
-          <SubjectList done={studyDone} />
-        </section>
+        <>
+          <RatingStrip />
+          <section>
+            <h2 className="mb-3 font-display text-xl font-bold">{t("nav.subjects")}</h2>
+            <SubjectList done={studyDone} />
+          </section>
+        </>
       }
       placement={
         placed ? null : (

@@ -71,9 +71,9 @@ const QUESTIONS: [Text, Text][] = [
   [
     ["Do you give a certificate?", "Вы выдаёте сертификат?", "Sertifikat berasizmi?"],
     [
-      "No. The site prepares you, but an official certificate is given only by exam centres.",
-      "Нет. Сайт помогает подготовиться, а официальный сертификат выдают только экзаменационные центры.",
-      "Yo‘q. Sayt tayyorlanishga yordam beradi, rasmiy sertifikatni esa faqat imtihon markazlari beradi.",
+      "Yes, a SpeakUp certificate with your name: finish every lesson of a course or pass the final test of a level. It is not a state document. An official one is given only by exam centres.",
+      "Да, сертификат SpeakUp с вашим именем: пройдите все уроки курса или сдайте итоговый тест уровня. Это не государственный документ. Официальный сертификат выдают только экзаменационные центры.",
+      "Ha, ismingiz yozilgan SpeakUp sertifikatini: kursning barcha darslarini o‘ting yoki darajaning yakuniy testini topshiring. Bu davlat hujjati emas. Rasmiy sertifikatni faqat imtihon markazlari beradi.",
     ],
   ],
   [
