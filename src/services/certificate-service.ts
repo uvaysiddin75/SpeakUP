@@ -13,10 +13,14 @@ const TYPE = "certificate";
 const LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 export const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
 
+/** A name and a surname, at least two letters each. */
 export const fullNameSchema = z
   .string()
   .trim()
-  .regex(/^\p{L}[\p{L} .‘’'-]{1,59}$/u)
+  .max(60)
+  .transform((name) => name.replace(/\s+/g, " "))
+  .refine((name) => /^[\p{L} .‘’ʻʼ`'-]+$/u.test(name))
+  .refine((name) => name.split(" ").filter((word) => (word.match(/\p{L}/gu) ?? []).length >= 2).length >= 2)
   .refine((name) => !isRude(name));
 
 export type Certificate = { code: string; subject: string; name: string; lessons: number; date: string };

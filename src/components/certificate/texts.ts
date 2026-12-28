@@ -29,9 +29,9 @@ export const T = {
     "Bu ismni sertifikat havolasi bor har bir kishi ko‘radi.",
   ],
   badName: [
-    "Write the name in letters, from 2 to 60.",
-    "Напишите имя буквами, от 2 до 60.",
-    "Ismni harflar bilan yozing, 2 dan 60 tagacha.",
+    "Write both the name and the surname in letters, for example Aziza Karimova.",
+    "Напишите и имя, и фамилию буквами, например Азиза Каримова.",
+    "Ism va familiyani harflar bilan yozing, masalan Aziza Karimova.",
   ],
   failed: [
     "It did not work. Check the internet and press again.",
@@ -56,6 +56,7 @@ export const T = {
   forCourse: ["for finishing the whole course", "за полностью пройденный курс", "quyidagi kursni to‘liq o‘tgani uchun"],
   forTest: ["for passing the final test", "за сданный итоговый тест", "yakuniy testni topshirgani uchun"],
   date: ["Date", "Дата", "Sana"],
+  author: ["Author of SpeakUp", "Автор сайта SpeakUp", "SpeakUp sayti muallifi"],
   check: ["Check it here", "Проверить здесь", "Shu yerda tekshiring"],
   englishLevel: ["English, level", "Английский, уровень", "Ingliz tili, daraja"],
 } satisfies Record<string, Text>;

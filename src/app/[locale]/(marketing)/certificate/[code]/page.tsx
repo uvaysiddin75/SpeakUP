@@ -56,6 +56,7 @@ export default async function CertificatePage({ params }: Props) {
           details: isCourse ? `${t("lessons")}: ${lessons}` : "",
           dateLabel: t("date"),
           date: formatDate(date, locale),
+          author: t("author"),
           checkLabel: t("check"),
           link: url.replace(/^https?:\/\//, ""),
           note: t("note"),

@@ -9,10 +9,14 @@ export type Paper = {
   details: string;
   dateLabel: string;
   date: string;
+  author: string;
   checkLabel: string;
   link: string;
   note: string;
 };
+
+/** A decorative one, written for the site. Not the signature that he puts on documents. */
+const SIGNATURE = "Uvaysiddin";
 
 /** A4, landscape. Everything is drawn in these units and scaled to the canvas. */
 export const PAPER = { width: 1240, height: 877 };
@@ -20,12 +24,14 @@ const INK = "#2a1433";
 const PLUM = "#7b2a7f";
 const ORANGE = "#ff9c55";
 const LOUD = '"Unbounded Variable", sans-serif';
+const PEN = '"Caveat Variable", cursive';
 const TEXT = '"Onest Variable", sans-serif';
 
 export const loadFonts = (paper: Paper) =>
   Promise.all([
     document.fonts.load(`800 60px ${LOUD}`, paper.title + paper.name + paper.subject),
     document.fonts.load(`600 24px ${LOUD}`, "SpeakUp"),
+    document.fonts.load(`700 60px ${PEN}`, SIGNATURE),
     document.fonts.load(`400 24px ${TEXT}`, Object.values(paper).join("")),
     document.fonts.load(`600 24px ${TEXT}`, Object.values(paper).join("")),
   ]);
@@ -133,17 +139,40 @@ export function drawCertificate(canvas: HTMLCanvasElement, paper: Paper) {
   ctx.fillStyle = "#6b5a72";
   line(ctx, paper.details, x, 540, (size) => `400 ${size}px ${TEXT}`, 25, room);
 
+  // The signature of the author, with a stroke of the pen under it
+  const signX = W - 100 - 260;
+  ctx.save();
+  ctx.translate(signX + 8, 612);
+  ctx.rotate(-0.07);
+  ctx.fillStyle = "#1d2f8f";
+  ctx.font = `700 74px ${PEN}`;
+  ctx.fillText(SIGNATURE, 0, 0);
+  ctx.strokeStyle = "#1d2f8f";
+  ctx.lineWidth = 2.6;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(266, -12);
+  ctx.bezierCurveTo(292, -14, 290, 16, 214, 18);
+  ctx.bezierCurveTo(140, 20, 60, 14, 14, 24);
+  ctx.bezierCurveTo(70, 18, 130, 27, 176, 27);
+  ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = "#cdbfd3";
+  ctx.fillRect(signX, 640, 260, 1.5);
+  ctx.fillStyle = "#6b5a72";
+  line(ctx, paper.author, signX, 666, (size) => `400 ${size}px ${TEXT}`, 19, 260);
+
   for (const [label, value, at, space] of [
     [paper.dateLabel, paper.date, x, 210],
     [paper.checkLabel, paper.link, x + 235, room - 235],
   ] as const) {
     ctx.fillStyle = "#6b5a72";
-    line(ctx, label, at, 690, (size) => `400 ${size}px ${TEXT}`, 19, space);
+    line(ctx, label, at, 728, (size) => `400 ${size}px ${TEXT}`, 19, space);
     ctx.fillStyle = INK;
-    line(ctx, value, at, 722, (size) => `600 ${size}px ${TEXT}`, 23, space);
+    line(ctx, value, at, 760, (size) => `600 ${size}px ${TEXT}`, 23, space);
   }
   ctx.fillStyle = "#6b5a72";
-  line(ctx, paper.note, x, 806, (size) => `400 ${size}px ${TEXT}`, 17, room);
+  line(ctx, paper.note, x, 822, (size) => `400 ${size}px ${TEXT}`, 17, room);
 }
 
 /** A PDF of one A4 page that holds one JPEG picture. */
