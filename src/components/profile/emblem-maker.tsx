@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 const any = <V,>(list: readonly V[]) => list[Math.floor(Math.random() * list.length)]!;
 
-function Preview({ emblem, size, className }: { emblem: Emblem; size: number; className?: string }) {
+export function EmblemView({ emblem, size, className }: { emblem: Emblem; size: number; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const draw = () => ref.current && drawEmblem(ref.current, emblem);
@@ -56,7 +56,7 @@ function Choice<V extends string>({
               option === value ? "border-primary" : "border-transparent hover:border-border",
             )}
           >
-            <Preview emblem={{ ...emblem, [part]: option }} size={88} className="h-11 w-11" />
+            <EmblemView emblem={{ ...emblem, [part]: option }} size={88} className="h-11 w-11" />
           </button>
         ))}
       </div>
@@ -65,7 +65,7 @@ function Choice<V extends string>({
 }
 
 /** Makes a personal emblem and gives it back as a square picture. */
-export function EmblemMaker({ name, busy, onUse }: { name: string; busy: boolean; onUse: (picture: Blob) => void }) {
+export function EmblemMaker({ name, busy, onUse }: { name: string; busy: boolean; onUse: (picture: Blob, emblem: Emblem) => void }) {
   const locale = useLocale();
   const t = (key: keyof typeof T) => pick(locale, T[key]);
   const [emblem, setEmblem] = useState<Emblem>({
@@ -99,7 +99,7 @@ export function EmblemMaker({ name, busy, onUse }: { name: string; busy: boolean
     ctx.fillRect(0, 0, 384, 384);
     ctx.drawImage(draw(512), 58, 58, 268, 268);
     const picture = await encodePicture(canvas, PHOTO_LIMIT.avatar);
-    if (picture) onUse(picture);
+    if (picture) onUse(picture, emblem);
   }
 
   function download() {
@@ -116,7 +116,7 @@ export function EmblemMaker({ name, busy, onUse }: { name: string; busy: boolean
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-5">
-        <Preview emblem={emblem} size={360} className="h-36 w-36" />
+        <EmblemView emblem={emblem} size={360} className="h-36 w-36" />
         <div className="flex flex-col items-start gap-2">
           <Button onClick={use} loading={busy}>
             {t("useEmblem")}

@@ -17,7 +17,7 @@ const fill = (ctx: CanvasRenderingContext2D, w: number, h: number, stops: [numbe
   ctx.fillRect(0, 0, w, h);
 };
 
-function petalRing(ctx: CanvasRenderingContext2D, count: number, inner: number, outer: number, width: number) {
+export function petalRing(ctx: CanvasRenderingContext2D, count: number, inner: number, outer: number, width: number) {
   for (let i = 0; i < count; i++) {
     ctx.save();
     ctx.rotate((TAU / count) * i);

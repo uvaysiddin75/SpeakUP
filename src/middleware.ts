@@ -18,8 +18,9 @@ const PUBLIC_PATHS = [
   "/privacy",
 ];
 
-/** A book's contents are open too; its chapters are for signed-in learners. */
-const isPublic = (path: string) => PUBLIC_PATHS.includes(path) || /^\/library\/[^/]+$/.test(path);
+/** A book's contents, a friend's invitation and a certificate are open too. A book's chapters are for signed-in learners. */
+const isPublic = (path: string) =>
+  PUBLIC_PATHS.includes(path) || /^\/(library|invite|certificate)\/[^/]+$/.test(path);
 
 export default function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;

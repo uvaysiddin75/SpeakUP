@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 /** The emblem maker: a sign in a frame, drawn on a canvas. */
 export const FRAMES = ["bubble", "circle", "shield", "star", "flower", "hexagon"] as const;
 export const SIGNS = ["letters", "star", "bolt", "book", "crown", "heart", "code", "leaf", "moon"] as const;
@@ -20,6 +22,26 @@ export type Emblem = {
   palette: number;
   letters: string;
 };
+
+export const emblemSchema = z.object({
+  frame: z.enum(FRAMES),
+  sign: z.enum(SIGNS),
+  pattern: z.enum(PATTERNS),
+  palette: z.number().int().min(0).max(PALETTES.length - 1),
+  letters: z.string().max(6),
+});
+
+/** For people who have not made an emblem: the first letter of the name, always in the same colours. */
+export function defaultEmblem(name: string): Emblem {
+  const sum = Array.from(name).reduce((total, letter) => total + letter.codePointAt(0)!, 0);
+  return {
+    frame: FRAMES[sum % FRAMES.length]!,
+    sign: "letters",
+    pattern: "plain",
+    palette: sum % (PALETTES.length - 1),
+    letters: Array.from(name)[0] ?? "S",
+  };
+}
 
 const TAU = Math.PI * 2;
 

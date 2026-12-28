@@ -1,12 +1,17 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/auth";
+import { emblemSchema } from "@/components/profile/emblem";
 import { coverSchema, profileSchema } from "@/lib/profile";
-import { saveCover, saveProfile } from "@/services/profile-service";
+import { saveCover, saveEmblem, saveProfile } from "@/services/profile-service";
 
 export const runtime = "nodejs";
 
-const schema = z.union([z.object({ cover: coverSchema }).strict(), profileSchema]);
+const schema = z.union([
+  z.object({ cover: coverSchema }).strict(),
+  z.object({ emblem: emblemSchema }).strict(),
+  profileSchema,
+]);
 
 export async function PATCH(request: Request) {
   const session = await auth();
@@ -18,6 +23,7 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ error: "invalid", field: typeof field === "string" ? field : null }, { status: 400 });
   }
   if ("cover" in parsed.data) await saveCover(userId, parsed.data.cover);
+  else if ("emblem" in parsed.data) await saveEmblem(userId, parsed.data.emblem);
   else await saveProfile(userId, parsed.data);
   return NextResponse.json({ ok: true });
 }
